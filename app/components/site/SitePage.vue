@@ -259,7 +259,7 @@ function onViewerMounted() {
   setTimeout(() => (roomLoading.value = false), 4000);
 }
 function onLoaderFinished() {
-  setTimeout(() => (roomLoading.value = false), 250);
+  setTimeout(() => (roomLoading.value = false), 100);
 }
 
 // Opened as the 2D page: once the browser is idle, fetch the 3D viewer's
