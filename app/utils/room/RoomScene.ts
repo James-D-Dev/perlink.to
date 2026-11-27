@@ -41,6 +41,8 @@ export interface RoomSceneOptions {
   onGuestHover?: (id: string | null, x: number, y: number) => void
   /** Once, when the land is built, compiled and on screen (a page's loader waits for it) */
   onReady?: () => void
+  /** Once, when the first frame is drawn (the room, maybe not yet the land) */
+  onFirstFrame?: () => void
   /**
    * Video recording: best quality at a fixed 2x pixel ratio, no input, and
    * no frames of its own; the recorder draws each frame with renderTour()
@@ -1687,6 +1689,8 @@ export class RoomScene {
     if (!this.firstFrameLogged) {
       perf('first frame')
       this.firstFrameLogged = true
+      // (after this frame is on screen)
+      requestAnimationFrame(() => this.options.onFirstFrame?.())
       console.info(`[room] first frame (${this.backend()}) at ${Math.round(performance.now())} ms`)
     }
     this.timer.update(now)

@@ -253,7 +253,8 @@ function open3d() {
   show2d.value = false;
 }
 function onViewerMounted() {
-  setTimeout(() => (roomLoading.value = false), loaderWaitMs());
+  // A moment on 100%, then the see-through loader fades off the room
+  setTimeout(() => (roomLoading.value = false), 350);
 }
 
 // Opened as the 2D page: once the browser is idle, fetch the 3D viewer's

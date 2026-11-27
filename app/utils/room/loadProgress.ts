@@ -15,7 +15,15 @@ export function setRoomLoadStep(floor: number, ceiling = floor) {
   roomLoadStep.value = { floor: Math.max(now.floor, floor), ceiling: Math.max(now.ceiling, ceiling, floor) }
 }
 
+/** The scene has drawn its first frame: the loader turns see-through over it */
+export const roomSceneVisible = ref(false)
+export function setRoomSceneVisible() {
+  if (import.meta.server) return
+  roomSceneVisible.value = true
+}
+
 /** A new load begins (tapping "3D room" again after going back to 2D) */
 export function resetRoomLoadStep() {
   roomLoadStep.value = { floor: 0, ceiling: 30 }
+  roomSceneVisible.value = false
 }

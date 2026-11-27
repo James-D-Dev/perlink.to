@@ -6,7 +6,7 @@
 import type { RoomConfig, WallSide } from '~/types/room'
 import { RoomScene, type ObjectPatch, type RoomSceneStats } from '~/utils/room/RoomScene'
 import { loadGpuKit } from '~/utils/room/gpu'
-import { setRoomLoadStep } from '~/utils/room/loadProgress'
+import { setRoomLoadStep, setRoomSceneVisible } from '~/utils/room/loadProgress'
 import { daylightAtHour, getDaylight, type DaylightState } from '~/utils/room/daylight'
 import type { GuestGiftType } from '#shared/guestbook'
 import type { ShopProduct } from '~/utils/room/productCard'
@@ -74,6 +74,11 @@ onMounted(async () => {
     onStats: stats => emit('stats', stats),
     onGuestActivate: id => emit('guestActivate', id),
     onGuestHover: (id, x, y) => emit('guestHover', id, x, y),
+    onFirstFrame: () => {
+      if (!props.intro) return
+      setRoomSceneVisible()
+      setRoomLoadStep(80, 97)
+    },
     onReady: () => {
       if (props.intro) setRoomLoadStep(100)
       emit('ready')
