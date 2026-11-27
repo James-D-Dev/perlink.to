@@ -124,7 +124,7 @@
       <!-- The 3D room's loader (outside the branches above, so it can fade
            out over the room) -->
       <Transition leave-active-class="transition-opacity duration-300" leave-to-class="opacity-0">
-        <RoomLoadingShell v-if="!pending && !error && bioPage && room && !show2d && roomLoading" progress :poster="bioPage.roomPosterUrl" />
+        <RoomLoadingShell v-if="!pending && !error && bioPage && room && !show2d && roomLoading" progress :poster="bioPage.roomPosterUrl" @finished="onLoaderFinished" />
       </Transition>
     </div>
   </div>
@@ -252,9 +252,14 @@ function open3d() {
   roomLoading.value = true;
   show2d.value = false;
 }
+// The room is on screen: the loader's number runs up to 100 (it may lag if
+// the page was busy), shows it a moment, then fades off the room. A fallback
+// in case the number can't run (a background tab)
 function onViewerMounted() {
-  // A moment on 100%, then the see-through loader fades off the room
-  setTimeout(() => (roomLoading.value = false), 350);
+  setTimeout(() => (roomLoading.value = false), 4000);
+}
+function onLoaderFinished() {
+  setTimeout(() => (roomLoading.value = false), 250);
 }
 
 // Opened as the 2D page: once the browser is idle, fetch the 3D viewer's

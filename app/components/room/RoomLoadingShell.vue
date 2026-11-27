@@ -49,6 +49,9 @@ const props = defineProps<{
   /** A picture of the room, shown behind while it loads */
   poster?: string | null
 }>()
+/** The number has reached 100 (live pages): the page takes the loader away then */
+const emit = defineEmits<{ finished: [] }>()
+let finished = false
 
 // The scene shows through only on live pages (the editor keeps its dark screen)
 const clear = computed(() => props.progress && roomSceneVisible.value)
@@ -75,6 +78,10 @@ function tick(now: number) {
   value = Math.min(cap, value + speed * dt)
   exact.value = value
   shown.value = Math.floor(value)
+  if (value >= 100 && !finished) {
+    finished = true
+    emit('finished')
+  }
   frame = requestAnimationFrame(tick)
 }
 onMounted(() => {
