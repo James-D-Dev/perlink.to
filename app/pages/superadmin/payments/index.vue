@@ -76,7 +76,7 @@
             </span>
             <p class="font-medium text-ink">{{ search ? 'Nothing matches' : emptyText }}</p>
             <p class="text-sm text-ink-muted">
-              {{ search ? `No payment with “${search}”.` : filter === 'submitted' ? 'Bank and crypto payments land here when the payer presses Done.' : 'Card sales from Creem show up here as soon as they are paid.' }}
+              {{ search ? `No payment with “${search}”.` : filter === 'trial' ? 'Accounts that start the free trial show up here.' : filter === 'submitted' ? 'Bank and crypto payments land here when the payer presses Done.' : 'Card sales from Creem show up here as soon as they are paid.' }}
             </p>
           </div>
 
@@ -95,6 +95,7 @@
                       <p class="flex flex-wrap items-center gap-2">
                         <span class="font-semibold text-ink">{{ title(p) }}</span>
                         <span v-if="p.period" class="rounded-full px-2 py-0.5 text-[11px] font-medium" :class="periodClass(p)">{{ p.period === 'annual' ? 'Yearly' : 'Monthly' }}</span>
+                        <span v-else-if="p.method === 'trial'" class="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">Free · {{ TRIAL_DAYS }} days</span>
                         <span v-else-if="isPack(p)" class="rounded-full bg-fuchsia-500/10 px-2 py-0.5 text-[11px] font-medium text-fuchsia-500">One-time</span>
                       </p>
                       <NuxtLink
@@ -125,6 +126,7 @@
                       {{ METHOD[p.method]?.label ?? p.method }}<template v-if="p.network"> · {{ p.network }}</template>
                     </span>
                     <button
+                      v-if="p.code"
                       type="button"
                       class="inline-flex max-w-full items-center gap-1.5 font-mono hover:text-ink"
                       :title="`Copy ${refText(p)}`"
@@ -134,7 +136,21 @@
                       <span class="truncate">{{ refText(p) }}</span>
                       <UIcon :name="copied === refText(p) ? 'i-lucide-check' : 'i-lucide-copy'" class="size-3 shrink-0" />
                     </button>
-                    <span class="inline-flex items-center gap-1.5" :title="timeline(p)">
+                    <template v-if="p.method === 'trial'">
+                      <span v-if="p.trialEndsAt" class="inline-flex items-center gap-1.5">
+                        <UIcon name="i-lucide-calendar" class="size-3.5" />
+                        {{ formatDate(p.createdAt) }} → {{ formatDate(p.trialEndsAt) }}
+                      </span>
+                      <span v-else class="inline-flex items-center gap-1.5">
+                        <UIcon name="i-lucide-user-plus" class="size-3.5" />
+                        Joined {{ formatDate(p.createdAt) }}
+                      </span>
+                      <span v-if="p.firstPaidAt" class="inline-flex items-center gap-1.5 text-success">
+                        <UIcon name="i-lucide-circle-check" class="size-3.5" />
+                        First paid {{ formatDate(p.firstPaidAt) }}
+                      </span>
+                    </template>
+                    <span v-else class="inline-flex items-center gap-1.5" :title="timeline(p)">
                       <UIcon name="i-lucide-calendar" class="size-3.5" />
                       {{ formatDate(p.paidAt || p.submittedAt || p.createdAt) }}
                     </span>
@@ -184,18 +200,19 @@
 
 <script setup lang="ts">
 import { refDebounced } from '@vueuse/core'
-import { formatVnd } from '#shared/plans'
+import { TRIAL_DAYS, formatVnd } from '#shared/plans'
 
 // Payments: card sales from Creem, and bank / crypto payments the payer
 // marked as done, waiting for a decision. Approving puts the plan on their
-// account (same as the Telegram button).
+// account (same as the Telegram button). Free trials are listed too (no
+// money), so a plan with no payment behind it can be explained.
 definePageMeta({
   layout: 'superadmin',
   middleware: 'superadmin',
 })
 useSeoMeta({ title: 'Payments — Superadmin', robots: 'noindex' })
 
-type Filter = 'submitted' | 'paid' | 'refunded' | 'all'
+type Filter = 'submitted' | 'paid' | 'refunded' | 'trial' | 'all'
 
 interface Payment {
   id: string
@@ -221,6 +238,10 @@ interface Payment {
   submittedAt: string | null
   reviewedAt: string | null
   paidAt: string | null
+  /** Free trials: when it ends, while it's still the account's plan */
+  trialEndsAt?: string | null
+  /** Free trials: paid for a plan afterwards */
+  firstPaidAt?: string | null
 }
 
 interface Response {
@@ -234,6 +255,7 @@ const METHOD: Record<string, { label: string; icon: string; text: string }> = {
   lemon: { label: 'Card · Lemon Squeezy', icon: 'i-lucide-credit-card', text: 'text-yellow-500' },
   bank: { label: 'Bank transfer', icon: 'i-lucide-landmark', text: 'text-emerald-500' },
   crypto: { label: 'Crypto', icon: 'i-lucide-bitcoin', text: 'text-amber-500' },
+  trial: { label: 'Free trial · no payment', icon: 'i-lucide-gift', text: 'text-primary' },
 }
 
 const STATUS: Record<string, { label: string; icon: string; class: string }> = {
@@ -243,6 +265,9 @@ const STATUS: Record<string, { label: string; icon: string; class: string }> = {
   rejected: { label: 'Rejected', icon: 'i-lucide-circle-x', class: 'bg-error/10 text-error ring-error/25' },
   refunded: { label: 'Refunded', icon: 'i-lucide-undo-2', class: 'bg-orange-500/10 text-orange-500 ring-orange-500/25' },
   expired: { label: 'Expired', icon: 'i-lucide-timer-off', class: 'bg-sand text-ink-muted ring-line' },
+  trial: { label: 'On trial', icon: 'i-lucide-gift', class: 'bg-primary/10 text-primary ring-primary/25' },
+  trial_ended: { label: 'Trial ended', icon: 'i-lucide-timer-off', class: 'bg-sand text-ink-muted ring-line' },
+  converted: { label: 'Paid after', icon: 'i-lucide-circle-check', class: 'bg-success/10 text-success ring-success/25' },
 }
 
 // Plan tile colours, the same as the Dashboard's plan bar
@@ -255,7 +280,7 @@ const PLAN_TILE: Record<string, string> = {
 const route = useRoute()
 const toast = useToast()
 const askedTab = String(route.query.status || '')
-const filter = ref<Filter>((['submitted', 'paid', 'refunded', 'all'] as const).includes(askedTab as Filter) ? askedTab as Filter : 'all')
+const filter = ref<Filter>((['submitted', 'paid', 'refunded', 'trial', 'all'] as const).includes(askedTab as Filter) ? askedTab as Filter : 'all')
 // First character, emoji included
 const initial = (text: string | null) => (Array.from(text?.trim() || '')[0] || '?').toUpperCase()
 const search = ref('')
@@ -263,7 +288,7 @@ const query = refDebounced(search, 150)
 
 const { data, pending, refresh } = await useFetch<Response>('/api/superadmin/payments', { query: { status: filter } })
 const payments = computed(() => data.value?.payments ?? [])
-const counts = computed(() => data.value?.counts ?? { submitted: 0, paid: 0, refunded: 0, all: 0 })
+const counts = computed(() => data.value?.counts ?? { submitted: 0, paid: 0, refunded: 0, trial: 0, all: 0 })
 const totals = computed(() => data.value?.totals ?? { paidUsd: 0, paidVnd: 0, paidUsd30: 0, refundedUsd: 0 })
 
 const shown = computed(() => {
@@ -286,6 +311,7 @@ const tabs: { value: Filter; label: string; icon: string; tint: string }[] = [
   { value: 'paid', label: 'Paid', icon: 'i-lucide-circle-check', tint: 'text-success' },
   { value: 'submitted', label: 'Needs review', icon: 'i-lucide-clock', tint: 'text-warning' },
   { value: 'refunded', label: 'Refunded', icon: 'i-lucide-undo-2', tint: 'text-orange-500' },
+  { value: 'trial', label: 'Trials', icon: 'i-lucide-gift', tint: 'text-primary' },
 ]
 
 const emptyText = computed(() => ({
@@ -293,6 +319,7 @@ const emptyText = computed(() => ({
   paid: 'No paid payments yet',
   submitted: 'Nothing waiting for review',
   refunded: 'No refunds',
+  trial: 'No free trials yet',
 }[filter.value]))
 
 const productTile = (p: Payment): { class: string; icon?: string; emoji?: string } => {
@@ -307,6 +334,7 @@ const packId = (p: Payment) => p.product!.slice(5)
 const capital = (s: string) => `${s.charAt(0).toUpperCase()}${s.slice(1)}`
 
 const title = (p: Payment) => {
+  if (p.method === 'trial') return `${capital(p.plan ?? 'plus')} free trial`
   if (p.product === 'wedding') return 'Wedding pass'
   if (isPack(p)) return `${capital(packId(p))} room pack`
   return `${capital(p.plan ?? 'Unknown')} plan`
@@ -314,6 +342,7 @@ const title = (p: Payment) => {
 const periodClass = (p: Payment) => p.period === 'annual' ? 'bg-primary/10 text-primary' : 'bg-sand text-ink-muted'
 
 const amount = (p: Payment) => {
+  if (p.method === 'trial') return '$0'
   if (p.method === 'crypto') return `${usd(p.amountUsd ?? 0)}${p.token ? ` ${p.token}` : ''}`
   if (p.amountUsd != null && p.method !== 'bank') return usd(p.amountUsd)
   return formatVnd(p.amount)

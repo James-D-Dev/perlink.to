@@ -4,19 +4,22 @@ import { PAYMENT_SELECT, parseCheck, type PaymentRow } from '../../../utils/paym
 import { describeCheck } from '../../../utils/cryptoPayments'
 import { CRYPTO_NETWORK_BY_ID } from '#shared/crypto'
 import { paymentProducts } from '../../../utils/weddingPass'
+import { TRIAL_DAYS, TRIAL_PLAN } from '#shared/plans'
 
-const FILTERS = ['submitted', 'paid', 'refunded', 'all'] as const
+const FILTERS = ['submitted', 'paid', 'refunded', 'trial', 'all'] as const
 type Filter = typeof FILTERS[number]
 
 // Superadmin → Payments: waiting for review, paid, refunded or everything,
-// with the count of each tab and the money taken
+// with the count of each tab and the money taken. Free trials (7 days of
+// Plus, no money) are listed too, so a plan with no payment behind it can be
+// told apart from a sale
 export default defineEventHandler(async (event) => {
   requireSuperadmin(event)
   const asked = String(getQuery(event).status || 'submitted')
   const filter: Filter = (FILTERS as readonly string[]).includes(asked) ? asked as Filter : 'submitted'
-  const where = filter === 'all' ? '' : `WHERE p.status = '${filter}'`
+  const where = filter === 'all' || filter === 'trial' ? '' : `WHERE p.status = '${filter}'`
   const db = getDB(event)
-  const [list, summary, packs] = await db.batch([
+  const [list, summary, packs, trials] = await db.batch([
     db.prepare(`${PAYMENT_SELECT} ${where} ORDER BY COALESCE(p.submitted_at, p.paid_at, p.created_at) DESC LIMIT 200`),
     db.prepare(`
       SELECT
@@ -37,14 +40,38 @@ export default defineEventHandler(async (event) => {
       WHERE r.amount_usd > 0
       ORDER BY r.created_at DESC
     `),
+    // Accounts that took the free trial, and whether they paid afterwards
+    db.prepare(`
+      SELECT pr.id, pr.email, pr.name, pr.avatar, pr.plan, pr.plan_expires_at, pr.created_at,
+        (SELECT MIN(paid_at) FROM payments WHERE user_id = pr.id AND status = 'paid') AS first_paid
+      FROM profiles pr WHERE pr.trial_used = 1
+    `),
   ])
   const packRows = (packs?.results ?? []) as {
     user_id: string; pack_id: string; source: string; order_ref: string | null; amount_usd: number
     created_at: string; email: string | null; name: string | null; avatar: string | null
   }[]
+  const s = (summary?.results?.[0] ?? {}) as Record<string, number>
   const days30 = Date.now() - 30 * 86400_000
   const packUsd = packRows.reduce((sum, r) => sum + r.amount_usd, 0)
   const packUsd30 = packRows.filter(r => new Date(`${r.created_at.replace(' ', 'T')}Z`).getTime() >= days30).reduce((sum, r) => sum + r.amount_usd, 0)
+  function countsOf() {
+    return {
+      submitted: s.submitted || 0,
+      paid: (s.paid || 0) + packRows.length,
+      refunded: s.refunded || 0,
+      trial: trialRows.length,
+      all: (s.total || 0) + packRows.length + trialRows.length,
+    }
+  }
+  function totalsOf() {
+    return {
+      paidUsd: (s.paidUsd || 0) + packUsd,
+      paidVnd: s.paidVnd || 0,
+      paidUsd30: (s.paidUsd30 || 0) + packUsd30,
+      refundedUsd: s.refundedUsd || 0,
+    }
+  }
   const packPayments = packRows.map(r => ({
     id: `pack:${r.user_id}:${r.pack_id}`,
     userId: r.user_id,
@@ -69,8 +96,55 @@ export default defineEventHandler(async (event) => {
     reviewedAt: null,
     paidAt: r.created_at,
   }))
+  const trialRows = (trials?.results ?? []) as {
+    id: string; email: string | null; name: string | null; avatar: string | null; plan: string | null
+    plan_expires_at: string | null; created_at: string; first_paid: string | null
+  }[]
+  // SQLite's "YYYY-MM-DD HH:MM:SS", like the other rows' dates
+  const sqlTime = (ms: number) => new Date(ms).toISOString().slice(0, 19).replace('T', ' ')
+  const trialPayments = trialRows.map((t) => {
+    const ends = t.plan_expires_at ? Date.parse(t.plan_expires_at) : NaN
+    const stillTrial = !t.first_paid && t.plan === TRIAL_PLAN && Number.isFinite(ends)
+    // No start is stored: while the plan is still the trial's, it began TRIAL_DAYS before it ends
+    const started = stillTrial ? sqlTime(ends - TRIAL_DAYS * 86400_000) : null
+    const status = t.first_paid ? 'converted' : stillTrial && ends > Date.now() ? 'trial' : 'trial_ended'
+    return {
+      id: `trial:${t.id}`,
+      userId: t.id,
+      email: t.email,
+      name: t.name,
+      avatar: t.avatar,
+      plan: TRIAL_PLAN,
+      period: null,
+      product: 'trial',
+      method: 'trial',
+      amount: 0,
+      amountUsd: 0,
+      code: '',
+      status,
+      network: null,
+      token: null,
+      txHash: null,
+      check: null,
+      checkText: null,
+      createdAt: started ?? t.created_at,
+      submittedAt: null,
+      reviewedAt: null,
+      paidAt: null,
+      /** When the trial ends (while it's still the account's plan) */
+      trialEndsAt: stillTrial ? t.plan_expires_at : null,
+      /** Paid for a plan after the trial */
+      firstPaidAt: t.first_paid,
+    }
+  })
+  if (filter === 'trial') {
+    return {
+      counts: countsOf(),
+      totals: totalsOf(),
+      payments: trialPayments.sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+    }
+  }
   const results = (list?.results ?? []) as PaymentRow[]
-  const s = (summary?.results?.[0] ?? {}) as Record<string, number>
   const products = await paymentProducts(event, results.map(p => p.id))
   const withPacks = filter === 'all' || filter === 'paid'
   const rows = results.map((p) => {
@@ -103,18 +177,9 @@ export default defineEventHandler(async (event) => {
     })
   const sortKey = (p: { paidAt: string | null; submittedAt: string | null; createdAt: string }) => p.submittedAt || p.paidAt || p.createdAt
   return {
-    counts: {
-      submitted: s.submitted || 0,
-      paid: (s.paid || 0) + packRows.length,
-      refunded: s.refunded || 0,
-      all: (s.total || 0) + packRows.length,
-    },
-    totals: {
-      paidUsd: (s.paidUsd || 0) + packUsd,
-      paidVnd: s.paidVnd || 0,
-      paidUsd30: (s.paidUsd30 || 0) + packUsd30,
-      refundedUsd: s.refundedUsd || 0,
-    },
-    payments: [...rows, ...(withPacks ? packPayments : [])].sort((a, b) => sortKey(b).localeCompare(sortKey(a))),
+    counts: countsOf(),
+    totals: totalsOf(),
+    payments: [...rows, ...(withPacks ? packPayments : []), ...(filter === 'all' ? trialPayments : [])]
+      .sort((a, b) => sortKey(b).localeCompare(sortKey(a))),
   }
 })
