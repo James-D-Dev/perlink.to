@@ -195,6 +195,8 @@ interface CheckoutInput {
   /** Kept on the checkout, its order and its subscription; the webhook reads it */
   metadata: Record<string, string>
   affiliate?: string | null
+  /** A free trial of this many days: the card is saved and charged when it ends */
+  trialDays?: number
 }
 
 /** A hosted checkout page. An affiliate code Creem doesn't know is dropped rather than failing the sale */
@@ -205,6 +207,7 @@ export async function createCreemCheckout(event: H3Event, input: CheckoutInput):
     success_url: input.successUrl,
     metadata: input.metadata,
     ...(input.email ? { customer: { email: input.email } } : {}),
+    ...(input.trialDays ? { trial_period_days: input.trialDays } : {}),
   }
   try {
     const res = await creemApi<{ checkout_url: string }>(event, '/v1/checkouts', {

@@ -47,7 +47,9 @@ export default defineEventHandler(async (event) => {
     sites: sites?.n ?? 0,
     // The plan's site limit counts live sites
     liveSites: sites?.live ?? 0,
-    canTrial: !account.trialUsed && account.plan === 'free',
+    // The free trial (by card): new subscribers only
+    canTrial: methods.card && !account.trialUsed && account.plan === 'free' && !subscription
+      && !(payments.results ?? []).some(p => p.status === 'paid' || p.status === 'refunded'),
     checkoutEnabled: Object.values(methods).some(Boolean),
     // The Wedding pass, paid once: how it can be paid, and whether this account would gain from it
     weddingPass: {

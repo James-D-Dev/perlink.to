@@ -50,7 +50,7 @@
             <MarketingMkHeroBackdrop :fade="false" />
             <div class="min-w-0 flex-1">
               <p class="font-medium text-ink">{{ t('dashboard.billing.trial.title') }}</p>
-              <p class="mt-0.5 text-sm text-ink-muted">{{ t('dashboard.billing.trial.text') }}</p>
+              <p class="mt-0.5 text-sm text-ink-muted">{{ t('dashboard.billing.trial.text', { price: formatUsd(PLAN_PRICES_USD[TRIAL_PLAN].monthly) }) }}</p>
             </div>
             <UButton icon="i-lucide-sparkles" :loading="startingTrial" :label="t('dashboard.billing.trial.start')" @click="startTrial" />
           </div>
@@ -87,7 +87,7 @@
 
 <script setup lang="ts">
 import { LANGUAGE_INFO, toAppLanguage } from '#shared/language'
-import { formatVnd, isPlanId } from '#shared/plans'
+import { PLAN_PRICES_USD, TRIAL_PLAN, formatUsd, formatVnd, isPlanId } from '#shared/plans'
 
 const STATUS_COLOR: Record<string, 'success' | 'warning' | 'error' | 'neutral'> = { paid: 'success', submitted: 'warning', rejected: 'error' }
 
@@ -108,6 +108,7 @@ const subscriptionLine = computed(() => {
   const sub = info.value?.subscription
   if (!sub) return ''
   if (sub.status === 'past_due' || sub.status === 'unpaid') return t('dashboard.billing.subscription.pastDue')
+  if (sub.status === 'on_trial' && sub.renewsAt) return t('dashboard.billing.subscription.trial', { date: formatDate(sub.renewsAt) })
   if (sub.status === 'cancelled' && sub.endsAt) return t('dashboard.billing.subscription.ends', { date: formatDate(sub.endsAt) })
   if (sub.renewsAt) return t('dashboard.billing.subscription.renews', { date: formatDate(sub.renewsAt) })
   return ''
@@ -138,12 +139,12 @@ const startingTrial = ref(false)
 async function startTrial() {
   startingTrial.value = true
   try {
-    const res = await $fetch<{ expiresAt: string }>('/api/billing/trial', { method: 'POST' })
-    await refresh()
-    toast.add({ title: t('dashboard.billing.trial.started', { date: formatDate(res.expiresAt) }), color: 'success' })
+    // Creem's checkout: the card is saved, nothing charged today
+    const { url } = await $fetch<{ url: string }>('/api/billing/trial', { method: 'POST' })
+    useAnalytics().track('trial_checkout', { from: 'upgrade' })
+    await navigateTo(url, { external: true })
   } catch (error: any) {
     toast.add({ title: t('dashboard.billing.trial.failed'), description: error?.data?.statusMessage, color: 'error' })
-  } finally {
     startingTrial.value = false
   }
 }

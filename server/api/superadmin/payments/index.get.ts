@@ -43,8 +43,12 @@ export default defineEventHandler(async (event) => {
     // Accounts that took the free trial, and whether they paid afterwards
     db.prepare(`
       SELECT pr.id, pr.email, pr.name, pr.avatar, pr.plan, pr.plan_expires_at, pr.created_at,
-        (SELECT MIN(paid_at) FROM payments WHERE user_id = pr.id AND status = 'paid') AS first_paid
-      FROM profiles pr WHERE pr.trial_used = 1
+        (SELECT MIN(paid_at) FROM payments WHERE user_id = pr.id AND status = 'paid') AS first_paid,
+        s.status AS sub_status, s.created_at AS sub_created, COALESCE(s.renews_at, s.ends_at) AS sub_ends
+      FROM profiles pr
+      -- A trial by card is the account's first Creem subscription
+      LEFT JOIN subscriptions s ON s.id = (SELECT id FROM subscriptions WHERE user_id = pr.id AND id LIKE 'sub_%' ORDER BY created_at LIMIT 1)
+      WHERE pr.trial_used = 1
     `),
   ])
   const packRows = (packs?.results ?? []) as {
@@ -99,10 +103,12 @@ export default defineEventHandler(async (event) => {
   const trialRows = (trials?.results ?? []) as {
     id: string; email: string | null; name: string | null; avatar: string | null; plan: string | null
     plan_expires_at: string | null; created_at: string; first_paid: string | null
+    sub_status: string | null; sub_created: string | null; sub_ends: string | null
   }[]
   // SQLite's "YYYY-MM-DD HH:MM:SS", like the other rows' dates
   const sqlTime = (ms: number) => new Date(ms).toISOString().slice(0, 19).replace('T', ' ')
   const trialPayments = trialRows.map((t) => {
+    if (t.sub_status) return cardTrial(t)
     const ends = t.plan_expires_at ? Date.parse(t.plan_expires_at) : NaN
     const stillTrial = !t.first_paid && t.plan === TRIAL_PLAN && Number.isFinite(ends)
     // No start is stored: while the plan is still the trial's, it began TRIAL_DAYS before it ends
@@ -137,6 +143,29 @@ export default defineEventHandler(async (event) => {
       firstPaidAt: t.first_paid,
     }
   })
+  /** A trial by card (Creem): charged when it ends unless cancelled first */
+  function cardTrial(t: typeof trialRows[number]) {
+    const ends = t.sub_ends && Date.parse(t.sub_ends) > Date.now() ? t.sub_ends : null
+    const status = t.first_paid ? 'converted'
+      : t.sub_status === 'on_trial' && ends ? 'trial'
+        : t.sub_status === 'cancelled' && ends ? 'trial_cancelled'
+          : 'trial_ended'
+    return {
+      ...base(t),
+      method: 'card_trial',
+      status,
+      createdAt: t.sub_created ?? t.created_at,
+      trialEndsAt: t.first_paid ? null : ends,
+    }
+  }
+  function base(t: typeof trialRows[number]) {
+    return {
+      id: `trial:${t.id}`, userId: t.id, email: t.email, name: t.name, avatar: t.avatar,
+      plan: TRIAL_PLAN, period: null, product: 'trial', amount: 0, amountUsd: 0, code: '',
+      network: null, token: null, txHash: null, check: null, checkText: null,
+      submittedAt: null, reviewedAt: null, paidAt: null, firstPaidAt: t.first_paid,
+    }
+  }
   if (filter === 'trial') {
     return {
       counts: countsOf(),

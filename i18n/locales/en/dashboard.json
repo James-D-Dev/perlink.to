@@ -956,7 +956,7 @@
       },
       "trial": {
         "title": "Try Plus free for 7 days",
-        "text": "Pro themes, 10 sites and a year of analytics. No card needed; it goes back to Free when it ends.",
+        "text": "Pro themes, 10 sites and a year of analytics. Add a card: nothing is charged today, then {price} a month after 7 days. Cancel any time before.",
         "start": "Start free trial",
         "started": "Plus is on until {date}",
         "failed": "Couldn't start the trial"
@@ -1078,6 +1078,7 @@
       },
       "subscription": {
         "renews": "Renews on {date}",
+        "trial": "Free trial · first charge on {date}",
         "ends": "Canceled · ends on {date}",
         "pastDue": "Payment failed · update your card",
         "manage": "Manage subscription"

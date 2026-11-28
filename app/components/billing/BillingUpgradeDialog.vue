@@ -42,15 +42,12 @@
 
 <script setup lang="ts">
 import { PLAN_LIMITS, PLAN_ORDER, TRIAL_PLAN } from '#shared/plans'
-import { LANGUAGE_INFO, toAppLanguage } from '#shared/language'
 
 // Shown when something needs a higher plan (see useUpgradePrompt)
-const { t, locale } = useI18n()
-// Dates in the dashboard language (English as day-month, like the rest of the app)
-const intlLocale = computed(() => { const lang = toAppLanguage(locale.value); return lang === 'en' ? 'en-GB' : LANGUAGE_INFO[lang].intl })
+const { t } = useI18n()
 const toast = useToast()
 const { reason, close } = useUpgradePrompt()
-const { info, ensure, refresh } = useBilling()
+const { info, ensure } = useBilling()
 
 const startingTrial = ref(false)
 
@@ -65,16 +62,12 @@ watch(reason, (value) => {
 async function startTrial() {
   startingTrial.value = true
   try {
-    const res = await $fetch<{ expiresAt: string }>('/api/billing/trial', { method: 'POST' })
-    await refresh()
-    close()
-    toast.add({
-      title: t('dashboard.billing.trial.started', { date: new Date(res.expiresAt).toLocaleDateString(intlLocale.value) }),
-      color: 'success',
-    })
+    // Creem's checkout: the card is saved, nothing charged today
+    const { url } = await $fetch<{ url: string }>('/api/billing/trial', { method: 'POST' })
+    useAnalytics().track('trial_checkout', { from: 'prompt', feature: reason.value?.feature })
+    await navigateTo(url, { external: true })
   } catch (error: any) {
     toast.add({ title: t('dashboard.billing.trial.failed'), description: error?.data?.statusMessage, color: 'error' })
-  } finally {
     startingTrial.value = false
   }
 }

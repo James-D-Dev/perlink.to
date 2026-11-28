@@ -95,7 +95,7 @@
                       <p class="flex flex-wrap items-center gap-2">
                         <span class="font-semibold text-ink">{{ title(p) }}</span>
                         <span v-if="p.period" class="rounded-full px-2 py-0.5 text-[11px] font-medium" :class="periodClass(p)">{{ p.period === 'annual' ? 'Yearly' : 'Monthly' }}</span>
-                        <span v-else-if="p.method === 'trial'" class="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">Free · {{ TRIAL_DAYS }} days</span>
+                        <span v-else-if="isTrial(p)" class="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">Free · {{ TRIAL_DAYS }} days</span>
                         <span v-else-if="isPack(p)" class="rounded-full bg-fuchsia-500/10 px-2 py-0.5 text-[11px] font-medium text-fuchsia-500">One-time</span>
                       </p>
                       <NuxtLink
@@ -136,14 +136,14 @@
                       <span class="truncate">{{ refText(p) }}</span>
                       <UIcon :name="copied === refText(p) ? 'i-lucide-check' : 'i-lucide-copy'" class="size-3 shrink-0" />
                     </button>
-                    <template v-if="p.method === 'trial'">
+                    <template v-if="isTrial(p)">
                       <span v-if="p.trialEndsAt" class="inline-flex items-center gap-1.5">
                         <UIcon name="i-lucide-calendar" class="size-3.5" />
                         {{ formatDate(p.createdAt) }} → {{ formatDate(p.trialEndsAt) }}
                       </span>
                       <span v-else class="inline-flex items-center gap-1.5">
                         <UIcon name="i-lucide-user-plus" class="size-3.5" />
-                        Joined {{ formatDate(p.createdAt) }}
+                        {{ p.method === 'card_trial' ? 'Started' : 'Joined' }} {{ formatDate(p.createdAt) }}
                       </span>
                       <span v-if="p.firstPaidAt" class="inline-flex items-center gap-1.5 text-success">
                         <UIcon name="i-lucide-circle-check" class="size-3.5" />
@@ -255,7 +255,8 @@ const METHOD: Record<string, { label: string; icon: string; text: string }> = {
   lemon: { label: 'Card · Lemon Squeezy', icon: 'i-lucide-credit-card', text: 'text-yellow-500' },
   bank: { label: 'Bank transfer', icon: 'i-lucide-landmark', text: 'text-emerald-500' },
   crypto: { label: 'Crypto', icon: 'i-lucide-bitcoin', text: 'text-amber-500' },
-  trial: { label: 'Free trial · no payment', icon: 'i-lucide-gift', text: 'text-primary' },
+  trial: { label: 'Free trial · no card', icon: 'i-lucide-gift', text: 'text-primary' },
+  card_trial: { label: 'Free trial · card saved, charged when it ends', icon: 'i-lucide-credit-card', text: 'text-sky-500' },
 }
 
 const STATUS: Record<string, { label: string; icon: string; class: string }> = {
@@ -266,6 +267,7 @@ const STATUS: Record<string, { label: string; icon: string; class: string }> = {
   refunded: { label: 'Refunded', icon: 'i-lucide-undo-2', class: 'bg-orange-500/10 text-orange-500 ring-orange-500/25' },
   expired: { label: 'Expired', icon: 'i-lucide-timer-off', class: 'bg-sand text-ink-muted ring-line' },
   trial: { label: 'On trial', icon: 'i-lucide-gift', class: 'bg-primary/10 text-primary ring-primary/25' },
+  trial_cancelled: { label: 'Cancelled trial', icon: 'i-lucide-circle-x', class: 'bg-orange-500/10 text-orange-500 ring-orange-500/25' },
   trial_ended: { label: 'Trial ended', icon: 'i-lucide-timer-off', class: 'bg-sand text-ink-muted ring-line' },
   converted: { label: 'Paid after', icon: 'i-lucide-circle-check', class: 'bg-success/10 text-success ring-success/25' },
 }
@@ -329,12 +331,13 @@ const productTile = (p: Payment): { class: string; icon?: string; emoji?: string
 }
 
 const PACK_EMOJI: Record<string, string> = { valentine: '💝', birthday: '🎂', proposal: '💍', wedding: '💒', christmas: '🎄', halloween: '🎃', newyear: '🎆', tet: '🧧' }
+const isTrial = (p: Payment) => p.method === 'trial' || p.method === 'card_trial'
 const isPack = (p: Payment) => !!p.product?.startsWith('pack:')
 const packId = (p: Payment) => p.product!.slice(5)
 const capital = (s: string) => `${s.charAt(0).toUpperCase()}${s.slice(1)}`
 
 const title = (p: Payment) => {
-  if (p.method === 'trial') return `${capital(p.plan ?? 'plus')} free trial`
+  if (isTrial(p)) return `${capital(p.plan ?? 'plus')} free trial`
   if (p.product === 'wedding') return 'Wedding pass'
   if (isPack(p)) return `${capital(packId(p))} room pack`
   return `${capital(p.plan ?? 'Unknown')} plan`
@@ -342,7 +345,7 @@ const title = (p: Payment) => {
 const periodClass = (p: Payment) => p.period === 'annual' ? 'bg-primary/10 text-primary' : 'bg-sand text-ink-muted'
 
 const amount = (p: Payment) => {
-  if (p.method === 'trial') return '$0'
+  if (isTrial(p)) return '$0'
   if (p.method === 'crypto') return `${usd(p.amountUsd ?? 0)}${p.token ? ` ${p.token}` : ''}`
   if (p.amountUsd != null && p.method !== 'bank') return usd(p.amountUsd)
   return formatVnd(p.amount)

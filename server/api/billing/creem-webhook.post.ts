@@ -90,6 +90,8 @@ export default defineEventHandler(async (event) => {
         renews_at = excluded.renews_at, ends_at = excluded.ends_at, updated_at = datetime('now')`)
       .bind(sub.id, userId, plan, period, status, status === 'cancelled' || status === 'expired' ? null : periodEnd, endsAt)
       .run()
+    // A trial started (with a card): the account's one free trial is used
+    if (status === 'on_trial') await db.prepare('UPDATE profiles SET trial_used = 1 WHERE id = ?').bind(userId).run()
     return { userId, plan, period, status, periodEnd, endsAt, fromPlan: known?.plan }
   }
 
@@ -153,7 +155,8 @@ export default defineEventHandler(async (event) => {
     const saved = await saveSubscription(sub, null)
     if (!saved) return { ok: true }
     const tran = sub.last_transaction
-    if (tran?.id) {
+    // A trial's $0 card check isn't a payment
+    if (tran?.id && usd(tran.amount_paid ?? tran.amount) > 0) {
       const prefix = `creem:sub:${sub.id}:`
       const earlier = await db.prepare('SELECT 1 FROM payments WHERE provider_ref LIKE ? LIMIT 1').bind(`${prefix}%`).first()
       // Only the first one gets the "you're upgraded" screen

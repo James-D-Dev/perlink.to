@@ -956,7 +956,7 @@
       },
       "trial": {
         "title": "Dùng thử Plus 7 ngày, miễn phí",
-        "text": "Theme Pro, 10 trang và thống kê cả năm. Không cần thẻ, hết hạn tự về gói Miễn phí.",
+        "text": "Theme Pro, 10 trang và thống kê cả năm. Thêm thẻ: hôm nay không trừ tiền, sau 7 ngày mới tính {price}/tháng. Huỷ bất cứ lúc nào trước đó.",
         "start": "Dùng thử miễn phí",
         "started": "Đã bật Plus đến {date}",
         "failed": "Không bật được dùng thử"
@@ -1078,6 +1078,7 @@
       },
       "subscription": {
         "renews": "Gia hạn ngày {date}",
+        "trial": "Đang dùng thử · trừ tiền lần đầu ngày {date}",
         "ends": "Đã huỷ · kết thúc ngày {date}",
         "pastDue": "Thanh toán lỗi · hãy cập nhật thẻ",
         "manage": "Quản lý thuê bao"
