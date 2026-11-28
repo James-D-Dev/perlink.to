@@ -6,6 +6,8 @@ import { CRYPTO_NETWORK_BY_ID } from '#shared/crypto'
 import { paymentProducts } from '../../../utils/weddingPass'
 import { TRIAL_DAYS, TRIAL_PLAN } from '#shared/plans'
 
+/** Trials have taken a card since this day (before, they were free with no card) */
+const CARD_TRIALS_FROM = '2026-11-29'
 const FILTERS = ['submitted', 'paid', 'refunded', 'trial', 'all'] as const
 type Filter = typeof FILTERS[number]
 
@@ -46,8 +48,9 @@ export default defineEventHandler(async (event) => {
         (SELECT MIN(paid_at) FROM payments WHERE user_id = pr.id AND status = 'paid') AS first_paid,
         s.status AS sub_status, s.created_at AS sub_created, COALESCE(s.renews_at, s.ends_at) AS sub_ends
       FROM profiles pr
-      -- A trial by card is the account's first Creem subscription
+      -- A trial by card is the account's first Creem subscription, from when trials took a card
       LEFT JOIN subscriptions s ON s.id = (SELECT id FROM subscriptions WHERE user_id = pr.id AND id LIKE 'sub_%' ORDER BY created_at LIMIT 1)
+        AND s.created_at >= '${CARD_TRIALS_FROM}'
       WHERE pr.trial_used = 1
     `),
   ])
