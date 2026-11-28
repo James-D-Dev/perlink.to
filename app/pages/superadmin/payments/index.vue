@@ -350,7 +350,8 @@ const amount = (p: Payment) => {
 
 const refText = (p: Payment) => p.method === 'bank' ? `PERLINK ${p.code}` : p.code
 
-const formatDate = (value: string) => new Date(`${value.replace(' ', 'T')}Z`).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+// SQLite's "YYYY-MM-DD HH:MM:SS" (UTC) or an ISO time
+const formatDate = (value: string) => new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(value) ? value : `${value.replace(' ', 'T')}Z`).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
 
 const timeline = (p: Payment) => [
   `Created ${formatDate(p.createdAt)}`,
