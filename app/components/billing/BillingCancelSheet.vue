@@ -1,7 +1,7 @@
 <template>
   <!-- Cancelling a card plan, with why (from the upgrade page), or only the
        why, once, for a plan cancelled in Creem's portal -->
-  <AppSheet v-model:open="open" :title="title" :ui="{ content: 'max-w-md' }" @after:leave="reset">
+  <AppSheet v-model:open="open" :title="title" no-autofocus :ui="{ content: 'max-w-md' }" @after:leave="reset">
     <template #content>
       <div class="px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-7 sm:pb-6">
         <template v-if="!done">
