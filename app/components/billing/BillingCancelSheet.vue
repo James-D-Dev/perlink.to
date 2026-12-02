@@ -5,9 +5,7 @@
     <template #content>
       <div class="px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-7 sm:pb-6">
         <template v-if="!done">
-          <div class="mx-auto flex size-14 items-center justify-center rounded-2xl bg-sand text-ink-soft">
-            <UIcon name="i-lucide-heart-crack" class="size-7" />
-          </div>
+          <div class="mx-auto flex size-16 items-center justify-center text-5xl leading-none" aria-hidden="true">🙇</div>
           <h2 class="mt-4 text-center text-lg font-semibold text-ink">{{ title }}</h2>
           <p v-if="mode === 'cancel'" class="mt-1.5 text-center text-sm text-ink-muted">
             {{ until ? t(isTrial ? 'dashboard.billing.cancel.keepsTrial' : 'dashboard.billing.cancel.keeps', { plan: planName, date: until }) : t('dashboard.billing.cancel.noCharge') }}
