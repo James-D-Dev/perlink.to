@@ -85,6 +85,7 @@ const UBadge = resolveComponent('UBadge')
 const UAvatar = resolveComponent('UAvatar')
 const UButton = resolveComponent('UButton')
 const UDropdownMenu = resolveComponent('UDropdownMenu')
+const UIcon = resolveComponent('UIcon')
 
 interface BioPageRow {
   id: string
@@ -94,6 +95,7 @@ interface BioPageRow {
   avatarUrl: string | null
   templateId: string
   isPublished: boolean
+  hasPassword: boolean
   viewCount: number
   createdAt: string
   updatedAt: string
@@ -197,11 +199,16 @@ const columns: TableColumn<BioPageRow>[] = [
     header: 'Status',
     cell: ({ row }) => {
       const bio = row.original
-      return h(UBadge, {
-        variant: 'subtle',
-        color: bio.isPublished ? 'success' : 'neutral',
-        size: 'sm'
-      }, () => bio.isPublished ? 'Published' : 'Draft')
+      return h('div', { class: 'flex items-center gap-1.5' }, [
+        bio.hasPassword
+          ? h('span', { title: 'Password protected', class: 'inline-flex' }, [h(UIcon, { name: 'i-lucide-lock', class: 'size-4 text-warning' })])
+          : null,
+        h(UBadge, {
+          variant: 'subtle',
+          color: bio.isPublished ? 'success' : 'neutral',
+          size: 'sm'
+        }, () => bio.isPublished ? 'Published' : 'Draft')
+      ])
     }
   },
   {
