@@ -92,6 +92,7 @@
     <BillingUpgradeDialog />
     <BillingPackDialog />
     <BillingCelebration />
+    <BillingCancelSheet />
     <HelpCenter :launcher="false" />
     <SupportChat />
   </UDashboardGroup>

@@ -33,6 +33,11 @@ export default defineEventHandler(async (event) => {
       .catch(() => null),
     weddingPassByCard(event),
   ])
+  // Cancelled outside the dashboard (Creem's portal) and not asked why yet:
+  // the dashboard asks once
+  const askCancelReason = !!subscription && subscription.id.startsWith('sub_') && ['cancelled', 'expired'].includes(subscription.status)
+    && !(await db.prepare(`SELECT 1 FROM feedback WHERE user_id = ? AND type IN ('cancel', 'cancel_skipped') AND subject LIKE ? LIMIT 1`)
+      .bind(user.id, `${subscription.id} %`).first().catch(() => true))
   const products = await paymentProducts(event, (payments.results ?? []).map(p => p.id))
   return {
     plan: account.plan,
@@ -58,6 +63,8 @@ export default defineEventHandler(async (event) => {
       included: PLAN_ORDER.indexOf(account.plan) > PLAN_ORDER.indexOf(WEDDING_PASS.plan),
     },
     paymentMethods: methods,
+    /** The plan to ask about */
+    askCancelReason: askCancelReason ? subscription!.plan : null,
     celebrate: celebrate ? { paymentId: celebrate.id, plan: celebrate.plan } : null,
     subscription: subscription && subscription.status !== 'expired'
       ? { plan: subscription.plan, period: subscription.period, status: subscription.status, renewsAt: subscription.renews_at, endsAt: subscription.ends_at, portalUrl: subscription.id.startsWith('sub_') ? '/api/billing/portal' : subscription.portal_url }

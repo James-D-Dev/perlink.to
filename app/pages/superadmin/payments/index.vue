@@ -156,6 +156,11 @@
                     </span>
                   </div>
 
+                  <p v-if="p.cancelNote" class="mt-3 flex items-start gap-1.5 rounded-2xl bg-orange-500/5 px-3 py-2.5 text-xs text-ink-soft">
+                    <UIcon name="i-lucide-message-circle-warning" class="mt-px size-3.5 shrink-0 text-orange-500" />
+                    {{ p.cancelNote }}
+                  </p>
+
                   <!-- Crypto: what the chain says -->
                   <div v-if="p.method === 'crypto' && (p.txHash || p.checkText)" class="mt-3 space-y-1 rounded-2xl bg-sand/50 px-3 py-2.5 text-xs">
                     <p v-if="p.txHash" class="flex items-center gap-2 font-mono">
@@ -242,6 +247,8 @@ interface Payment {
   trialEndsAt?: string | null
   /** Free trials: paid for a plan afterwards */
   firstPaidAt?: string | null
+  /** Free trials: why they cancelled */
+  cancelNote?: string | null
 }
 
 interface Response {

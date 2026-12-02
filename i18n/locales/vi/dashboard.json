@@ -1083,6 +1083,37 @@
         "pastDue": "Thanh toán lỗi · hãy cập nhật thẻ",
         "manage": "Quản lý thuê bao"
       },
+      "cancel": {
+        "open": "Huỷ gói",
+        "title": "Huỷ gói {plan}?",
+        "askTitle": "Vì sao bạn huỷ gói {plan}?",
+        "keeps": "Bạn vẫn dùng {plan} đến {date}. Sau đó sẽ không bị trừ tiền nữa.",
+        "keepsTrial": "Bạn vẫn dùng thử {plan} đến {date} và sẽ không bị trừ tiền.",
+        "noCharge": "Bạn sẽ không bị trừ tiền nữa.",
+        "why": "Vì sao bạn muốn rời đi? (chọn bao nhiêu cũng được)",
+        "reasons": {
+          "price": "Giá cao quá",
+          "notNeeded": "Không cần các tính năng trả phí",
+          "missing": "Thiếu tính năng mình cần",
+          "hard": "Khó dùng",
+          "bugs": "Có lỗi, không hoạt động",
+          "shortTerm": "Chỉ cần dùng một thời gian",
+          "switching": "Chuyển sang dịch vụ khác",
+          "other": "Lý do khác"
+        },
+        "placeholder": "Điều gì sẽ khiến bạn ở lại hoặc quay lại? (không bắt buộc)",
+        "valued": "Góp ý của bạn rất quý báu với chúng tôi. Chúng tôi đọc từng góp ý.",
+        "keep": "Giữ gói {plan}",
+        "confirm": "Huỷ gói",
+        "send": "Gửi góp ý",
+        "skip": "Bỏ qua",
+        "thanks": "Cảm ơn bạn!",
+        "thanksText": "Góp ý của bạn rất quý báu với chúng tôi. Chúng tôi sẽ cố gắng cập nhật, làm Perlink tốt hơn và mong sớm được đón bạn quay lại.",
+        "done": "Đã huỷ gói. Bạn vẫn dùng được {plan} đến {date}.",
+        "doneTrial": "Đã huỷ dùng thử, bạn sẽ không bị trừ tiền. {plan} vẫn bật đến {date}.",
+        "close": "Đóng",
+        "failed": "Không huỷ được"
+      },
       "usdNoteBank": "Giá theo đô la Mỹ, có thể cộng thuế khi thanh toán. Tại Việt Nam bạn cũng có thể chuyển khoản (VietQR) bằng VND.",
       "switch": {
         "title": "Chuyển sang gói {plan}?",

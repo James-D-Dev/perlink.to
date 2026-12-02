@@ -30,6 +30,14 @@
               <!-- A card subscription: when it renews or ends, and where to manage it -->
               <p v-if="(info.liveSites ?? info.sites) > info.limits.sites" class="mt-1 text-sm text-warning">{{ t('dashboard.billing.status.overLimit', { used: info.liveSites ?? info.sites, max: info.limits.sites }) }}</p>
               <p v-if="subscriptionLine" class="mt-0.5 text-sm" :class="info.subscription?.status === 'past_due' ? 'text-error' : 'text-ink-muted'">{{ subscriptionLine }}</p>
+              <button
+                v-if="['on_trial', 'active', 'past_due'].includes(info.subscription?.status ?? '')"
+                type="button"
+                class="mt-1 text-sm text-ink-muted underline decoration-line underline-offset-2 hover:text-error"
+                @click="cancelPlan()"
+              >
+                {{ t('dashboard.billing.cancel.open') }}
+              </button>
             </div>
             <UButton
               v-if="info.subscription?.portalUrl"
@@ -102,6 +110,7 @@ const route = useRoute()
 useSeoMeta({ title: () => t('dashboard.upgrade.seoTitle'), robots: 'noindex' })
 
 const { info, refresh } = useBilling()
+const { cancel: cancelPlan } = useCancelPlan()
 onMounted(refresh)
 
 const subscriptionLine = computed(() => {

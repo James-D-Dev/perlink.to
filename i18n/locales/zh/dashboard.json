@@ -1083,6 +1083,37 @@
         "pastDue": "付款失败 · 请更新你的银行卡",
         "manage": "管理订阅"
       },
+      "cancel": {
+        "open": "取消套餐",
+        "title": "要取消 {plan} 吗？",
+        "askTitle": "你为什么取消了 {plan}？",
+        "keeps": "你可以继续使用 {plan} 至 {date}，之后不会再扣款。",
+        "keepsTrial": "{plan} 试用将持续到 {date}，不会扣款。",
+        "noCharge": "之后不会再扣款。",
+        "why": "你为什么要离开？（可多选）",
+        "reasons": {
+          "price": "价格太高",
+          "notNeeded": "不需要付费功能",
+          "missing": "缺少我需要的功能",
+          "hard": "不好用",
+          "bugs": "有问题，用不了",
+          "shortTerm": "只是短期需要",
+          "switching": "换用其他服务",
+          "other": "其他原因"
+        },
+        "placeholder": "怎样才能让你留下或回来？（选填）",
+        "valued": "你的意见对我们非常宝贵，我们会认真阅读每一条。",
+        "keep": "保留 {plan}",
+        "confirm": "取消套餐",
+        "send": "提交意见",
+        "skip": "跳过",
+        "thanks": "谢谢你！",
+        "thanksText": "你的意见对我们非常宝贵。我们会努力改进 Perlink，期待很快再次见到你。",
+        "done": "套餐已取消。你可以继续使用 {plan} 至 {date}。",
+        "doneTrial": "试用已取消，不会扣款。{plan} 将保留至 {date}。",
+        "close": "关闭",
+        "failed": "无法取消"
+      },
       "usdNoteBank": "价格以美元计；结账时可能会产生税费。在越南也可以通过银行转账（VietQR）以越南盾付款。",
       "switch": {
         "title": "切换到 {plan}？",

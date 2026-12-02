@@ -15,6 +15,8 @@ export interface BillingInfo {
   weddingPass?: { bank: boolean; card: boolean; included: boolean }
   /** Ways to pay that are set up */
   paymentMethods?: { card?: boolean; bank: boolean; crypto: boolean }
+  /** Cancelled in Creem's portal: ask why, once */
+  askCancelReason?: PlanId | null
   /** An approved payment whose "you're upgraded" screen hasn't been shown yet */
   celebrate?: { paymentId: string; plan: PlanId } | null
   /** The card subscription (Creem), to manage or cancel it */
@@ -50,6 +52,16 @@ export function useBilling() {
   }
 
   return { info, loading, refresh, ensure }
+}
+
+/** The cancel sheet (BillingCancelSheet in the dashboard layout): cancel a card plan, or only say why */
+export function useCancelPlan() {
+  const request = useState<'cancel' | 'ask' | null>('billing-cancel', () => null)
+  return {
+    request,
+    cancel: () => { request.value = 'cancel' },
+    close: () => { request.value = null },
+  }
 }
 
 /**

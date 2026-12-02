@@ -1083,6 +1083,37 @@
         "pastDue": "Payment failed · update your card",
         "manage": "Manage subscription"
       },
+      "cancel": {
+        "open": "Cancel plan",
+        "title": "Cancel {plan}?",
+        "askTitle": "Why did you cancel {plan}?",
+        "keeps": "You keep {plan} until {date}. Nothing more will be charged after that.",
+        "keepsTrial": "Your trial of {plan} runs until {date}, and you won't be charged.",
+        "noCharge": "Nothing more will be charged.",
+        "why": "Why are you leaving? (pick any)",
+        "reasons": {
+          "price": "Too expensive",
+          "notNeeded": "I don't need the paid features",
+          "missing": "A feature I need is missing",
+          "hard": "Hard to use",
+          "bugs": "Something didn't work",
+          "shortTerm": "I only needed it for a while",
+          "switching": "Moving to another service",
+          "other": "Something else"
+        },
+        "placeholder": "What would make you stay, or come back? (optional)",
+        "valued": "Your feedback means a lot to us. We read every message.",
+        "keep": "Keep {plan}",
+        "confirm": "Cancel plan",
+        "send": "Send feedback",
+        "skip": "Skip",
+        "thanks": "Thank you!",
+        "thanksText": "Your feedback is really valuable to us. We'll keep working to make Perlink better, and we hope to welcome you back soon.",
+        "done": "Your plan is cancelled. You can keep using {plan} until {date}.",
+        "doneTrial": "Your trial is cancelled and you won't be charged. {plan} stays on until {date}.",
+        "close": "Close",
+        "failed": "Couldn't cancel"
+      },
       "usdNoteBank": "Prices in US dollars; taxes may apply at checkout. In Vietnam you can also pay by bank transfer (VietQR) in VND.",
       "switch": {
         "title": "Switch to {plan}?",

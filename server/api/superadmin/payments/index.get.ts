@@ -46,6 +46,7 @@ export default defineEventHandler(async (event) => {
     db.prepare(`
       SELECT pr.id, pr.email, pr.name, pr.avatar, pr.plan, pr.plan_expires_at, pr.created_at,
         (SELECT MIN(paid_at) FROM payments WHERE user_id = pr.id AND status = 'paid') AS first_paid,
+        (SELECT subject || char(10) || message FROM feedback WHERE user_id = pr.id AND type = 'cancel' ORDER BY id DESC LIMIT 1) AS cancel_note,
         s.status AS sub_status, s.created_at AS sub_created, COALESCE(s.renews_at, s.ends_at) AS sub_ends
       FROM profiles pr
       -- A trial by card is the account's first Creem subscription, from when trials took a card
@@ -106,7 +107,7 @@ export default defineEventHandler(async (event) => {
   const trialRows = (trials?.results ?? []) as {
     id: string; email: string | null; name: string | null; avatar: string | null; plan: string | null
     plan_expires_at: string | null; created_at: string; first_paid: string | null
-    sub_status: string | null; sub_created: string | null; sub_ends: string | null
+    cancel_note: string | null; sub_status: string | null; sub_created: string | null; sub_ends: string | null
   }[]
   // SQLite's "YYYY-MM-DD HH:MM:SS", like the other rows' dates
   const sqlTime = (ms: number) => new Date(ms).toISOString().slice(0, 19).replace('T', ' ')
@@ -161,12 +162,21 @@ export default defineEventHandler(async (event) => {
       trialEndsAt: t.first_paid ? null : ends,
     }
   }
+  function cancelNote(note: string | null) {
+    if (!note) return null
+    const [subject = '', ...rest] = note.split('\n')
+    const reasons = subject.split(' · ').pop()
+    const message = rest.join('\n')
+    return [reasons !== '-' ? reasons : '', message !== '-' ? `“${message}”` : ''].filter(Boolean).join(' · ') || null
+  }
   function base(t: typeof trialRows[number]) {
     return {
       id: `trial:${t.id}`, userId: t.id, email: t.email, name: t.name, avatar: t.avatar,
       plan: TRIAL_PLAN, period: null, product: 'trial', amount: 0, amountUsd: 0, code: '',
       network: null, token: null, txHash: null, check: null, checkText: null,
       submittedAt: null, reviewedAt: null, paidAt: null, firstPaidAt: t.first_paid,
+      /** Why they cancelled (the cancel form): reasons, then what they wrote */
+      cancelNote: cancelNote(t.cancel_note),
     }
   }
   if (filter === 'trial') {
