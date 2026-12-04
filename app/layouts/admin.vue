@@ -35,6 +35,7 @@
           :label="collapsed ? undefined : t('nav.createSite')"
           :square="collapsed"
           :block="!collapsed"
+          class="shrink-0"
           :class="collapsed && 'mx-auto'"
           :aria-label="collapsed ? t('nav.createSite') : undefined"
         />
