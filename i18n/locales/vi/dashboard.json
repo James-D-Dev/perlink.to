@@ -105,6 +105,11 @@
         "header": "Đầu trang",
         "blog": "Blog"
       },
+      "roomFirst": {
+        "title": "Trang của bạn đang ở chế độ 3D room trước",
+        "text": "Khi truy cập, khách sẽ thấy phòng 3D đầu tiên và có thể chạm một lần để chuyển sang trang này.",
+        "switch": "Hiện phòng 3D trước"
+      },
       "room": {
         "heading": "Phòng 3D của bạn",
         "objects": "{n} đồ vật. Bày biện phòng và chọn khung cảnh xung quanh theo ý bạn.",

@@ -218,6 +218,23 @@
             <div class="rounded-3xl bg-paper p-4 ring-1 ring-line sm:p-6 lg:col-span-7">
               <h2 class="mb-5 hidden text-xl font-semibold text-ink lg:block">{{ editorTabs.find((tab) => tab.value === pane)?.label }}</h2>
               <template v-if="pane === 'content'">
+                <!-- The page isn't what visitors see first: say so, and let it be switched -->
+                <div v-if="pageMode === '3d'" class="mb-4 flex items-start gap-3 rounded-2xl bg-violet-50 p-3 ring-1 ring-violet-200 sm:p-4 dark:bg-violet-400/10 dark:ring-violet-300/25">
+                  <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-300">
+                    <UIcon name="i-lucide-box" class="size-5" />
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-sm font-medium text-violet-950 dark:text-violet-100">{{ t('dashboard.editor.roomFirst.title') }}</p>
+                    <p class="mt-0.5 text-sm text-violet-900/75 dark:text-violet-100/75">{{ t('dashboard.editor.roomFirst.text') }}</p>
+                  </div>
+                  <USwitch
+                    :model-value="true"
+                    class="mt-1.5 shrink-0"
+                    :aria-label="t('dashboard.editor.roomFirst.switch')"
+                    @update:model-value="setPageMode($event ? '3d' : '2d')"
+                  />
+                </div>
+
                 <!-- Phones: the page itself (tap a part to change it) or the
                      list of sections (to reorder, hide, add) -->
                 <div v-if="swipeable && !isEmptyPage" class="mb-4 grid grid-cols-2 gap-1 rounded-full bg-sand p-1 ring-1 ring-line lg:hidden" role="tablist">

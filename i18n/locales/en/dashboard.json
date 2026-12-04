@@ -105,6 +105,11 @@
         "header": "Header",
         "blog": "Blog"
       },
+      "roomFirst": {
+        "title": "Your site opens in 3D room first",
+        "text": "Visitors land in your 3D room and can switch to this page with one tap.",
+        "switch": "Show the 3D room first"
+      },
       "room": {
         "heading": "Your 3D room",
         "objects": "{n} objects. Furnish it and pick the scenery around it.",
