@@ -3,11 +3,13 @@ import { getDB } from './db'
 
 // Runtime switches from Superadmin → Settings (table app_settings)
 
-export type AppSettingKey = 'bank_payments'
+export type AppSettingKey = 'bank_payments' | 'promo'
 
 const DEFAULTS: Record<AppSettingKey, string> = {
   // VietQR bank transfers for plans; off, plans sell by card through Creem
   bank_payments: '0',
+  // The seasonal sale (utils/promo), as JSON; empty when there is none
+  promo: '',
 }
 
 export async function getSetting(event: H3Event, key: AppSettingKey): Promise<string> {

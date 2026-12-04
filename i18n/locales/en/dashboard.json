@@ -226,6 +226,18 @@
     "settings": {
       "placeholder": "Settings"
     },
+    "promo": {
+      "title": {
+        "christmas": "Christmas sale",
+        "newyear": "New Year sale",
+        "tet": "Tết sale",
+        "valentine": "Valentine's sale",
+        "sale": "Sale"
+      },
+      "text": "{percent}% off your first payment on any plan or 3D room pack, until {date}.",
+      "short": "{percent}% off, until {date}",
+      "applied": "Applied by itself at checkout."
+    },
     "upgrade": {
       "title": "Plans",
       "heading": "Choose your plan",
@@ -1233,6 +1245,25 @@
         "ga4": "Google Analytics → Admin → Data streams → the Measurement ID (G-…).",
         "gsc": "Search Console → Add property (URL prefix) → HTML tag → the content=\"…\" value."
       }
+    },
+    "occasion": {
+      "heading": "Special day",
+      "text": "The day this site is for. Two weeks before it comes round next year, we’ll email you a reminder to make a new one.",
+      "kind": "What day",
+      "kinds": {
+        "birthday": "Birthday",
+        "anniversary": "Anniversary",
+        "valentine": "Valentine’s Day",
+        "wedding": "Wedding anniversary",
+        "other": "Another special day"
+      },
+      "month": "Month",
+      "day": "Day",
+      "save": "Remind me",
+      "stop": "Stop reminders",
+      "on": "Reminder on",
+      "saved": "We’ll remind you on {date}",
+      "stopped": "Reminders stopped"
     },
     "privacy": {
       "heading": "Private page",

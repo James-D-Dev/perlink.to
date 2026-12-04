@@ -1,5 +1,6 @@
 import { getDB } from '../../utils/db'
 import { requireSuperadmin, SUPERADMIN_EMAIL } from '../../utils/superadmin'
+import { sourceGroup } from '#shared/signupSource'
 
 // Superadmin → Dashboard: how far people get after signing up, for those who
 // signed up in the last 30 / 90 days or ever (the admin account left out),
@@ -7,6 +8,10 @@ import { requireSuperadmin, SUPERADMIN_EMAIL } from '../../utils/superadmin'
 //
 // Steps: signed up → made a site → published it → 10+ views → paid
 // (a paid plan now, or any paid payment or room pack).
+//
+// Sources: the same steps for each place people first came from (saved from
+// migration 0043 on; older accounts are "unknown"), and the sites whose
+// visitors signed up.
 
 const VIEWS_GOAL = 10
 
@@ -19,7 +24,8 @@ export default defineEventHandler(async (event) => {
 
   const cohort = `
     WITH cohort AS (
-      SELECT p.id, p.email, p.name, p.avatar, p.created_at, COALESCE(p.plan, 'free') AS plan
+      SELECT p.id, p.email, p.name, p.avatar, p.created_at, COALESCE(p.plan, 'free') AS plan,
+        p.signup_source, p.signup_medium, p.signup_campaign
       FROM profiles p
       WHERE p.email IS NOT ? ${since}
     ),
@@ -33,7 +39,7 @@ export default defineEventHandler(async (event) => {
       UNION SELECT user_id FROM room_packs WHERE amount_usd > 0
     )`
 
-  const [steps, noSite, notPublished] = await db.batch([
+  const [steps, noSite, notPublished, people] = await db.batch([
     db.prepare(`${cohort}
       SELECT
         COUNT(*) AS signedUp,
@@ -55,7 +61,31 @@ export default defineEventHandler(async (event) => {
       WHERE s.published = 0
       ORDER BY s.first_site_at DESC LIMIT 8
     `).bind(SUPERADMIN_EMAIL),
+    db.prepare(`${cohort}
+      SELECT c.signup_source AS source, c.signup_medium AS medium, c.signup_campaign AS campaign,
+        CASE WHEN s.published = 1 THEN 1 ELSE 0 END AS published,
+        CASE WHEN c.plan != 'free' OR c.id IN (SELECT user_id FROM paid) THEN 1 ELSE 0 END AS paid
+      FROM cohort c LEFT JOIN sites s ON s.user_id = c.id
+    `).bind(SUPERADMIN_EMAIL),
   ])
+
+  // Per source group, and the sites that brought people in
+  const groups = new Map<string, { key: string; signedUp: number; published: number; paid: number }>()
+  const sites = new Map<string, { site: string; signedUp: number; paid: number }>()
+  for (const p of (people?.results ?? []) as { source: string | null; medium: string | null; campaign: string | null; published: number; paid: number }[]) {
+    const key = sourceGroup(p.source, p.medium)
+    const g = groups.get(key) ?? { key, signedUp: 0, published: 0, paid: 0 }
+    g.signedUp++
+    g.published += p.published
+    g.paid += p.paid
+    groups.set(key, g)
+    if (p.source === 'site' && p.campaign) {
+      const site = sites.get(p.campaign) ?? { site: p.campaign, signedUp: 0, paid: 0 }
+      site.signedUp++
+      site.paid += p.paid
+      sites.set(p.campaign, site)
+    }
+  }
 
   const n = (steps?.results?.[0] ?? {}) as Record<string, number>
   return {
@@ -68,6 +98,8 @@ export default defineEventHandler(async (event) => {
       { key: 'gotViews', count: n.gotViews || 0 },
       { key: 'paid', count: n.paid || 0 },
     ],
+    sources: [...groups.values()].sort((a, b) => (a.key === 'unknown' ? 1 : b.key === 'unknown' ? -1 : b.signedUp - a.signedUp)),
+    sites: [...sites.values()].sort((a, b) => b.signedUp - a.signedUp).slice(0, 8),
     stuck: {
       noSite: (noSite?.results ?? []) as { id: string; email: string; name: string | null; avatar: string | null; at: string }[],
       notPublished: (notPublished?.results ?? []) as { id: string; email: string; name: string | null; avatar: string | null; at: string }[],

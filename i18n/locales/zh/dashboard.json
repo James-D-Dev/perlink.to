@@ -226,6 +226,18 @@
     "settings": {
       "placeholder": "设置"
     },
+    "promo": {
+      "title": {
+        "christmas": "圣诞特惠",
+        "newyear": "新年特惠",
+        "tet": "春节特惠",
+        "valentine": "情人节特惠",
+        "sale": "特惠"
+      },
+      "text": "{date} 前，所有套餐和 3D 房间包首次付款享 {percent}% 折扣。",
+      "short": "{date} 前享 {percent}% 折扣",
+      "applied": "结账时自动使用。"
+    },
     "upgrade": {
       "title": "套餐",
       "heading": "选择你的套餐",
@@ -1233,6 +1245,25 @@
         "ga4": "Google Analytics → 管理 → 数据流 → 衡量 ID（G-…）。",
         "gsc": "Search Console → 添加资源（网址前缀）→ HTML 标记 → content=\"…\" 的值。"
       }
+    },
+    "occasion": {
+      "heading": "特别的日子",
+      "text": "这个网站为之而做的日子。明年这一天到来前两周，我们会发邮件提醒你做一个新的。",
+      "kind": "什么日子",
+      "kinds": {
+        "birthday": "生日",
+        "anniversary": "纪念日",
+        "valentine": "情人节",
+        "wedding": "结婚纪念日",
+        "other": "其他特别的日子"
+      },
+      "month": "月",
+      "day": "日",
+      "save": "提醒我",
+      "stop": "关闭提醒",
+      "on": "已开启提醒",
+      "saved": "我们会在 {date} 提醒你",
+      "stopped": "已关闭提醒"
     },
     "privacy": {
       "heading": "私密页面",

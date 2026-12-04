@@ -12,6 +12,15 @@
           <p class="mt-3 text-muted">{{ t('dashboard.upgrade.intro') }}</p>
         </div>
 
+        <!-- The seasonal sale (Superadmin → Settings) -->
+        <div v-if="promoView" class="mb-6 flex items-center gap-4 rounded-3xl bg-gradient-to-r from-rose-500/10 via-amber-400/10 to-emerald-500/10 p-5 ring-1 ring-rose-500/20">
+          <span class="text-4xl leading-none" aria-hidden="true">{{ promoView.emoji }}</span>
+          <div class="min-w-0">
+            <p class="font-semibold text-ink">{{ promoView.title }}</p>
+            <p class="mt-0.5 text-sm text-ink-soft">{{ promoView.text }} {{ t('dashboard.promo.applied') }}</p>
+          </div>
+        </div>
+
         <!-- Where the account stands -->
         <div v-if="info" class="mb-8 grid gap-3" :class="info.canTrial ? 'lg:grid-cols-2' : ''">
           <div class="flex flex-wrap items-center gap-4 rounded-3xl bg-paper ring-1 ring-line p-5 sm:flex-nowrap">
@@ -105,6 +114,7 @@ definePageMeta({
   colorMode: 'light',
 })
 const { t, locale } = useI18n()
+const { view: promoView } = usePromo()
 const toast = useToast()
 const route = useRoute()
 useSeoMeta({ title: () => t('dashboard.upgrade.seoTitle'), robots: 'noindex' })

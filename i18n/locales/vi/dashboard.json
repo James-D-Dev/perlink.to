@@ -226,6 +226,18 @@
     "settings": {
       "placeholder": "Cài đặt"
     },
+    "promo": {
+      "title": {
+        "christmas": "Ưu đãi Giáng sinh",
+        "newyear": "Ưu đãi năm mới",
+        "tet": "Ưu đãi Tết",
+        "valentine": "Ưu đãi Valentine",
+        "sale": "Ưu đãi"
+      },
+      "text": "Giảm {percent}% lần thanh toán đầu cho mọi gói và gói phòng 3D, đến hết {date}.",
+      "short": "Giảm {percent}%, đến hết {date}",
+      "applied": "Tự áp dụng khi thanh toán."
+    },
     "upgrade": {
       "title": "Gói dịch vụ",
       "heading": "Chọn gói của bạn",
@@ -1233,6 +1245,25 @@
         "ga4": "Google Analytics → Quản trị → Luồng dữ liệu → Mã đo lường (G-…).",
         "gsc": "Search Console → Thêm thuộc tính (Tiền tố URL) → Thẻ HTML → giá trị trong content=\"…\"."
       }
+    },
+    "occasion": {
+      "heading": "Ngày đặc biệt",
+      "text": "Ngày mà trang này dành cho. Hai tuần trước khi ngày ấy đến vào năm sau, chúng tôi sẽ gửi email nhắc bạn làm trang mới.",
+      "kind": "Dịp gì",
+      "kinds": {
+        "birthday": "Sinh nhật",
+        "anniversary": "Ngày kỷ niệm",
+        "valentine": "Valentine",
+        "wedding": "Kỷ niệm ngày cưới",
+        "other": "Ngày đặc biệt khác"
+      },
+      "month": "Tháng",
+      "day": "Ngày",
+      "save": "Nhắc tôi",
+      "stop": "Tắt nhắc",
+      "on": "Đã bật nhắc",
+      "saved": "Chúng tôi sẽ nhắc bạn vào {date}",
+      "stopped": "Đã tắt nhắc"
     },
     "privacy": {
       "heading": "Trang riêng tư",

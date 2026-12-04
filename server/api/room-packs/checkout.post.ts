@@ -3,6 +3,7 @@ import { createCreemCheckout, creemCatalog, creemEnabled, packKey } from '../../
 import { ownedPacks } from '../../utils/roomPacks'
 import { checkoutAffiliate } from '../../utils/affiliate'
 import { ROOM_PACKS, type RoomPackId } from '#shared/roomPacks'
+import { activePromo } from '../../utils/promo'
 
 const bodySchema = z.object({
   pack: z.enum(ROOM_PACKS.map(p => p.id) as [string, ...string[]]),
@@ -30,6 +31,7 @@ export default defineEventHandler(async (event) => {
     const productId = (await creemCatalog(event)).byKey[packKey(pack)]
     if (!productId) throw createError({ statusCode: 503, statusMessage: 'This pack is not on sale yet' })
     const url = await createCreemCheckout(event, {
+      discountCode: (await activePromo(event))?.code,
       productId,
       userId: user.id,
       email: user.email,

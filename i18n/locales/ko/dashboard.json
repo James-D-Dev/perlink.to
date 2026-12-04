@@ -226,6 +226,18 @@
     "settings": {
       "placeholder": "설정"
     },
+    "promo": {
+      "title": {
+        "christmas": "크리스마스 세일",
+        "newyear": "새해 세일",
+        "tet": "뗏 세일",
+        "valentine": "발렌타인 세일",
+        "sale": "세일"
+      },
+      "text": "{date}까지 모든 요금제와 3D 룸 팩의 첫 결제 {percent}% 할인.",
+      "short": "{date}까지 {percent}% 할인",
+      "applied": "결제 시 자동으로 적용됩니다."
+    },
     "upgrade": {
       "title": "요금제",
       "heading": "요금제 선택",
@@ -1233,6 +1245,25 @@
         "ga4": "Google Analytics → 관리 → 데이터 스트림 → 측정 ID (G-…).",
         "gsc": "Search Console → 속성 추가 (URL 접두어) → HTML 태그 → content=\"…\" 값."
       }
+    },
+    "occasion": {
+      "heading": "특별한 날",
+      "text": "이 사이트를 만든 날이에요. 내년 그날 2주 전에 새 사이트를 만들도록 이메일로 알려 드릴게요.",
+      "kind": "어떤 날",
+      "kinds": {
+        "birthday": "생일",
+        "anniversary": "기념일",
+        "valentine": "발렌타인데이",
+        "wedding": "결혼기념일",
+        "other": "다른 특별한 날"
+      },
+      "month": "월",
+      "day": "일",
+      "save": "알림 받기",
+      "stop": "알림 끄기",
+      "on": "알림 켜짐",
+      "saved": "{date}에 알려 드릴게요",
+      "stopped": "알림을 껐어요"
     },
     "privacy": {
       "heading": "비공개 페이지",

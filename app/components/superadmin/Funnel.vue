@@ -62,6 +62,55 @@
           </li>
         </ol>
 
+        <!-- Where they first came from -->
+        <div v-if="data.sources?.length" class="mt-6">
+          <p class="mb-2 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-muted">
+            <UIcon name="i-lucide-signpost" class="size-3.5" />
+            Where they came from
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-left text-xs text-dimmed">
+                  <th class="py-1.5 pr-3 font-normal">First came from</th>
+                  <th class="px-2 py-1.5 text-right font-normal">Signed up</th>
+                  <th class="px-2 py-1.5 text-right font-normal">Published</th>
+                  <th class="py-1.5 pl-2 text-right font-normal">Paid</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in data.sources" :key="row.key" class="border-t border-line/60">
+                  <td class="py-2 pr-3">
+                    <span class="flex items-center gap-2" :class="row.key === 'unknown' ? 'text-dimmed' : 'text-default'">
+                      <UIcon :name="SOURCE[row.key]?.icon ?? 'i-lucide-tag'" class="size-4 shrink-0 text-muted" />
+                      {{ SOURCE[row.key]?.label ?? row.key }}
+                    </span>
+                  </td>
+                  <td class="px-2 py-2 text-right font-medium tabular-nums text-highlighted">{{ row.signedUp }}</td>
+                  <td class="px-2 py-2 text-right tabular-nums">{{ row.published }} <span class="text-xs text-muted">{{ pctOf(row.published, row.signedUp) }}</span></td>
+                  <td class="py-2 pl-2 text-right tabular-nums">{{ row.paid }} <span class="text-xs text-muted">{{ pctOf(row.paid, row.signedUp) }}</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div v-if="data.sites?.length" class="mt-4">
+            <p class="mb-1.5 text-xs text-muted">Sites whose visitors signed up</p>
+            <div class="flex flex-wrap gap-1.5">
+              <a
+                v-for="s in data.sites"
+                :key="s.site"
+                :href="`/${s.site}`"
+                target="_blank"
+                class="inline-flex items-center gap-1.5 rounded-full bg-sand/60 px-2.5 py-1 text-xs text-ink hover:bg-sand"
+              >
+                {{ s.site }}
+                <span class="font-semibold tabular-nums">{{ s.signedUp }}</span>
+                <span v-if="s.paid" class="text-success">· {{ s.paid }} paid</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
         <!-- Who is stuck -->
         <div v-if="data.stuck.noSite.length || data.stuck.notPublished.length" class="mt-6 grid gap-4 sm:grid-cols-2">
           <div v-for="group in stuckGroups" :key="group.title">
@@ -92,6 +141,8 @@ interface Funnel {
   days: number | null
   viewsGoal: number
   steps: { key: 'signedUp' | 'madeSite' | 'published' | 'gotViews' | 'paid'; count: number }[]
+  sources?: { key: string; signedUp: number; published: number; paid: number }[]
+  sites?: { site: string; signedUp: number; paid: number }[]
   stuck: { noSite: Person[]; notPublished: Person[] }
 }
 
@@ -111,6 +162,21 @@ const STEP = {
   gotViews: { label: '', icon: 'i-lucide-eye', tile: 'bg-amber-500/15 text-amber-500', bar: 'bg-amber-500' },
   paid: { label: 'Paid', icon: 'i-lucide-badge-dollar-sign', tile: 'bg-success/15 text-success', bar: 'bg-success' },
 } as const
+
+// Groups from shared/signupSource (sourceGroup)
+const SOURCE: Record<string, { label: string; icon: string }> = {
+  site_view: { label: 'Saw someone’s site', icon: 'i-lucide-gift' },
+  site_badge: { label: '“Made with Perlink” badge', icon: 'i-lucide-badge-check' },
+  affiliate: { label: 'Affiliate link', icon: 'i-lucide-handshake' },
+  email: { label: 'Our emails', icon: 'i-lucide-mail' },
+  search: { label: 'Search engines', icon: 'i-lucide-search' },
+  social: { label: 'Social networks', icon: 'i-lucide-share-2' },
+  referral: { label: 'Other websites', icon: 'i-lucide-link' },
+  campaign: { label: 'Other campaigns (utm)', icon: 'i-lucide-megaphone' },
+  direct: { label: 'Direct', icon: 'i-lucide-mouse-pointer-click' },
+  unknown: { label: 'Not known (before tracking)', icon: 'i-lucide-circle-help' },
+}
+const pctOf = (part: number, whole: number) => (whole ? `${Math.round((part / whole) * 100)}%` : '')
 
 const top = computed(() => data.value?.steps[0]?.count ?? 0)
 

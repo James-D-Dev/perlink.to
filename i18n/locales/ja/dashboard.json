@@ -226,6 +226,18 @@
     "settings": {
       "placeholder": "設定"
     },
+    "promo": {
+      "title": {
+        "christmas": "クリスマスセール",
+        "newyear": "新年セール",
+        "tet": "テトセール",
+        "valentine": "バレンタインセール",
+        "sale": "セール"
+      },
+      "text": "{date}まで、すべてのプランと3Dルームパックの初回のお支払いが{percent}%オフ。",
+      "short": "{date}まで{percent}%オフ",
+      "applied": "お支払い時に自動で適用されます。"
+    },
     "upgrade": {
       "title": "プラン",
       "heading": "プランを選択",
@@ -1233,6 +1245,25 @@
         "ga4": "Google Analytics → 管理 → データストリーム → 測定 ID（G-…）。",
         "gsc": "Search Console → プロパティを追加（URL プレフィックス）→ HTML タグ → content=\"…\" の値。"
       }
+    },
+    "occasion": {
+      "heading": "特別な日",
+      "text": "このサイトを作った日です。来年その日の2週間前に、新しいサイトを作るリマインドをメールでお送りします。",
+      "kind": "どんな日",
+      "kinds": {
+        "birthday": "誕生日",
+        "anniversary": "記念日",
+        "valentine": "バレンタインデー",
+        "wedding": "結婚記念日",
+        "other": "その他の特別な日"
+      },
+      "month": "月",
+      "day": "日",
+      "save": "リマインドする",
+      "stop": "リマインドを止める",
+      "on": "リマインドオン",
+      "saved": "{date}にお知らせします",
+      "stopped": "リマインドを止めました"
     },
     "privacy": {
       "heading": "非公開ページ",

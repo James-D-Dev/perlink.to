@@ -544,6 +544,13 @@
               />
             </div>
 
+            <!-- The day the site is for: a reminder before it comes round again -->
+            <div v-if="existingBio?.username" class="rounded-3xl bg-paper ring-1 ring-line p-5 sm:p-6">
+              <h3 class="font-semibold text-highlighted dark:text-white mb-1">{{ t('dashboard.occasion.heading') }}</h3>
+              <p class="text-sm text-muted dark:text-neutral-400 mb-4">{{ t('dashboard.occasion.text') }}</p>
+              <SiteOccasionSettings :username="existingBio.username" />
+            </div>
+
             <!-- Password and opening time -->
             <div class="rounded-3xl bg-paper ring-1 ring-line p-5 sm:p-6">
               <h3 class="font-semibold text-highlighted dark:text-white mb-1">{{ t('dashboard.privacy.heading') }}</h3>

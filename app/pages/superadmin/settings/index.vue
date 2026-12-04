@@ -56,6 +56,44 @@
           </div>
         </UCard>
 
+        <!-- Seasonal sale: a Creem code off the first payment, shown in the dashboard -->
+        <UCard :ui="superadminPanelUi">
+          <template #header>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <UIcon name="i-lucide-party-popper" class="size-5 text-pink-500" />
+                <h2 class="font-medium">Seasonal sale</h2>
+              </div>
+              <UBadge v-if="promoState?.promo" :color="promoState.active ? 'success' : 'neutral'" variant="subtle" size="sm" :label="promoState.active ? 'On' : 'Ended'" />
+            </div>
+          </template>
+          <div class="space-y-4 text-sm">
+            <div v-if="promoState?.promo" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-sand/50 px-4 py-3">
+              <div>
+                <p class="font-medium">{{ OCCASION_LABEL[promoState.promo.occasion] }} · {{ promoState.promo.percent }}% off the first payment</p>
+                <p class="text-muted">Code <code>{{ promoState.promo.code }}</code> · until {{ promoState.promo.endsOn }} (Vietnam time)</p>
+              </div>
+              <UButton size="sm" color="error" variant="soft" icon="i-lucide-square" label="End sale" :loading="promoBusy" @click="stopSale" />
+            </div>
+            <p class="text-muted">
+              Makes a Creem discount code for every plan, room pack and the Wedding Pass, applied by itself at checkout
+              (trials left out). Free users see a banner in the dashboard and on the upgrade page. Starting a new sale replaces the old code.
+            </p>
+            <div class="flex flex-wrap items-end gap-3">
+              <UFormField label="Season">
+                <USelect v-model="promoForm.occasion" :items="occasionItems" class="w-40" />
+              </UFormField>
+              <UFormField label="% off">
+                <UInputNumber v-model="promoForm.percent" :min="5" :max="90" :step="5" class="w-28" />
+              </UFormField>
+              <UFormField label="Last day">
+                <UInput v-model="promoForm.endsOn" type="date" class="w-44" />
+              </UFormField>
+              <UButton icon="i-lucide-rocket" :loading="promoBusy" :label="promoState?.active ? 'Replace sale' : 'Start sale'" @click="startSale" />
+            </div>
+          </div>
+        </UCard>
+
         <!-- Creem: card subscriptions and one-time orders -->
         <UCard :ui="superadminPanelUi">
           <template #header>
@@ -187,6 +225,38 @@ async function setBank(bank: boolean) {
     toast.add({ title: 'Failed', description: error?.data?.statusMessage, color: 'error' })
   } finally {
     savingPayments.value = false
+  }
+}
+
+// Seasonal sale (server/utils/promo)
+type Occasion = 'christmas' | 'newyear' | 'tet' | 'valentine' | 'sale'
+const OCCASION_LABEL: Record<Occasion, string> = { christmas: 'Christmas', newyear: 'New Year', tet: 'Tết', valentine: 'Valentine', sale: 'Sale' }
+const occasionItems = (Object.keys(OCCASION_LABEL) as Occasion[]).map(value => ({ label: OCCASION_LABEL[value], value }))
+const { data: promoState, refresh: refreshPromo } = useFetch<{ promo: { occasion: Occasion; percent: number; endsOn: string; code: string } | null; active: boolean }>('/api/superadmin/settings/promo', { server: false })
+const promoForm = reactive<{ occasion: Occasion; percent: number; endsOn: string }>({ occasion: 'christmas', percent: 20, endsOn: `${new Date().getFullYear()}-12-26` })
+const promoBusy = ref(false)
+async function startSale() {
+  promoBusy.value = true
+  try {
+    await $fetch('/api/superadmin/settings/promo', { method: 'POST', body: { ...promoForm } })
+    toast.add({ title: 'Sale started', color: 'success' })
+    await refreshPromo()
+  } catch (error: any) {
+    toast.add({ title: 'Failed', description: error?.data?.statusMessage, color: 'error' })
+  } finally {
+    promoBusy.value = false
+  }
+}
+async function stopSale() {
+  promoBusy.value = true
+  try {
+    await $fetch('/api/superadmin/settings/promo', { method: 'POST', body: { stop: true } })
+    toast.add({ title: 'Sale ended', color: 'success' })
+    await refreshPromo()
+  } catch (error: any) {
+    toast.add({ title: 'Failed', description: error?.data?.statusMessage, color: 'error' })
+  } finally {
+    promoBusy.value = false
   }
 }
 

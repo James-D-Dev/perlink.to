@@ -197,9 +197,11 @@ interface CheckoutInput {
   affiliate?: string | null
   /** A free trial of this many days: the card is saved and charged when it ends */
   trialDays?: number
+  /** A Creem discount code to apply (the seasonal sale, utils/promo) */
+  discountCode?: string | null
 }
 
-/** A hosted checkout page. An affiliate code Creem doesn't know is dropped rather than failing the sale */
+/** A hosted checkout page. An affiliate or discount code Creem won't take is dropped rather than failing the sale */
 export async function createCreemCheckout(event: H3Event, input: CheckoutInput): Promise<string> {
   const body = {
     product_id: input.productId,
@@ -209,14 +211,18 @@ export async function createCreemCheckout(event: H3Event, input: CheckoutInput):
     ...(input.email ? { customer: { email: input.email } } : {}),
     ...(input.trialDays ? { trial_period_days: input.trialDays } : {}),
   }
+  const extras = {
+    ...(input.affiliate ? { affiliate_code: input.affiliate } : {}),
+    ...(input.discountCode ? { discount_code: input.discountCode } : {}),
+  }
   try {
     const res = await creemApi<{ checkout_url: string }>(event, '/v1/checkouts', {
       method: 'POST',
-      body: input.affiliate ? { ...body, affiliate_code: input.affiliate } : body,
+      body: { ...body, ...extras },
     })
     return res.checkout_url
   } catch (error) {
-    if (input.affiliate && error instanceof CreemError && error.status === 400) {
+    if (Object.keys(extras).length && error instanceof CreemError && error.status === 400) {
       const res = await creemApi<{ checkout_url: string }>(event, '/v1/checkouts', { method: 'POST', body })
       return res.checkout_url
     }

@@ -1,6 +1,7 @@
 import { createCreemCheckout, creemCatalog, creemEnabled } from '../../utils/creem'
 import { checkoutAffiliate } from '../../utils/affiliate'
 import { weddingPassBlocked } from '../../utils/weddingPass'
+import { activePromo } from '../../utils/promo'
 
 // Paying for the Wedding pass by card: a one-time Creem checkout (product
 // "wedding-pass"). The checkout webhook turns it on.
@@ -16,6 +17,7 @@ export default defineEventHandler(async (event) => {
     const productId = (await creemCatalog(event)).weddingPass
     if (!productId) throw createError({ statusCode: 503, statusMessage: 'The Wedding pass is not on sale by card yet' })
     const url = await createCreemCheckout(event, {
+      discountCode: (await activePromo(event))?.code,
       productId,
       userId: user.id,
       email: user.email,

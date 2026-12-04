@@ -59,11 +59,20 @@
           to="/dashboard/upgrade"
           class="group mt-4 block rounded-2xl bg-sand p-4 transition-colors hover:bg-sand-strong"
         >
-          <div class="flex items-center gap-2">
-            <MarketingMkOrb palette="sunset" :size="18" still />
-            <p class="text-sm font-medium text-ink">{{ t('nav.proTitle') }}</p>
-          </div>
-          <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">{{ t('nav.proText') }}</p>
+          <!-- A seasonal sale takes its place while it's on -->
+          <template v-if="promoView">
+            <p class="flex items-center gap-2 text-sm font-medium text-ink">
+              <span aria-hidden="true">{{ promoView.emoji }}</span>{{ promoView.title }}
+            </p>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">{{ promoView.short }}</p>
+          </template>
+          <template v-else>
+            <div class="flex items-center gap-2">
+              <MarketingMkOrb palette="sunset" :size="18" still />
+              <p class="text-sm font-medium text-ink">{{ t('nav.proTitle') }}</p>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">{{ t('nav.proText') }}</p>
+          </template>
           <p class="mt-3 inline-flex items-center gap-1 text-xs font-medium text-ink">
             {{ t('nav.seePlans') }}
             <UIcon name="i-lucide-arrow-right" class="size-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -143,6 +152,7 @@ const hasPaidPlan = computed(() => !!billing.value && billing.value.plan !== "fr
 onMounted(() => { if (loggedIn.value) ensureBilling(); });
 
 const { t } = useI18n();
+const { view: promoView } = usePromo();
 
 const navigationLinks = computed<NavigationMenuItem[]>(() => [
   { label: t("nav.home"), icon: "i-lucide-house", to: "/dashboard", exact: true },

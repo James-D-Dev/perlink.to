@@ -3,6 +3,7 @@ import { getDB } from '../../utils/db'
 import { createCreemCheckout, creemCatalog, creemEnabled, creemPortalUrl, planKey, switchCreemSubscription } from '../../utils/creem'
 import { PAID_PLANS, type PaidPlanId } from '#shared/plans'
 import { checkoutAffiliate } from '../../utils/affiliate'
+import { activePromo } from '../../utils/promo'
 
 const bodySchema = z.object({
   plan: z.enum(PAID_PLANS as [string, ...string[]]),
@@ -51,6 +52,7 @@ export default defineEventHandler(async (event) => {
     const productId = (await creemCatalog(event)).byKey[planKey(plan, period)]
     if (!productId) throw createError({ statusCode: 503, statusMessage: 'This plan is not on sale by card yet' })
     const url = await createCreemCheckout(event, {
+      discountCode: (await activePromo(event))?.code,
       productId,
       userId: user.id,
       email: user.email,
