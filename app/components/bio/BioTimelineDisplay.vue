@@ -64,7 +64,15 @@ const props = defineProps<{
 
 const { t } = useSiteI18n()
 const items = computed(() => (props.data.items ?? []).filter(item => item.title))
-const accent = computed(() => String(props.accentStyle?.backgroundColor || 'currentColor'))
+const rawAccent = computed(() => String(props.accentStyle?.backgroundColor || 'currentColor'))
+// A pale accent (cream buttons) on a light card all but vanished: then the
+// dates and dots take the text colour, tinted with the accent
+const accent = computed(() => {
+  const fg = rgbOf(rawAccent.value)
+  const bg = rgbOf(String(props.cardStyle?.backgroundColor || ''))
+  if (!fg || !bg || contrast(fg, bg) >= 2.6) return rawAccent.value
+  return `color-mix(in oklab, currentColor 78%, ${rawAccent.value})`
+})
 const dotStyle = computed<CSSProperties>(() => ({ backgroundColor: accent.value }))
 const accentText = computed<CSSProperties>(() => ({ color: accent.value }))
 // Step titles in the page's heading face, at body size
@@ -72,6 +80,31 @@ const titleStyle = computed<CSSProperties>(() => ({ fontFamily: props.headingSty
 const imageRadius = computed(() => `calc(${String(props.cardStyle?.borderRadius || '16px')} * 0.6)`)
 
 const photo = ref<TimelineItem | null>(null)
+
+/** #rgb, #rrggbb(aa) or rgb()/rgba() as 0–255 channels; null for anything else (gradients, variables) */
+function rgbOf(color: string): [number, number, number] | null {
+  const c = color.trim()
+  const hex = c.match(/^#([0-9a-f]{3,8})$/i)?.[1]
+  if (hex) {
+    const full = hex.length <= 4 ? [...hex.slice(0, 3)].map(x => x + x).join('') : hex.slice(0, 6)
+    return [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16)) as [number, number, number]
+  }
+  const rgb = c.match(/^rgba?\(([^)]+)\)$/i)?.[1]?.split(/[\s,/]+/).filter(Boolean).map(Number)
+  if (rgb && rgb.length >= 3 && rgb.slice(0, 3).every(n => Number.isFinite(n))) {
+    // Mostly see-through: the card behind shows, too uncertain to judge
+    if (rgb.length > 3 && rgb[3]! < 0.6) return null
+    return [rgb[0]!, rgb[1]!, rgb[2]!]
+  }
+  return null
+}
+function luminance([r, g, b]: [number, number, number]) {
+  const lin = (v: number) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+}
+function contrast(a: [number, number, number], b: [number, number, number]) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number]
+  return (hi + 0.05) / (lo + 0.05)
+}
 
 // ---------- Rising into view ----------
 // The server draws every step; once in the browser, steps below the fold
