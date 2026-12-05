@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { getDB } from '../../../../../utils/db'
+import { pingIndexNow } from '../../../../../utils/indexNow'
 import { requireOwnedSite } from '../../../../../utils/ownedSite'
 import { requirePostRoom, toPostForEditor, uniqueSlug, type PostRow } from '../../../../../utils/posts'
 import { autoExcerpt, parsePostDoc, postText, readingMinutes, slugify } from '#shared/postContent'
@@ -50,6 +51,7 @@ export default defineEventHandler(async (event) => {
     .prepare(`UPDATE posts SET title = ?, excerpt = ?, cover_url = ?, content = ?, slug = ?, status = ?, reading_minutes = ?, published_at = ?, updated_at = datetime('now') WHERE id = ?`)
     .bind(title, excerpt, coverUrl, content, slug, status, readingMinutes(text), publishedAt, id)
     .run()
+  if (status === 'published') pingIndexNow(event, [`https://perlink.to/${site.username}/blog/${slug}`, `https://perlink.to/${site.username}/blog`])
   const saved = (await db.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first<PostRow>())!
   return { post: { ...toPostForEditor(saved), autoExcerpt: autoExcerpt(text) } }
 })
