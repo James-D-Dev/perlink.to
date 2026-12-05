@@ -1138,6 +1138,22 @@
         "confirm": "Đổi gói",
         "done": "Bạn đã chuyển sang gói {plan}"
       },
+      "birthdayPass": {
+        "name": "Gói Sinh nhật",
+        "badge": "Trả một lần",
+        "title": "Gói Sinh nhật",
+        "text": "Đủ mọi thứ cho trang mừng sinh nhật, trả một lần. Không gia hạn, không trừ tiền hằng tháng.",
+        "price": "{price} một lần",
+        "perks": [
+          "3 tháng gói Starter: giao diện Pro, đặt mật khẩu hoặc giờ mở trang để tạo bất ngờ, video phòng 3D không logo",
+          "Biết ai đã mở trang, và nhận tin báo ngay khi họ mở",
+          "Bộ phòng Sinh nhật 3D (bánh kem có nến, bóng bay, tháp quà…), dùng mãi mãi",
+          "Hết 3 tháng, trang vẫn online ở gói miễn phí"
+        ],
+        "buy": "Mua Gói Sinh nhật",
+        "included": "Gói hiện tại của bạn đã có đủ mọi thứ trong Gói Sinh nhật.",
+        "history": "Gói Sinh nhật"
+      },
       "weddingPass": {
         "name": "Gói Đám cưới",
         "badge": "Trả một lần",
@@ -1359,6 +1375,7 @@
       "lockedTitle": "Xem ai đã mở thiệp",
       "lockedText": "{opened}/{total} khách đã mở thiệp. Gói Đám cưới (hoặc gói trả phí bất kỳ) cho bạn biết là ai, mở lúc nào, và báo ngay khi có khách mở.",
       "lockedButton": "Xem Gói Đám cưới",
+      "lockedButtonBirthday": "Xem Gói Sinh nhật",
       "telegramHint": "Nhận tin Telegram khi khách mở thiệp.",
       "failed": "Không cập nhật được danh sách khách"
     }

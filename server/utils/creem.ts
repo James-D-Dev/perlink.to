@@ -1,6 +1,6 @@
 import type { H3Event } from 'h3'
 import { isSuperadmin } from './superadmin'
-import { PAID_PLANS, PLAN_PRICES_USD, WEDDING_PASS, type BillingPeriod, type PaidPlanId } from '#shared/plans'
+import { PAID_PLANS, PASSES, PLAN_PRICES_USD, PRODUCTS, type BillingPeriod, type PaidPlanId, type Product } from '#shared/plans'
 import { ROOM_PACKS, type RoomPackId } from '#shared/roomPacks'
 
 // Creem sells online (card, Apple Pay, Google Pay) as Merchant of Record:
@@ -53,7 +53,7 @@ export async function creemApi<T>(event: H3Event, path: string, init: { method?:
 /** Our key for each product on Creem */
 export const planKey = (plan: PaidPlanId, period: BillingPeriod) => `plan-${plan}-${period}`
 export const packKey = (pack: RoomPackId) => `pack-${pack}`
-export const WEDDING_PASS_KEY = 'wedding-pass'
+export const passKey = (product: Product) => `${product}-pass`
 
 export interface CreemProduct {
   id: string
@@ -73,7 +73,10 @@ interface Catalog {
   plans: Record<string, { plan: PaidPlanId; period: BillingPeriod }>
   /** product id → room pack */
   packs: Record<string, RoomPackId>
-  weddingPass?: string
+  /** pass → product id */
+  passIds: Partial<Record<Product, string>>
+  /** product id → pass */
+  passes: Record<string, Product>
   products: CreemProduct[]
 }
 
@@ -98,7 +101,7 @@ export async function creemCatalog(event: H3Event, fresh = false): Promise<Catal
   const ttl = catalog?.complete ? 10 * 60 * 1000 : 30 * 1000
   if (!fresh && catalog && catalog.key === key && Date.now() - catalog.at < ttl) return catalog.value
   const products = await listCreemProducts(event)
-  const value: Catalog = { byKey: {}, plans: {}, packs: {}, products }
+  const value: Catalog = { byKey: {}, plans: {}, packs: {}, passIds: {}, passes: {}, products }
   for (const product of products) {
     const key = product.external_id
     if (!key || product.status === 'archived') continue
@@ -110,7 +113,11 @@ export async function creemCatalog(event: H3Event, fresh = false): Promise<Catal
     }
     const pack = ROOM_PACKS.find(p => key === packKey(p.id))
     if (pack) value.packs[product.id] = pack.id
-    if (key === WEDDING_PASS_KEY) value.weddingPass = product.id
+    const pass = PRODUCTS.find(p => key === passKey(p))
+    if (pass) {
+      value.passIds[pass] = product.id
+      value.passes[product.id] = pass
+    }
   }
   const complete = wantedProducts(useRuntimeConfig(event).public.siteUrl).every(p => value.byKey[p.external_id])
   catalog = { at: Date.now(), key, complete, value }
@@ -159,14 +166,20 @@ export function wantedProducts(siteUrl: string) {
       image_url: cover(pack.id),
     })
   }
-  list.push({
-    external_id: WEDDING_PASS_KEY,
-    name: 'Wedding Pass',
-    description: 'Everything for your wedding invitation site, paid once: a year of Perlink Starter and the Wedding 3D room pack to keep. Nothing renews.',
-    price: WEDDING_PASS.priceUsd * 100,
-    billing_type: 'onetime',
-    image_url: cover('wedding-pass'),
-  })
+  const PASS_TEXT: Record<Product, string> = {
+    wedding: 'Everything for your wedding invitation site, paid once: a year of Perlink Starter and the Wedding 3D room pack to keep. Nothing renews.',
+    birthday: 'Everything for a birthday site, paid once: three months of Perlink Starter and the Birthday 3D room pack to keep. Nothing renews.',
+  }
+  for (const product of PRODUCTS) {
+    list.push({
+      external_id: passKey(product),
+      name: `${cap(product)} Pass`,
+      description: PASS_TEXT[product],
+      price: PASSES[product].priceUsd * 100,
+      billing_type: 'onetime',
+      image_url: cover(passKey(product)),
+    })
+  }
   return list
 }
 

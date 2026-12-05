@@ -183,7 +183,7 @@
 <script setup lang="ts">
 import qrcode from 'qrcode-generator'
 import { CRYPTO_NETWORK_BY_ID, CRYPTO_TOKEN_ICONS, type CryptoToken } from '#shared/crypto'
-import { PLAN_PRICES_USD, WEDDING_PASS, type BillingPeriod, type PaidPlanId, type Product } from '#shared/plans'
+import { PASSES, PLAN_PRICES_USD, type BillingPeriod, type PaidPlanId, type Product } from '#shared/plans'
 import { SUPPORT_EMAIL } from '~/utils/legal'
 import { LANGUAGE_INFO, toAppLanguage } from '#shared/language'
 
@@ -213,7 +213,7 @@ interface Check { verdict: 'ok' | 'short' | 'none' | 'failed' | 'pending' | 'err
 
 const methods = computed<Method[]>(() => {
   const available: Partial<Record<Method, boolean>> = props.product
-    ? { bank: info.value?.weddingPass?.bank ?? true, card: !!info.value?.weddingPass?.card, crypto: false }
+    ? { bank: info.value?.passes?.[props.product]?.bank ?? true, card: !!info.value?.passes?.[props.product]?.card, crypto: false }
     : info.value?.paymentMethods ?? { bank: true, crypto: false }
   return (['card', 'bank', 'crypto'] as Method[]).filter(m => available[m])
 })
@@ -241,12 +241,12 @@ watch(networkTokens, (tokens) => {
   if (!tokens.includes(token.value)) token.value = tokens[0] ?? 'USDT'
 })
 
-const planName = computed(() => (props.product ? t('dashboard.billing.weddingPass.name') : t(`dashboard.billing.plans.${props.plan}.name`)))
+const planName = computed(() => (props.product ? t(`dashboard.billing.${props.product}Pass.name`) : t(`dashboard.billing.plans.${props.plan}.name`)))
 const title = computed(() => props.product
   ? t('dashboard.billing.checkout.title', { plan: planName.value })
   : `${t('dashboard.billing.checkout.title', { plan: planName.value })} · ${t(props.period === 'annual' ? 'dashboard.billing.checkout.periodAnnual' : 'dashboard.billing.checkout.periodMonthly')}`,
 )
-const cardPrice = computed(() => (props.product ? WEDDING_PASS.priceUsd : PLAN_PRICES_USD[props.plan][props.period]))
+const cardPrice = computed(() => (props.product ? PASSES[props.product].priceUsd : PLAN_PRICES_USD[props.plan][props.period]))
 
 function qrSvg(text: string) {
   const qr = qrcode(0, 'M')
@@ -270,8 +270,8 @@ async function payByCard() {
   // The pass is one Creem order, not a subscription
   openingPass.value = true
   try {
-    const res = await $fetch<{ url: string }>('/api/billing/wedding-checkout', { method: 'POST' })
-    useAnalytics().track('begin_checkout', { item_category: 'wedding_pass' })
+    const res = await $fetch<{ url: string }>('/api/billing/pass-checkout', { method: 'POST', body: { product: props.product } })
+    useAnalytics().track('begin_checkout', { item_category: `${props.product}_pass` })
     window.location.href = res.url
   } catch (error: any) {
     toast.add({ title: t('dashboard.billing.checkout.failed'), description: error?.data?.statusMessage, color: 'error' })

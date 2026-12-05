@@ -397,12 +397,14 @@ const siteChip = (b: BioPageRow) => b.removed
 const PACK_EMOJI: Record<string, string> = { valentine: '💝', birthday: '🎂', proposal: '💍', wedding: '💒', christmas: '🎄', halloween: '🎃' };
 const purchaseTile = (p: Purchase): { class: string; icon?: string; emoji?: string } => {
   if (p.product === 'wedding') return { class: 'bg-pink-500/15', emoji: '💍' };
+  if (p.product === 'birthday') return { class: 'bg-fuchsia-500/15', emoji: '🎂' };
   if (p.product?.startsWith('pack:')) return { class: 'bg-fuchsia-500/15', emoji: PACK_EMOJI[p.product.slice(5)] ?? '🎁' };
   const style = PLAN_STYLE[p.plan || 'free'] ?? PLAN_STYLE.free!;
   return { class: style.class.replace(/ring-\S+/g, ''), icon: style.icon };
 };
 const purchaseTitle = (p: Purchase) => {
   if (p.product === 'wedding') return 'Wedding pass';
+  if (p.product === 'birthday') return 'Birthday pass';
   if (p.product?.startsWith('pack:')) { const id = p.product.slice(5); return `${id.charAt(0).toUpperCase()}${id.slice(1)} room pack`; }
   const plan = p.plan || 'plan';
   return `${plan.charAt(0).toUpperCase()}${plan.slice(1)} · ${p.period === 'annual' ? 'yearly' : 'monthly'}`;

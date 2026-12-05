@@ -333,6 +333,7 @@ const emptyText = computed(() => ({
 
 const productTile = (p: Payment): { class: string; icon?: string; emoji?: string } => {
   if (p.product === 'wedding') return { class: 'bg-pink-500/15', emoji: '💍' }
+  if (p.product === 'birthday') return { class: 'bg-fuchsia-500/15', emoji: '🎂' }
   if (isPack(p)) return { class: 'bg-fuchsia-500/15', emoji: PACK_EMOJI[packId(p)] ?? '🎁' }
   return { class: PLAN_TILE[p.plan ?? ''] ?? 'bg-sand text-ink-soft', icon: p.plan === 'max' ? 'i-lucide-crown' : p.plan === 'plus' ? 'i-lucide-sparkles' : 'i-lucide-rocket' }
 }
@@ -346,6 +347,7 @@ const capital = (s: string) => `${s.charAt(0).toUpperCase()}${s.slice(1)}`
 const title = (p: Payment) => {
   if (isTrial(p)) return `${capital(p.plan ?? 'plus')} free trial`
   if (p.product === 'wedding') return 'Wedding pass'
+  if (p.product === 'birthday') return 'Birthday pass'
   if (isPack(p)) return `${capital(packId(p))} room pack`
   return `${capital(p.plan ?? 'Unknown')} plan`
 }

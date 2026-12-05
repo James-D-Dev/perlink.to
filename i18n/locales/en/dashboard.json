@@ -1138,6 +1138,22 @@
         "confirm": "Switch plan",
         "done": "You’re now on {plan}"
       },
+      "birthdayPass": {
+        "name": "Birthday pass",
+        "badge": "Pay once",
+        "title": "Birthday pass",
+        "text": "Everything for a birthday site, paid once. No subscription, nothing renews.",
+        "price": "{price} once",
+        "perks": [
+          "3 months of Starter: Pro themes, a password or an opening time for the surprise, room videos without the watermark",
+          "See who opened the site, and a message when they do",
+          "The Birthday 3D room pack (cake with candles, balloons, gift tower…), yours to keep",
+          "After 3 months your site stays online on the free plan"
+        ],
+        "buy": "Get the Birthday pass",
+        "included": "Your plan already includes everything in the Birthday pass.",
+        "history": "Birthday pass"
+      },
       "weddingPass": {
         "name": "Wedding pass",
         "badge": "Pay once",
@@ -1359,6 +1375,7 @@
       "lockedTitle": "See who opened their invitation",
       "lockedText": "{opened} of {total} guests have opened it. The Wedding pass (or any paid plan) shows who, when, and sends you a message the moment a guest opens it.",
       "lockedButton": "See the Wedding pass",
+      "lockedButtonBirthday": "See the Birthday pass",
       "telegramHint": "Get a message on Telegram when a guest opens the invitation.",
       "failed": "Couldn’t update the guest list"
     }

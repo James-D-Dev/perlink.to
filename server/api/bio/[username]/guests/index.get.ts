@@ -53,6 +53,8 @@ export default defineEventHandler(async (event) => {
     tracking,
     /** The cheapest plan that shows who opened (for the upgrade prompt) */
     trackingPlan: minPlanFor('guestTracking'),
+    /** The pass that fits the site (a birthday countdown: the Birthday pass) */
+    pass: site.blocks?.some(b => b.name === 'birthday-countdown') ? 'birthday' : 'wedding',
     stats: {
       guests: rows.length,
       opened,

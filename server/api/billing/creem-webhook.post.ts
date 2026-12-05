@@ -1,7 +1,7 @@
 import { getDB } from '../../utils/db'
 import { creemCatalog, idOf, verifyCreemSignature, type CreemSubscription } from '../../utils/creem'
-import { PLAN_ORDER, WEDDING_PASS, type BillingPeriod, type PaidPlanId, type PlanId } from '#shared/plans'
-import { grantWeddingPass, revokeWeddingPass, setPaymentProduct } from '../../utils/weddingPass'
+import { PASSES, PLAN_ORDER, isProduct, type BillingPeriod, type PaidPlanId, type PlanId } from '#shared/plans'
+import { grantPass, revokePass, setPaymentProduct } from '../../utils/weddingPass'
 import { isRoomPackId } from '#shared/roomPacks'
 
 // Creem calls this for checkout, subscription and refund events (see
@@ -126,16 +126,18 @@ export default defineEventHandler(async (event) => {
     const productId = idOf(order.product) || idOf(checkout.product)
     const catalog = await creemCatalog(event).catch(() => null)
     const ref = `creem:order:${order.id}`
-    if (meta.product === 'wedding' || (catalog?.weddingPass && catalog.weddingPass === productId)) {
-      // The Wedding pass: a year of Starter and the Wedding pack, once per order
+    const passProduct = isProduct(meta.product) ? meta.product : (catalog?.passes[productId] ?? null)
+    if (passProduct) {
+      // A pass (Wedding, Birthday): its months of Starter and its pack, once per order
+      const pass = PASSES[passProduct]
       const id = crypto.randomUUID()
       const added = await db.prepare(`INSERT OR IGNORE INTO payments (id, user_id, plan, period, amount, amount_usd, code, method, status, provider_ref, paid_at)
         VALUES (?, ?, ?, ?, 0, ?, ?, 'creem', 'paid', ?, datetime('now'))`)
-        .bind(id, meta.user_id, WEDDING_PASS.plan, WEDDING_PASS.period, usd(order.amount_paid ?? order.amount), order.id, ref)
+        .bind(id, meta.user_id, pass.plan, pass.period, usd(order.amount_paid ?? order.amount), order.id, ref)
         .run()
       if ((added.meta as { changes?: number }).changes) {
-        await setPaymentProduct(event, id, 'wedding').catch(() => {})
-        await grantWeddingPass(event, meta.user_id, ref)
+        await setPaymentProduct(event, id, passProduct).catch(() => {})
+        await grantPass(event, meta.user_id, passProduct, ref)
       }
       return { ok: true }
     }
@@ -193,7 +195,7 @@ export default defineEventHandler(async (event) => {
     const pass = await db.prepare('SELECT user_id FROM payments WHERE provider_ref = ?').bind(ref).first<{ user_id: string }>()
     if (pass) {
       await db.prepare(`UPDATE payments SET status = 'refunded' WHERE provider_ref = ?`).bind(ref).run()
-      await revokeWeddingPass(event, pass.user_id, ref)
+      await revokePass(event, pass.user_id, ref)
     }
     await db.prepare('DELETE FROM room_packs WHERE order_ref = ?').bind(ref).run()
     return { ok: true }

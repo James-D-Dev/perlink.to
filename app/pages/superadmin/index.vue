@@ -388,6 +388,7 @@ const methodIcon = (method: string): string => ({
 
 const productLabel = (p: Overview['recentPayments'][number]): string => {
   if (p.product === 'wedding') return 'Wedding pass';
+  if (p.product === 'birthday') return 'Birthday pass';
   if (p.product?.startsWith('pack:')) {
     const pack = p.product.slice(5);
     return `${pack.charAt(0).toUpperCase()}${pack.slice(1)} room pack`;

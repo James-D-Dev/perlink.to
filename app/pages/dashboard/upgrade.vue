@@ -73,8 +73,10 @@
           </div>
         </div>
 
-        <!-- Paid once, for a wedding site -->
-        <BillingWeddingPass class="mb-8" :auto-open="route.query.pass === 'wedding'" />
+        <!-- Paid once, for an occasion's site (Wedding, Birthday) -->
+        <div class="mb-8 space-y-4">
+          <BillingPass v-for="product in PRODUCTS" :key="product" :product="product" :auto-open="route.query.pass === product" />
+        </div>
 
         <MarketingMkPricing :highlight="highlight" />
 
@@ -85,7 +87,7 @@
             <div v-for="p in info.payments" :key="p.id" class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
               <div class="min-w-0">
                 <p class="font-medium text-ink">
-                  <template v-if="p.product === 'wedding'">{{ t('dashboard.billing.weddingPass.history') }}</template>
+                  <template v-if="isProduct(p.product)">{{ t(`dashboard.billing.${p.product}Pass.history`) }}</template>
                   <template v-else>{{ t(`dashboard.billing.plans.${p.plan}.name`) }} · {{ t(p.period === 'annual' ? 'dashboard.billing.checkout.periodAnnual' : 'dashboard.billing.checkout.periodMonthly') }}</template>
                 </p>
                 <p class="text-xs text-ink-muted">{{ formatDate(p.paidAt || p.createdAt) }} · <span class="font-mono">{{ p.code }}</span></p>
@@ -104,7 +106,7 @@
 
 <script setup lang="ts">
 import { LANGUAGE_INFO, toAppLanguage } from '#shared/language'
-import { PLAN_PRICES_USD, TRIAL_PLAN, formatUsd, formatVnd, isPlanId } from '#shared/plans'
+import { PLAN_PRICES_USD, PRODUCTS, TRIAL_PLAN, formatUsd, formatVnd, isPlanId, isProduct } from '#shared/plans'
 
 const STATUS_COLOR: Record<string, 'success' | 'warning' | 'error' | 'neutral'> = { paid: 'success', submitted: 'warning', rejected: 'error' }
 

@@ -88,12 +88,13 @@ export async function requireRoomToPublish(event: H3Event, userId: string, site:
  * Puts a paid plan on the account. Buying the plan you already have adds the
  * time to what's left; any other plan starts from today.
  */
-export async function grantPlan(event: H3Event, userId: string, plan: PaidPlanId, duration: { period: BillingPeriod } | { days: number }) {
+export async function grantPlan(event: H3Event, userId: string, plan: PaidPlanId, duration: { period: BillingPeriod } | { months: number } | { days: number }) {
   const current = await getAccountPlan(event, userId)
   const now = Date.now()
   const start = current.plan === plan && current.expiresAt && Date.parse(current.expiresAt) > now ? new Date(current.expiresAt) : new Date(now)
   const end = new Date(start)
   if ('period' in duration) end.setMonth(end.getMonth() + PERIOD_MONTHS[duration.period])
+  else if ('months' in duration) end.setMonth(end.getMonth() + duration.months)
   else end.setDate(end.getDate() + duration.days)
   const expiresAt = end.toISOString()
   await getDB(event)
