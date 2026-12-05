@@ -60,18 +60,25 @@ const props = defineProps<{
   cardStyle?: CSSProperties
   accentStyle?: CSSProperties
   headingStyle?: CSSProperties
+  /** The theme's colours to draw the dots in, first choice first (primary, secondary) */
+  themeColors?: string[]
 }>()
 
 const { t } = useSiteI18n()
 const items = computed(() => (props.data.items ?? []).filter(item => item.title))
-const rawAccent = computed(() => String(props.accentStyle?.backgroundColor || 'currentColor'))
-// A pale accent (cream buttons) on a light card all but vanished: then the
-// dates and dots take the text colour, tinted with the accent
+// Dots and dates in the theme's primary colour. One too pale for the card
+// (cream primaries on white cards all but vanished) gives way to the theme's
+// next colour, then to the text colour tinted with the primary
 const accent = computed(() => {
-  const fg = rgbOf(rawAccent.value)
+  const choices = [...(props.themeColors ?? []), String(props.accentStyle?.backgroundColor || '')].filter(Boolean)
+  const first = choices[0] || 'currentColor'
   const bg = rgbOf(String(props.cardStyle?.backgroundColor || ''))
-  if (!fg || !bg || contrast(fg, bg) >= 2.6) return rawAccent.value
-  return `color-mix(in oklab, currentColor 78%, ${rawAccent.value})`
+  if (!bg) return first
+  for (const color of choices) {
+    const fg = rgbOf(color)
+    if (fg && contrast(fg, bg) >= 2.4) return color
+  }
+  return rgbOf(first) ? `color-mix(in oklab, currentColor 78%, ${first})` : first
 })
 const dotStyle = computed<CSSProperties>(() => ({ backgroundColor: accent.value }))
 const accentText = computed<CSSProperties>(() => ({ color: accent.value }))

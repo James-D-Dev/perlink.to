@@ -351,6 +351,7 @@
             :card-style="panelStyle"
             :accent-style="solidButtonStyle"
             :heading-style="headingStyle"
+            :theme-colors="[theme.colors.primary, theme.colors.secondary]"
           />
           <!-- Letter -->
           <BioLetterDisplay
