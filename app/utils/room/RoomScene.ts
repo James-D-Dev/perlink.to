@@ -108,6 +108,33 @@ const LIVE_LOOK_MAX_QUALITY = 0
 /** Phones' Lambert materials: how much of the sky's image-based light the hemisphere light makes up (?fill= to tune) */
 const LAMBERT_SKY_FILL = 16
 let fillCache: number | null = null
+/** Phones: extra daylight exposure, saturation and contrast (?grade=0 to compare) */
+const PHONE_LIFT = 0.12
+const PHONE_SATURATION = 1.18
+const PHONE_CONTRAST = 1.08
+let graded = false
+/**
+ * Neutral tone mapping, then the everyday look's grading (a little more
+ * saturation and contrast) in the same shader: phones run without it
+ */
+function phoneGrade(): boolean {
+  if (graded) return true
+  if (new URLSearchParams(window.location.search).get('grade') === '0') return false
+  const stub = 'vec3 CustomToneMapping( vec3 color ) { return color; }'
+  const chunk = THREE.ShaderChunk.tonemapping_pars_fragment
+  // A three.js without the stub: stay on plain Neutral
+  if (!chunk.includes(stub)) return false
+  graded = true
+  THREE.ShaderChunk.tonemapping_pars_fragment = chunk.replace(stub, `vec3 CustomToneMapping( vec3 color ) {
+  color = NeutralToneMapping( color );
+  float luma = dot( color, vec3( 0.2126, 0.7152, 0.0722 ) );
+  color = max( mix( vec3( luma ), color, ${PHONE_SATURATION.toFixed(2)} ), 0.0 );
+  // Contrast around mid grey (0.214 linear is 0.5 on screen)
+  color = 0.214 * pow( color / 0.214, vec3( ${PHONE_CONTRAST.toFixed(2)} ) );
+  return clamp( color, 0.0, 1.0 );
+}`)
+  return true
+}
 function skyFill() {
   if (fillCache === null) fillCache = Number(new URLSearchParams(window.location.search).get('fill')) || LAMBERT_SKY_FILL
   return fillCache
@@ -422,6 +449,9 @@ export class RoomScene {
     // (the video recorder's scene follows the page's setting, it doesn't set it)
     if (!options.capture) setLightMaterials(!gpuKit() && lightParam !== '0' && (coarse || memory < 4 || lightParam === '1'))
     if (options.capture) this.controls.enabled = false
+    // Phones never get the everyday look's grading (contrast, saturation):
+    // the same lift folded into tone mapping, no extra pass
+    if (lightMaterialsOn() && phoneGrade()) this.renderer.toneMapping = THREE.CustomToneMapping
     this.applyQuality()
 
     // Stop rendering while the canvas is scrolled out of view
@@ -1823,6 +1853,8 @@ export class RoomScene {
     }
     this.hemi.color.copy(this.skyColor).lerp(new THREE.Color('#ffffff'), 0.5)
     this.renderer.toneMappingExposure = (atmosphere ? 0.75 + 0.1 * d : 1 + 0.1 * d) * (this.land?.light?.exposure ?? 1)
+      // Phones' Lambert light came out a shade dim next to the desktop's look
+      * (this.renderer.toneMapping === THREE.CustomToneMapping ? 1 + PHONE_LIFT * d : 1)
     this.liveLook?.setDaylight(d)
     this.moonDisc.visible = !isDay
     ;(isDay ? this.sunDisc : this.moonDisc).position.copy(arcPos)
