@@ -105,6 +105,14 @@ interface User {
   bioCount: number
   linkCount: number
   qrCount: number
+  providers: string[]
+}
+
+// How they signed in: a small brand mark on the avatar's corner
+const PROVIDER: Record<string, { label: string; icon: string; color: string }> = {
+  google: { label: 'Google', icon: 'i-simple-icons-google', color: 'text-[#4285F4]' },
+  facebook: { label: 'Facebook', icon: 'i-simple-icons-facebook', color: 'text-[#1877F2]' },
+  tiktok: { label: 'TikTok', icon: 'i-simple-icons-tiktok', color: 'text-black dark:text-white' },
 }
 
 interface Stats {
@@ -176,12 +184,18 @@ const columns: TableColumn<User>[] = [
     cell: ({ row }) => {
       const user = row.original
       return h(NuxtLink, { to: `/superadmin/users/${user.id}`, class: 'flex items-center gap-3 min-w-0 group' }, () => [
-        h(UAvatar, {
-          src: user.avatar || undefined,
-          alt: user.name || '',
-          text: (user.name?.charAt(0) || user.email?.charAt(0) || '?').toUpperCase(),
-          size: 'sm'
-        }),
+        h('span', { class: 'relative shrink-0' }, [
+          h(UAvatar, {
+            src: user.avatar || undefined,
+            alt: user.name || '',
+            text: (user.name?.charAt(0) || user.email?.charAt(0) || '?').toUpperCase(),
+            size: 'sm'
+          }),
+          ...(user.providers ?? []).slice(0, 1).map(p => h('span', {
+            class: 'absolute -bottom-1 -right-1 flex size-4 items-center justify-center rounded-full bg-default ring-2 ring-default',
+            title: `Signed in with ${(user.providers ?? []).map(x => PROVIDER[x]?.label ?? x).join(', ')}`,
+          }, [h(UIcon, { name: PROVIDER[p]?.icon ?? 'i-lucide-key-round', class: ['size-2.5', PROVIDER[p]?.color ?? 'text-muted'] })]))
+        ]),
         h('div', { class: 'min-w-0' }, [
           h('p', { class: 'truncate font-medium text-highlighted group-hover:text-primary' }, user.name || 'No name'),
           h('p', { class: 'truncate text-xs text-muted' }, user.email)

@@ -20,7 +20,8 @@ export default defineEventHandler(async (event) => {
         p.created_at as createdAt,
         (SELECT COUNT(*) FROM bio_pages b WHERE b.user_id = p.id) as bioCount,
         (SELECT COUNT(*) FROM links l WHERE l.user_id = p.id) as linkCount,
-        (SELECT COUNT(*) FROM qr_codes q WHERE q.user_id = p.id) as qrCount
+        (SELECT COUNT(*) FROM qr_codes q WHERE q.user_id = p.id) as qrCount,
+        (SELECT GROUP_CONCAT(DISTINCT a.provider) FROM auth_accounts a WHERE a.user_id = p.id) as providers
       FROM profiles p
       ORDER BY p.created_at DESC
     `).all()
@@ -39,6 +40,8 @@ export default defineEventHandler(async (event) => {
       bioCount: u.bioCount || 0,
       linkCount: u.linkCount || 0,
       qrCount: u.qrCount || 0,
+      // Google sign-ins aren't in auth_accounts: an email account with no other provider is Google
+      providers: u.providers ? String(u.providers).split(',') : (u.email ? ['google'] : []),
     }))
 
     return {
