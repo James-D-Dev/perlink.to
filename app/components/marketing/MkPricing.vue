@@ -118,7 +118,7 @@ const muted = (plan: PlanId) => (isPopular(plan) ? 'text-paper/60' : 'text-ink-m
 
 // Dollars, what Creem charges; VND only for Vietnamese while VietQR
 // bank transfers are on
-const usd = computed(() => locale.value === 'en' || methods.value?.bank === false)
+const usd = computed(() => locale.value !== 'vi' || methods.value?.bank === false)
 
 function monthlyPrice(plan: PlanId) {
   if (usd.value) {
