@@ -22,7 +22,7 @@
       </UFormField>
       <div class="grid grid-cols-2 gap-3">
         <UFormField :label="t('blocks.contact.phone')">
-          <UInput :model-value="data.phone" placeholder="+84 90 000 0000" icon="i-lucide-phone" class="w-full" @update:model-value="update({ phone: String($event) })" />
+          <UInput :model-value="data.phone" placeholder="+1 555 000 0000" icon="i-lucide-phone" class="w-full" @update:model-value="update({ phone: String($event) })" />
         </UFormField>
         <UFormField :label="t('blocks.contact.email')">
           <UInput :model-value="data.email" placeholder="hello@example.com" icon="i-lucide-mail" class="w-full" @update:model-value="update({ email: String($event) })" />

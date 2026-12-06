@@ -46,7 +46,8 @@ const VI: Record<string, string> = {
   'Opening hours': 'Giờ mở cửa',
   'Last orders 30 minutes before closing.': 'Nhận món cuối 30 phút trước giờ đóng cửa.',
   'Find us': 'Địa chỉ',
-  '12 Riverside Street, District 1': '12 Nguyễn Huệ, Quận 1',
+  '12 Riverside Street, Downtown': '12 Nguyễn Huệ, Quận 1',
+  '+1 555 123 4567': '+84 90 123 4567',
   'Book a table': 'Đặt bàn',
   'We’ll confirm by phone within the hour.': 'Chúng tôi sẽ gọi xác nhận trong vòng một giờ.',
 
@@ -120,7 +121,6 @@ const VI: Record<string, string> = {
   'Replies within one business day.': 'Phản hồi trong một ngày làm việc.',
 
   // Wedding & event
-  'Anna & Minh': 'Lan & Minh',
   'We’re getting married! Saturday, 12 June 2027.': 'Chúng mình kết hôn rồi! Thứ Bảy, 12 tháng 6, 2027.',
   'Join us': 'Mời bạn đến chung vui',
   'We would love to celebrate with you. Dinner, dancing and a garden full of flowers. Please let us know if you can come by 1 May.': 'Chúng mình rất mong được chung vui cùng bạn: tiệc tối, khiêu vũ và một khu vườn đầy hoa. Bạn báo giúp chúng mình trước ngày 1 tháng 5 nhé.',
@@ -175,5 +175,10 @@ export function localizeTemplateContent(content: PageTemplateContent, lang: stri
     bio: translate(content.bio, own),
     blocks,
     themeConfig: { ...content.themeConfig, language: 'vi' },
+    // Signs and buttons in the 3D room
+    room: content.room && {
+      ...content.room,
+      objects: content.room.objects?.map(object => (object.link?.label ? { ...object, link: { ...object.link, label: translate(object.link.label, own) } } : object)),
+    },
   }
 }

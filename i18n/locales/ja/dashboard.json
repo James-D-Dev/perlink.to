@@ -723,7 +723,7 @@
     },
     "seo": {
       "heading": "検索とシェア",
-      "text": "Google での表示や、Zalo、Messenger、Facebook でリンクがシェアされたときのサイトの見え方です。",
+      "text": "Google での表示や、LINE、Messenger、Facebook でリンクがシェアされたときのサイトの見え方です。",
       "titleLabel": "タイトル",
       "descriptionLabel": "説明",
       "imageLabel": "シェア画像",
@@ -851,7 +851,7 @@
         },
         "share": {
           "title": "リンクをシェア",
-          "text": "プロフィールや Zalo に載せたり、QR コードを印刷してテーブルに置いたりしましょう。"
+          "text": "プロフィールや LINE に載せたり、QR コードを印刷してテーブルに置いたりしましょう。"
         }
       },
       "cardTitle": "セットアップを完了",

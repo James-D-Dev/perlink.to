@@ -235,7 +235,7 @@
       "title": {
         "christmas": "Christmas sale",
         "newyear": "New Year sale",
-        "tet": "Tết sale",
+        "tet": "Lunar New Year sale",
         "valentine": "Valentine's sale",
         "sale": "Sale"
       },
@@ -530,7 +530,7 @@
         "description": "Light and modern in sage green: ceremony and reception, your story, dress code, RSVP and photos."
       },
       "wedding-song-hy": {
-        "name": "Song Hỷ wedding invitation",
+        "name": "Double Happiness wedding invitation",
         "description": "Traditional red and gold with the double-happiness sign: both families, the lunar date, ceremony, party, RSVP and a gift QR."
       },
       "wedding-dragon-phoenix": {
@@ -550,7 +550,7 @@
         "description": "Sepia paper and a wax-sealed letter: the invitation, the date, the venue and a reply card."
       },
       "wedding-ao-dai": {
-        "name": "Áo dài wedding invitation",
+        "name": "Traditional dress wedding invitation",
         "description": "Modern Vietnamese in ivory and rose: áo dài photos, family ceremony, party, lunar date and RSVP."
       },
       "wedding-lotus": {
@@ -723,7 +723,7 @@
     },
     "seo": {
       "heading": "Search & sharing",
-      "text": "How your site appears on Google and when the link is shared on Zalo, Messenger or Facebook.",
+      "text": "How your site appears on Google and when the link is shared on WhatsApp, Messenger or Facebook.",
       "titleLabel": "Title",
       "descriptionLabel": "Description",
       "imageLabel": "Share image",
@@ -851,7 +851,7 @@
         },
         "share": {
           "title": "Share your link",
-          "text": "Put it in your bio, on Zalo or print a QR code for your tables."
+          "text": "Put it in your bio, send it on WhatsApp or print a QR code for your tables."
         }
       },
       "cardTitle": "Finish setup",
@@ -1341,7 +1341,7 @@
       "intro": "Add your guests and send each one their own link: the envelope greets them by name, and you see who has opened it.",
       "addTitle": "Add guests",
       "addHelp": "One name per line, the way it should read on the envelope (e.g. “Uncle Minh and family”).",
-      "addPlaceholder": "Uncle Minh and family\nAnh Tuấn\nChị Lan",
+      "addPlaceholder": "Uncle John and family\nMichael\nAunt Sarah",
       "side": "Family",
       "sideNone": "Both",
       "sideGroom": "Groom’s side",

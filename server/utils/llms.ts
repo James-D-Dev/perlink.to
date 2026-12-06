@@ -52,7 +52,7 @@ function facts() {
     `- Plans (sites count when they are live; drafts are unlimited on every plan; a year costs ten months; 7-day money-back guarantee): Free (${free.sites} live site, ${free.analyticsDays} days of analytics, ${free.posts} blog posts, 3D room included). ${PAID_PLANS.map(planLine).join('. ')}. New accounts can try ${cap(TRIAL_PLAN)} free for ${TRIAL_DAYS} days.`,
     `- Passes, paid once with nothing renewing: Wedding pass ${usd(PASSES.wedding.priceUsd)} or ${formatVnd(PASSES.wedding.price)} (${PASSES.wedding.months} months of Starter and the Wedding 3D room pack); Birthday pass ${usd(PASSES.birthday.priceUsd)} or ${formatVnd(PASSES.birthday.price)} (${PASSES.birthday.months} months of Starter and the Birthday 3D room pack). The site stays online on the free plan afterwards.`,
     `- Custom domains: on Plus or Max; the site keeps its perlink.to/<name> address too.`,
-    `- 3D room packs: themed sets of animated room items (${ROOM_PACKS.map(p => cap(p.id)).join(', ')}) sold once, ${usd(Math.min(...ROOM_PACKS.map(p => p.priceUsd)))}–${usd(Math.max(...ROOM_PACKS.map(p => p.priceUsd))).replace('US$', '')} each.`,
+    `- 3D room packs: themed sets of animated room items (${ROOM_PACKS.map(p => (p.id === 'tet' ? 'Lunar New Year' : cap(p.id))).join(', ')}) sold once, ${usd(Math.min(...ROOM_PACKS.map(p => p.priceUsd)))}–${usd(Math.max(...ROOM_PACKS.map(p => p.priceUsd))).replace('US$', '')} each.`,
     `- Payment: card (Creem), and Vietnamese bank transfer (VietQR) in VND.`,
   ]
 }

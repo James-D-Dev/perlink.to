@@ -153,8 +153,9 @@ export function links(...items: [string, string][]) {
   return items.map(([title, url], order) => ({ id: nanoid(6), title, url, icon: 'link', order, isActive: true }))
 }
 
-export const SAMPLE_ADDRESS = '12 Riverside Street, District 1'
-export const SAMPLE_PHONE = '+84 90 123 4567'
+// In English for everyone; Vietnamese users get a Vietnamese address and number (templateCopyVi)
+export const SAMPLE_ADDRESS = '12 Riverside Street, Downtown'
+export const SAMPLE_PHONE = '+1 555 123 4567'
 
 export const COFFEE_TABLE_TOP = 0.43
 export const DESK_TOP = 0.76

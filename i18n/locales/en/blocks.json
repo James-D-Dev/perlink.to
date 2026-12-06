@@ -147,14 +147,14 @@
       "pauseHelp": "For holidays or renovation. Visitors see that you're closed until the date you pick.",
       "pauseUntil": "Back on",
       "pauseMessage": "Message",
-      "pauseMessagePlaceholder": "e.g. Closed for Tết, see you soon!"
+      "pauseMessagePlaceholder": "e.g. Closed for the holidays, see you soon!"
     },
     "contact": {
       "title": "Contact",
       "titleLabel": "Title",
       "titlePlaceholder": "Contact & booking",
       "address": "Address",
-      "addressPlaceholder": "123 Nguyen Hue, District 1",
+      "addressPlaceholder": "123 Main Street, Downtown",
       "mapLink": "Map link",
       "mapLinkHelp": "Leave empty to open the address in Google Maps.",
       "phone": "Phone",
@@ -163,7 +163,7 @@
       "bookingButtonPlaceholder": "Book a table",
       "bookingLink": "Booking link",
       "quickBar": "Quick contact buttons",
-      "quickBarHelp": "Sticky Call, Directions and chat buttons at the bottom of the page. Chat uses your Zalo, WhatsApp or Telegram from the social icons block."
+      "quickBarHelp": "Sticky Call, Directions and chat buttons at the bottom of the page. Chat uses your WhatsApp, Telegram or Zalo from the social icons block."
     },
     "birthday": {
       "title": "Countdown",
@@ -230,7 +230,7 @@
         },
         "social": {
           "label": "Social icons",
-          "description": "A row of icons for Instagram, TikTok, Zalo and more."
+          "description": "A row of icons for Instagram, TikTok, WhatsApp and more."
         },
         "text": {
           "label": "Text",
@@ -274,7 +274,7 @@
         },
         "products": {
           "label": "Products",
-          "description": "Sell: take orders on the page or link to Shopee, TikTok Shop and more."
+          "description": "Sell: take orders on the page or link to Etsy, Amazon, TikTok Shop and more."
         },
         "blog": {
           "label": "Latest posts",
@@ -420,7 +420,7 @@
       "price": "Price",
       "comparePrice": "Original price (if on sale)",
       "descriptionPlaceholder": "Short description (optional)",
-      "urlPlaceholder": "Shopee, TikTok Shop, Lazada... link (optional)",
+      "urlPlaceholder": "Etsy, Amazon, TikTok Shop… link (optional)",
       "urlHelp": "Paste a store link so customers buy there.",
       "urlHelpOrder": "Leave empty to take orders on the page, or paste a store link so customers buy there.",
       "urlHelpStore": "Customers tap “Buy” and go to {store}.",

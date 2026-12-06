@@ -723,7 +723,7 @@
     },
     "seo": {
       "heading": "搜索与分享",
-      "text": "你的网站在 Google 上的显示效果，以及链接在 Zalo、Messenger 或 Facebook 上分享时的样子。",
+      "text": "你的网站在 Google 上的显示效果，以及链接在 WhatsApp、Messenger 或 Facebook 上分享时的样子。",
       "titleLabel": "标题",
       "descriptionLabel": "描述",
       "imageLabel": "分享图片",
@@ -851,7 +851,7 @@
         },
         "share": {
           "title": "分享你的链接",
-          "text": "放到个人简介、Zalo 上，或为桌台打印二维码。"
+          "text": "放到个人简介、通过 WhatsApp 发送，或为桌台打印二维码。"
         }
       },
       "cardTitle": "完成设置",
