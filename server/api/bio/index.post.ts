@@ -2,6 +2,7 @@ import { BioRepository } from '../../repositories/bioRepository'
 import { z } from 'zod'
 import { isReservedName } from '../../utils/reservedNames'
 import { requireRoomForDraft } from '../../utils/plan'
+import { getDB } from '../../utils/db'
 
 const createBioSchema = z.object({
   // Addresses are lowercase (as when one is changed), so MyShop and myshop
@@ -11,6 +12,8 @@ const createBioSchema = z.object({
   bio: z.string().max(500).optional(),
   avatarUrl: z.string().url().optional(),
   templateId: z.enum(['modern', 'minimal', 'creative', 'professional']).default('modern'),
+  /** The template the site is made from (pageTemplates id), kept for reports */
+  sourceTemplate: z.string().max(60).regex(/^[a-z0-9-]+$/).optional(),
   themeConfig: z.object({
     primaryColor: z.string().optional(),
     backgroundColor: z.string().optional(),
@@ -85,6 +88,13 @@ export default defineEventHandler(async (event) => {
       links: result.data.links,
       socialLinks: result.data.socialLinks
     })
+
+    if (result.data.sourceTemplate) {
+      // The column may not be there yet (migration 0044): never fails the create
+      await getDB(event).prepare('UPDATE bio_pages SET source_template = ? WHERE id = ?')
+        .bind(result.data.sourceTemplate, bioPage.id).run()
+        .catch((error: unknown) => console.error('[POST /api/bio] source_template', error))
+    }
 
     return {
       success: true,
