@@ -38,13 +38,15 @@
         <div v-else-if="!bioPage" class="py-20 text-center text-sm text-muted">
           {{ t('dashboard.analyticsPage.notFound') }}
         </div>
-        <BioAnalytics
-          v-else
-          :bio-page-id="bioPage.id"
-          :username="bioPage.username"
-          :bio-links="links"
-          :social-links="socialLinks"
-        />
+        <template v-else>
+          <SiteTrafficNudge :bio-page-id="bioPage.id" :username="bioPage.username" />
+          <BioAnalytics
+            :bio-page-id="bioPage.id"
+            :username="bioPage.username"
+            :bio-links="links"
+            :social-links="socialLinks"
+          />
+        </template>
       </div>
     </template>
   </UDashboardPanel>

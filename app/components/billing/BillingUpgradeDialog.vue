@@ -24,6 +24,7 @@
               :label="t('dashboard.billing.prompt.trial')"
               @click="startTrial"
             />
+            <p v-if="info?.canTrial && trialCovers" class="-mt-0.5 mb-1 text-xs text-ink-muted">{{ t('dashboard.billing.prompt.trialNote') }}</p>
             <UButton
               block
               size="lg"
@@ -41,36 +42,27 @@
 </template>
 
 <script setup lang="ts">
-import { PLAN_LIMITS, PLAN_ORDER, TRIAL_PLAN } from '#shared/plans'
+import { PLAN_LIMITS } from '#shared/plans'
 
 // Shown when something needs a higher plan (see useUpgradePrompt)
 const { t } = useI18n()
-const toast = useToast()
 const { reason, close } = useUpgradePrompt()
 const { info, ensure } = useBilling()
-
-const startingTrial = ref(false)
+const { starting: startingTrial, start } = useTrialCheckout()
 
 const planName = computed(() => (reason.value ? t(`dashboard.billing.plans.${reason.value.plan}.name`) : ''))
 // The trial plan has what's asked for
-const trialCovers = computed(() => !!reason.value && PLAN_ORDER.indexOf(TRIAL_PLAN) >= PLAN_ORDER.indexOf(reason.value.plan))
+const trialCovers = computed(() => !!reason.value && trialCoversPlan(true, reason.value.plan))
 
 watch(reason, (value) => {
-  if (value) ensure()
+  if (!value) return
+  ensure()
+  // Which limits people meet, to see which ones lead to upgrades
+  useAnalytics().track('upgrade_prompt', { feature: value.feature, plan: value.plan })
 })
 
-async function startTrial() {
-  startingTrial.value = true
-  try {
-    // Creem's checkout: the card is saved, nothing charged today
-    const { url } = await $fetch<{ url: string }>('/api/billing/trial', { method: 'POST' })
-    useAnalytics().track('trial_checkout', { from: 'prompt', feature: reason.value?.feature })
-    await navigateTo(url, { external: true })
-  } catch (error: any) {
-    toast.add({ title: t('dashboard.billing.trial.failed'), description: error?.data?.statusMessage, color: 'error' })
-    startingTrial.value = false
-  }
-}
+// Creem's checkout: the card is saved, nothing charged today
+const startTrial = () => start('prompt', reason.value?.feature)
 
 function seePlans() {
   const plan = reason.value?.plan

@@ -522,7 +522,9 @@
       "count": "{n} 个主题",
       "pro": "Pro",
       "proNote": "Pro 主题：可免费试用，Starter 套餐起可发布。",
-      "seePlans": "查看套餐"
+      "seePlans": "查看套餐",
+      "tryingTitle": "{name} 是 Pro 主题",
+      "tryingText": "尽管用它来设计。用这个主题发布页面需要 Starter 及以上套餐。"
     },
     "rows": {
       "theme": "主题",
@@ -555,7 +557,8 @@
         "h24": "24 小时",
         "d7": "7 天",
         "d30": "30 天",
-        "d90": "90 天"
+        "d90": "90 天",
+        "y1": "1 年"
       },
       "cards": {
         "views": "浏览量",

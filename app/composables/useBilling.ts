@@ -24,8 +24,11 @@ export interface BillingInfo {
   payments: { id: string; plan: string; period: string; amount: number; amountUsd?: number | null; method?: string; code: string; status: string; createdAt: string; paidAt: string | null; product?: string | null }[]
 }
 
+/** What an upgrade prompt is about: a plan feature, or a limit counted in numbers */
+export type UpgradeFeature = PlanFeature | 'posts' | 'analytics'
+
 export interface UpgradeReason {
-  feature: PlanFeature
+  feature: UpgradeFeature
   /** Cheapest plan that has it */
   plan: PlanId
 }
@@ -72,7 +75,7 @@ export function useCancelPlan() {
 export function useUpgradePrompt() {
   const reason = useState<UpgradeReason | null>('upgrade-reason', () => null)
 
-  function open(feature: PlanFeature, plan: PlanId = 'plus') {
+  function open(feature: UpgradeFeature, plan: PlanId = 'plus') {
     reason.value = { feature, plan }
   }
 

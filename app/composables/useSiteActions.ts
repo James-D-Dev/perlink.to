@@ -38,10 +38,13 @@ export function useSiteActions(sites: Ref<any[]>) {
 
   const publishSite = async (username: string) => {
     pendingSite.value = username
+    const wasLive = !!sites.value.find(s => s.username === username)?.isPublished
     try {
       await $fetch(`/api/admin/bio/${username}/publish`, { method: 'POST' as const })
       setPublished(username, true)
       useAnalytics().track('publish_site', { from: 'sites_list' })
+      // The account's first live site gets its own moment instead of a toast
+      if (!wasLive && await useFirstPublish().offer(username)) return
       toast.add({ title: t('dashboard.toast.published'), description: t('dashboard.sites.publishedText') })
     } catch (error) {
       if (useUpgradePrompt().fromError(error)) return

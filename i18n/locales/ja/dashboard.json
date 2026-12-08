@@ -888,7 +888,8 @@
       "tips": {
         "cloudflare": "Cloudflare では、CNAME のプロキシステータスを「DNS のみ」（グレーの雲）にしてください。",
         "short": "Name/Host 欄には短い名前を入力してください。ほとんどの DNS 管理画面はドメインを自動で付け加えます。"
-      }
+      },
+      "locked": "独自ドメインは Plus で利用できます。"
     },
     "address": {
       "title": "サイトのアドレス",
@@ -1068,6 +1069,15 @@
         "cleanVideo": {
           "title": "透かしなしの動画は {plan} で利用できます",
           "text": "ルームの動画に「Made with Perlink」が表示されなくなります。"
+        },
+        "trialNote": "今日は請求されません。いつでも解約できます。",
+        "guestTracking": {
+          "title": "招待状を開いたゲストの確認は {plan} で",
+          "text": "ゲストごとのリンクで開いた日時がわかり、初めて開いたときに通知が届きます。"
+        },
+        "analytics": {
+          "title": "1年分のアナリティクスは {plan} で",
+          "text": "1年を通して、訪問数、どこから来たか、何がタップされたかを振り返れます。"
         }
       },
       "history": "お支払い履歴",
@@ -1150,6 +1160,9 @@
         "once": "1回払い",
         "noRenew": "1回のお支払いのみ。自動更新はありません。",
         "history": "ウェディングパス"
+      },
+      "nudge": {
+        "tryFree": "無料で試す"
       }
     },
     "telegram": {
@@ -1356,6 +1369,43 @@
       "lockedButton": "ウェディングパスを見る",
       "telegramHint": "ゲストが招待状を開いたときに Telegram で通知を受け取れます。",
       "failed": "ゲストリストを更新できませんでした"
+    },
+    "published": {
+      "title": "公開されました！",
+      "text": "サイトがウェブに公開されました。届けたい人がいる場所でリンクをシェアしましょう。",
+      "copy": "コピー",
+      "copied": "コピーしました",
+      "open": "サイトを開く",
+      "nextTitle": "次によく追加されるもの",
+      "later": "あとで",
+      "done": "完了",
+      "items": {
+        "domain": {
+          "title": "独自ドメイン",
+          "text": "perlink.to のリンクの代わりに www.yourname.com"
+        },
+        "badge": {
+          "title": "Perlink バッジなし",
+          "text": "「Made with Perlink」を表示しないページに"
+        },
+        "themes": {
+          "title": "Pro テーマ",
+          "text": "ガラス、ラグジュアリー、大胆なデザインなど20種類"
+        },
+        "analytics": {
+          "title": "1年分のアナリティクス",
+          "text": "誰が訪れ、どこから来て、何をタップしたか"
+        },
+        "pixels": {
+          "title": "広告ピクセルと Google アナリティクス",
+          "text": "Facebook や TikTok 広告の効果を測定"
+        }
+      }
+    },
+    "traffic": {
+      "title": "サイトに人が来ています：これまでに {n} 回表示 | サイトに人が来ています：これまでに {n} 回表示",
+      "text": "もっと自分らしく：独自ドメインで公開し、Pro テーマを使い、1年分の訪問データを見られます。",
+      "dismiss": "閉じる"
     }
   }
 }

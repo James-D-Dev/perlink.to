@@ -292,6 +292,9 @@ export class AnalyticsRepository {
         return new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000).toISOString()
       case '90d':
         return new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000).toISOString()
+      // A year back: the dashboard offers it to plans that keep a year of analytics
+      case '365d':
+        return new Date(now.getTime() - 365 * 24 * 60 * 60 * 1000).toISOString()
       case 'all':
         return '1970-01-01T00:00:00.000Z'
       default:

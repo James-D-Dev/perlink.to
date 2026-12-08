@@ -1334,11 +1334,15 @@ watch(addressOpen, (isOpen) => {
 async function onRenamed(username: string) {
   savedSnapshot.value = currentSnapshot.value;
   if (publishAfterRename.value) {
+    const wasLive = !!existingBio.value?.isPublished;
     publishing.value = true;
     try {
       await $fetch(`/api/admin/bio/${username}/publish`, { method: "POST" as const });
       useAnalytics().track("publish_site", publishParams());
-      toast.add({ title: t("dashboard.toast.published"), description: t("dashboard.editor.publishedText", { username }), color: "success" });
+      // The account's first live site gets its own moment instead of a toast
+      if (wasLive || !(await useFirstPublish().offer(username))) {
+        toast.add({ title: t("dashboard.toast.published"), description: t("dashboard.editor.publishedText", { username }), color: "success" });
+      }
     } catch (error: any) {
       // The address change went through either way, so carry on to it
       if (!upgradePrompt.fromError(error)) {
@@ -1419,6 +1423,7 @@ const publishNow = async () => {
     return;
   }
 
+  const wasLive = !!existingBio.value.isPublished;
   publishing.value = true;
   try {
     // Save the edits, then publishing applies them to the live site
@@ -1438,6 +1443,8 @@ const publishNow = async () => {
     if (snapshotTimer) clearTimeout(snapshotTimer);
     nextTick(takeSnapshot);
 
+    // The account's first live site gets its own moment instead of a toast
+    if (!wasLive && (await useFirstPublish().offer(response.bioPage.username))) return;
     toast.add({
       title: t("dashboard.toast.published"),
       description: t("dashboard.editor.publishedText", { username: existingBio.value.username }),

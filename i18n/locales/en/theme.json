@@ -522,7 +522,9 @@
       "count": "{n} themes",
       "pro": "Pro",
       "proNote": "Pro themes: try them free, publish from the Starter plan.",
-      "seePlans": "See plans"
+      "seePlans": "See plans",
+      "tryingTitle": "{name} is a Pro theme",
+      "tryingText": "Keep designing with it, it’s yours to try. Publishing your page in this theme comes with Starter and up."
     },
     "rows": {
       "theme": "Theme",
@@ -555,7 +557,8 @@
         "h24": "24h",
         "d7": "7d",
         "d30": "30d",
-        "d90": "90d"
+        "d90": "90d",
+        "y1": "1y"
       },
       "cards": {
         "views": "Views",

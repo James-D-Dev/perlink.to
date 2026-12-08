@@ -888,7 +888,8 @@
       "tips": {
         "cloudflare": "Cloudflare에서는 CNAME의 프록시 상태를 “DNS only”(회색 구름)로 설정하세요.",
         "short": "Name/Host 칸에는 짧은 이름을 입력하세요. 대부분의 DNS 관리 화면은 도메인을 자동으로 붙여요."
-      }
+      },
+      "locked": "내 도메인은 Plus 요금제에 포함돼요."
     },
     "address": {
       "title": "사이트 주소",
@@ -1068,6 +1069,15 @@
         "cleanVideo": {
           "title": "워터마크 없는 영상은 {plan} 요금제에 포함돼요",
           "text": "룸 영상에 “Made with Perlink”가 표시되지 않아요."
+        },
+        "trialNote": "오늘은 결제되지 않아요. 언제든 해지할 수 있어요.",
+        "guestTracking": {
+          "title": "초대장을 연 하객 확인은 {plan} 요금제에 포함돼요",
+          "text": "하객마다 받은 링크로 언제 열었는지 보이고, 처음 열면 알림도 받아요."
+        },
+        "analytics": {
+          "title": "1년 분석은 {plan} 요금제에 포함돼요",
+          "text": "한 해 동안의 방문, 유입 경로, 사람들이 누른 것을 돌아볼 수 있어요."
         }
       },
       "history": "결제 내역",
@@ -1150,6 +1160,9 @@
         "once": "1회",
         "noRenew": "한 번만 결제해요. 자동 갱신되지 않아요.",
         "history": "웨딩 패스"
+      },
+      "nudge": {
+        "tryFree": "무료 체험"
       }
     },
     "telegram": {
@@ -1356,6 +1369,43 @@
       "lockedButton": "웨딩 패스 보기",
       "telegramHint": "하객이 청첩장을 열면 Telegram으로 알림을 받으세요.",
       "failed": "하객 목록을 업데이트하지 못했어요"
+    },
+    "published": {
+      "title": "게시됐어요!",
+      "text": "사이트가 웹에 올라갔어요. 사람들이 있는 곳에 링크를 공유해 보세요.",
+      "copy": "복사",
+      "copied": "복사됨",
+      "open": "사이트 열기",
+      "nextTitle": "다음으로 많이 추가하는 것",
+      "later": "나중에",
+      "done": "완료",
+      "items": {
+        "domain": {
+          "title": "나만의 도메인",
+          "text": "perlink.to 링크 대신 www.yourname.com"
+        },
+        "badge": {
+          "title": "Perlink 배지 없이",
+          "text": "“Made with Perlink” 없는 내 페이지"
+        },
+        "themes": {
+          "title": "Pro 테마",
+          "text": "글래스, 럭셔리, 볼드 등 20가지 디자인 추가"
+        },
+        "analytics": {
+          "title": "1년 분석",
+          "text": "누가 방문하고, 어디서 오고, 무엇을 누르는지"
+        },
+        "pixels": {
+          "title": "광고 픽셀과 Google 애널리틱스",
+          "text": "Facebook, TikTok 광고 성과 측정"
+        }
+      }
+    },
+    "traffic": {
+      "title": "사람들이 방문하고 있어요: 지금까지 조회 {n}회 | 사람들이 방문하고 있어요: 지금까지 조회 {n}회",
+      "text": "온전히 내 것으로 만들어 보세요. 내 도메인에 올리고, Pro 테마를 쓰고, 1년 치 방문 기록을 볼 수 있어요.",
+      "dismiss": "닫기"
     }
   }
 }

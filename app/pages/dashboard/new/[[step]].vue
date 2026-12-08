@@ -37,7 +37,7 @@
         <div v-if="atSiteLimit" class="mt-6 flex flex-wrap items-center gap-3 rounded-2xl bg-sky-50 p-4 ring-1 ring-sky-200">
           <UIcon name="i-lucide-info" class="size-5 shrink-0 text-sky-700" />
           <p class="min-w-0 flex-1 text-sm text-sky-900">{{ text.limit(billing!.limits.sites) }}</p>
-          <UButton to="/dashboard/upgrade" size="sm" :label="text.seePlans" />
+          <UButton size="sm" :icon="billing?.canTrial ? 'i-lucide-sparkles' : undefined" :label="plansLabel" @click="openPlans" />
         </div>
 
         <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -141,7 +141,7 @@
         <div v-if="atSiteLimit" class="mt-6 flex flex-wrap items-center gap-3 rounded-2xl bg-sky-50 p-4 ring-1 ring-sky-200">
           <UIcon name="i-lucide-info" class="size-5 shrink-0 text-sky-700" />
           <p class="min-w-0 flex-1 text-sm text-sky-900">{{ text.limit(billing!.limits.sites) }}</p>
-          <UButton to="/dashboard/upgrade" size="sm" :label="text.seePlans" />
+          <UButton size="sm" :icon="billing?.canTrial ? 'i-lucide-sparkles' : undefined" :label="plansLabel" @click="openPlans" />
         </div>
 
         <div class="mt-8 flex items-center rounded-2xl bg-paper px-4 ring-1 ring-line transition focus-within:ring-2 focus-within:ring-tint">
@@ -207,7 +207,7 @@
       <p v-if="atSiteLimit" class="flex items-center gap-1.5 border-b border-line px-4 py-2 text-xs text-ink-muted sm:hidden">
         <UIcon name="i-lucide-info" class="size-3.5 shrink-0 text-sky-600" />
         <span class="min-w-0 flex-1">{{ text.limitShort(billing!.limits.sites) }}</span>
-        <NuxtLink to="/dashboard/upgrade" class="shrink-0 font-medium text-ink underline underline-offset-2">{{ text.seePlans }}</NuxtLink>
+        <button type="button" class="shrink-0 font-medium text-ink underline underline-offset-2" @click="openPlans">{{ plansLabel }}</button>
       </p>
       <div class="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-6">
         <UButton v-if="stepIndex > 0" color="neutral" variant="ghost" icon="i-lucide-arrow-left" :label="text.back" @click="back" />
@@ -216,7 +216,7 @@
         <p v-if="atSiteLimit" class="hidden min-w-0 flex-1 items-center justify-end gap-1.5 text-right text-xs text-ink-muted sm:flex">
           <UIcon name="i-lucide-info" class="size-3.5 shrink-0 text-sky-600" />
           <span class="truncate">{{ text.limitShort(billing!.limits.sites) }}</span>
-          <NuxtLink to="/dashboard/upgrade" class="shrink-0 font-medium text-ink underline underline-offset-2">{{ text.seePlans }}</NuxtLink>
+          <button type="button" class="shrink-0 font-medium text-ink underline underline-offset-2" @click="openPlans">{{ plansLabel }}</button>
         </p>
         <UButton
           size="lg"
@@ -237,6 +237,7 @@
 import { useDebounceFn } from '@vueuse/core'
 import { PAGE_TEMPLATES } from '~/data/pageTemplates'
 import { toAppLanguage, type AppLanguage } from '#shared/language'
+import { minPlanFor } from '#shared/plans'
 import { SITE_GOALS, addressFromName, goalForCategory, type SiteGoalId } from '~/data/siteGoals'
 
 definePageMeta({
@@ -644,6 +645,14 @@ const { info: billing, ensure: ensureBilling } = useBilling()
 onMounted(() => ensureBilling())
 // Every live site on the plan is in use: a new site stays a draft (a heads-up, never a block)
 const atSiteLimit = computed(() => !!billing.value && (billing.value.liveSites ?? billing.value.sites) >= billing.value.limits.sites)
+// The upgrade prompt, here on the page (it leads with the free trial), so
+// what's been filled in isn't left behind for the plans page
+const upgradePrompt = useUpgradePrompt()
+const plansLabel = computed(() => (billing.value?.canTrial ? t('dashboard.billing.nudge.tryFree') : text.value.seePlans))
+function openPlans() {
+  const live = billing.value?.liveSites ?? billing.value?.sites ?? 0
+  upgradePrompt.open('sites', minPlanFor('sites', live + 1))
+}
 
 // ---------- Make it ----------
 const { createSite } = useCreateSite()

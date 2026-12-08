@@ -522,7 +522,9 @@
       "count": "{n} giao diện",
       "pro": "Pro",
       "proNote": "Theme Pro: xem thử miễn phí, xuất bản từ gói Starter (150.000đ/tháng).",
-      "seePlans": "Xem các gói"
+      "seePlans": "Xem các gói",
+      "tryingTitle": "{name} là theme Pro",
+      "tryingText": "Cứ thoải mái thiết kế với theme này. Để xuất bản trang với theme này, bạn cần gói Starter trở lên."
     },
     "rows": {
       "theme": "Giao diện có sẵn",
@@ -555,7 +557,8 @@
         "h24": "24 giờ",
         "d7": "7 ngày",
         "d30": "30 ngày",
-        "d90": "90 ngày"
+        "d90": "90 ngày",
+        "y1": "1 năm"
       },
       "cards": {
         "views": "Lượt xem",

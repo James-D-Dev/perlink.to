@@ -33,6 +33,7 @@
     <!-- The room editor has its own layout: the plan and pack prompts live here too -->
     <BillingUpgradeDialog />
     <BillingPackDialog />
+    <SitePublishedSheet />
   </div>
 </template>
 
@@ -125,9 +126,12 @@ async function publish(): Promise<boolean> {
   try {
     // Publishing saves first; only the publish result gets a toast
     if (!(await save({ silent: true }))) return false
+    const wasLive = !!bioPage.value?.isPublished
     await $fetch(`/api/admin/bio/${username.value}/publish`, { method: 'POST' as const })
     if (bioPage.value) bioPage.value = { ...bioPage.value, isPublished: true, hasDraft: false }
     useAnalytics().track('publish_site', { from: 'room' })
+    // The account's first live site gets its own moment instead of a toast
+    if (!wasLive && await useFirstPublish().offer(username.value)) return true
     toast.add({
       title: t('room.toast.published'),
       description: t('room.toast.publishedText', { name: username.value }),

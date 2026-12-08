@@ -75,7 +75,7 @@
               <!-- The "remove it" offer: paid plans record without it -->
               <p v-if="watermark" class="flex items-start gap-2 text-xs text-white/60">
                 <UIcon name="i-lucide-crown" class="mt-0.5 size-3.5 shrink-0 text-amber-400" />
-                <span>{{ t('room.tour.watermark') }} <NuxtLink to="/dashboard/upgrade" class="font-medium text-white underline">{{ t('room.tour.removeWatermark') }}</NuxtLink></span>
+                <span>{{ t('room.tour.watermark') }} <button type="button" class="font-medium text-white underline" @click="upgradePrompt.open('cleanVideo', 'starter')">{{ t('room.tour.removeWatermark') }}</button></span>
               </p>
               <p v-if="withMusic && track?.contentId" class="flex items-start gap-2 text-xs text-amber-300">
                 <UIcon name="i-lucide-triangle-alert" class="mt-0.5 size-3.5 shrink-0" />
@@ -209,6 +209,8 @@ const track = computed(() => (props.room.music?.trackId ? MUSIC_BY_ID[props.room
 // Free plans carry a small Perlink mark
 // Paid plans record without the "Made with Perlink" watermark
 const watermark = computed(() => !PLAN_LIMITS[billing.value?.plan ?? 'free'].cleanVideo)
+// The upgrade prompt (it leads with the free trial), instead of leaving the recorder for the plans page
+const upgradePrompt = useUpgradePrompt()
 const link = computed(() => props.link || `perlink.to/${props.username}`)
 const postText = computed(() => t('room.tour.postText', { link: link.value }))
 

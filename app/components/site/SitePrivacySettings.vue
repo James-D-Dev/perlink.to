@@ -1,10 +1,6 @@
 <template>
   <div class="space-y-5">
-    <div v-if="locked" class="flex flex-wrap items-center gap-3 rounded-lg bg-elevated/60 px-3 py-2">
-      <UIcon name="i-lucide-lock" class="size-4 shrink-0 text-muted" />
-      <p class="min-w-0 flex-1 text-sm text-muted">{{ t('dashboard.privacy.locked') }}</p>
-      <UButton size="xs" icon="i-lucide-sparkles" :label="t('dashboard.tracking.upgrade')" @click="upgrade.open('protect', 'starter')" />
-    </div>
+    <BillingLockedNote v-if="locked" feature="protect" plan="starter" :text="t('dashboard.privacy.locked')" />
 
     <!-- Password: applies right away -->
     <div>

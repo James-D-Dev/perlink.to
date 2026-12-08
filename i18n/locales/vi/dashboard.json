@@ -888,7 +888,8 @@
       "tips": {
         "cloudflare": "Trên Cloudflare, chuyển Proxy status của bản ghi CNAME sang “DNS only” (đám mây xám).",
         "short": "Điền tên ngắn vào ô Name/Host: hầu hết trang quản lý DNS tự thêm tên miền của bạn vào cuối."
-      }
+      },
+      "locked": "Tên miền riêng có trong gói Plus."
     },
     "address": {
       "title": "Địa chỉ trang",
@@ -1068,6 +1069,15 @@
         "cleanVideo": {
           "title": "Video không watermark có trong gói {plan}",
           "text": "Video phòng 3D của bạn sẽ không có dòng “Made with Perlink”."
+        },
+        "trialNote": "Hôm nay không trừ tiền. Huỷ bất cứ lúc nào.",
+        "guestTracking": {
+          "title": "Xem khách nào đã mở thiệp với gói {plan}",
+          "text": "Link riêng của từng khách cho biết họ mở lúc nào, và bạn nhận được tin nhắn ngay lần đầu họ mở."
+        },
+        "analytics": {
+          "title": "Thống kê cả năm có từ gói {plan}",
+          "text": "Xem lại cả năm: lượt xem, khách đến từ đâu và họ bấm vào gì."
         }
       },
       "history": "Lịch sử thanh toán",
@@ -1150,6 +1160,9 @@
         "once": "một lần",
         "noRenew": "Trả một lần, không tự gia hạn.",
         "history": "Gói Đám cưới"
+      },
+      "nudge": {
+        "tryFree": "Dùng thử miễn phí"
       }
     },
     "telegram": {
@@ -1356,6 +1369,43 @@
       "lockedButton": "Xem Gói Đám cưới",
       "telegramHint": "Nhận tin Telegram khi khách mở thiệp.",
       "failed": "Không cập nhật được danh sách khách"
+    },
+    "published": {
+      "title": "Trang đã lên sóng!",
+      "text": "Trang của bạn đã có trên mạng. Chia sẻ link ở những nơi khách của bạn hay lui tới nhé.",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép",
+      "open": "Mở trang",
+      "nextTitle": "Mọi người thường thêm tiếp",
+      "later": "Để sau",
+      "done": "Xong",
+      "items": {
+        "domain": {
+          "title": "Tên miền riêng",
+          "text": "www.tencuaban.com thay cho link perlink.to"
+        },
+        "badge": {
+          "title": "Bỏ huy hiệu Perlink",
+          "text": "Trang của bạn, không có “Made with Perlink”"
+        },
+        "themes": {
+          "title": "Theme Pro",
+          "text": "Thêm 20 kiểu: kính mờ, sang trọng, cá tính"
+        },
+        "analytics": {
+          "title": "Thống kê cả năm",
+          "text": "Ai ghé thăm, đến từ đâu, bấm vào gì"
+        },
+        "pixels": {
+          "title": "Pixel quảng cáo và Google Analytics",
+          "text": "Đo hiệu quả quảng cáo Facebook và TikTok"
+        }
+      }
+    },
+    "traffic": {
+      "title": "Đã có người ghé thăm: {n} lượt xem | Đã có người ghé thăm: {n} lượt xem",
+      "text": "Biến trang thành của riêng bạn: gắn tên miền riêng, dùng theme Pro và xem thống kê cả năm.",
+      "dismiss": "Đóng"
     }
   }
 }

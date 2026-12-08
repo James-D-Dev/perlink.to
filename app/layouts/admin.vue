@@ -101,6 +101,7 @@
     <BillingUpgradeDialog />
     <BillingPackDialog />
     <BillingCelebration />
+    <SitePublishedSheet />
     <BillingCancelSheet />
     <HelpCenter :launcher="false" />
     <SupportChat />

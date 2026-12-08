@@ -43,7 +43,19 @@
             <p class="font-medium text-ink">{{ t('dashboard.guests.lockedTitle') }}</p>
             <p class="mt-0.5 text-sm text-ink-muted">{{ t('dashboard.guests.lockedText', { opened: data.stats.opened, total: data.stats.guests }) }}</p>
           </div>
-          <UButton to="/dashboard/upgrade?pass=wedding" icon="i-lucide-gem" :label="t('dashboard.guests.lockedButton')" />
+          <!-- The Wedding pass fits a wedding best; the free trial shows it today -->
+          <div class="flex flex-wrap gap-2">
+            <UButton to="/dashboard/upgrade?pass=wedding" icon="i-lucide-gem" :label="t('dashboard.guests.lockedButton')" />
+            <UButton
+              v-if="billing?.canTrial"
+              color="neutral"
+              variant="outline"
+              icon="i-lucide-sparkles"
+              :loading="trialStarting"
+              :label="t('dashboard.billing.prompt.trial')"
+              @click="startTrial('guests', 'guestTracking')"
+            />
+          </div>
         </div>
         <TelegramConnect v-else-if="data?.tracking" compact />
 
@@ -178,6 +190,9 @@ const toast = useToast()
 const confirm = useConfirm()
 const route = useRoute()
 const username = computed(() => String(route.params.url || ''))
+const { info: billing, ensure: ensureBilling } = useBilling()
+const { starting: trialStarting, start: startTrial } = useTrialCheckout()
+onMounted(() => ensureBilling())
 
 useSeoMeta({ title: () => `${t('dashboard.guests.title')} · ${username.value} — Perlink`, robots: 'noindex, nofollow' })
 

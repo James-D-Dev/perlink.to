@@ -8,11 +8,12 @@
         type="button"
         role="tab"
         :aria-selected="period === p.value"
-        class="rounded-full px-3 py-1 text-sm transition-colors"
+        class="inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm transition-colors"
         :class="period === p.value ? 'bg-paper font-medium text-ink shadow-sm' : 'text-ink-muted hover:text-ink'"
-        @click="period = p.value"
+        @click="pickPeriod(p)"
       >
         {{ p.label }}
+        <UIcon v-if="p.locked" name="i-lucide-lock" class="size-3" />
       </button>
     </div>
 
@@ -123,12 +124,27 @@ const props = defineProps<{
 
 const { t, locale } = useI18n();
 
+// A year back comes with plans that keep a year of analytics; on others the
+// tab shows a lock and opens the upgrade prompt (the shorter ones stay open)
+const { info: billing, ensure: ensureBilling } = useBilling();
+const upgradePrompt = useUpgradePrompt();
+const yearLocked = computed(() => !!billing.value && billing.value.limits.analyticsDays < 365);
+
 const periods = computed(() => [
   { label: t("analytics.overview.periods.h24"), value: "24h" },
   { label: t("analytics.overview.periods.d7"), value: "7d" },
   { label: t("analytics.overview.periods.d30"), value: "30d" },
   { label: t("analytics.overview.periods.d90"), value: "90d" },
-]);
+  ...(billing.value ? [{ label: t("analytics.overview.periods.y1"), value: "365d", locked: yearLocked.value }] : []),
+] as { label: string; value: string; locked?: boolean }[]);
+
+function pickPeriod(p: { value: string; locked?: boolean }) {
+  if (p.locked) {
+    upgradePrompt.open("analytics", "plus");
+    return;
+  }
+  period.value = p.value;
+}
 
 // Dashboard locale → Intl locale ("23 Oct" / "23 thg 10" / "10月23日")
 const intlLocale = computed(() => {
@@ -215,5 +231,8 @@ const formatChartDate = (date: string): string => {
 
 // Fetch on mount and period change
 watch(period, () => fetchAnalytics());
-onMounted(() => fetchAnalytics());
+onMounted(() => {
+  fetchAnalytics();
+  ensureBilling();
+});
 </script>

@@ -19,7 +19,7 @@
               @click="buy(pack.id)"
             />
             <p class="text-xs text-ink-faint">{{ t('room.packs.oneTime') }}</p>
-            <UButton block color="neutral" variant="outline" icon="i-lucide-gem" :label="t('room.packs.orMax')" to="/dashboard/upgrade" @click="close" />
+            <UButton block color="neutral" variant="outline" icon="i-lucide-gem" :label="t('room.packs.orMax')" to="/dashboard/upgrade?plan=max" @click="close" />
             <UButton block color="neutral" variant="ghost" :label="t('room.packs.later')" @click="close" />
           </div>
         </div>

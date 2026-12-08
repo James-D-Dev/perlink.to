@@ -888,7 +888,8 @@
       "tips": {
         "cloudflare": "如使用 Cloudflare，请将该 CNAME 的代理状态设为“仅 DNS”（灰色云朵）。",
         "short": "在“名称/主机”字段中填写简短名称：大多数 DNS 面板会自动加上你的域名。"
-      }
+      },
+      "locked": "自定义域名包含在 Plus 中。"
     },
     "address": {
       "title": "网站地址",
@@ -1068,6 +1069,15 @@
         "cleanVideo": {
           "title": "{plan} 包含无水印视频",
           "text": "你的房间视频将不再显示“Made with Perlink”。"
+        },
+        "trialNote": "今天不扣款，可随时取消。",
+        "guestTracking": {
+          "title": "{plan} 可查看谁打开了请柬",
+          "text": "每位宾客的专属链接会显示打开时间，对方第一次打开时你还会收到通知。"
+        },
+        "analytics": {
+          "title": "{plan} 包含一年的数据分析",
+          "text": "回顾整整一年：访问量、访客来源，以及大家点了什么。"
         }
       },
       "history": "付款记录",
@@ -1150,6 +1160,9 @@
         "once": "一次性",
         "noRenew": "一次付款，不会续费。",
         "history": "婚礼通行证"
+      },
+      "nudge": {
+        "tryFree": "免费试用"
       }
     },
     "telegram": {
@@ -1356,6 +1369,43 @@
       "lockedButton": "查看婚礼通行证",
       "telegramHint": "宾客打开请柬时，在 Telegram 上收到消息。",
       "failed": "无法更新宾客名单"
+    },
+    "published": {
+      "title": "已上线！",
+      "text": "你的网站已经发布。把链接分享到你的朋友和客户常去的地方吧。",
+      "copy": "复制",
+      "copied": "已复制",
+      "open": "打开网站",
+      "nextTitle": "大家接下来常加的",
+      "later": "以后再说",
+      "done": "完成",
+      "items": {
+        "domain": {
+          "title": "自己的域名",
+          "text": "用 www.你的名字.com 代替 perlink.to 链接"
+        },
+        "badge": {
+          "title": "去掉 Perlink 标识",
+          "text": "页面底部不再显示“Made with Perlink”"
+        },
+        "themes": {
+          "title": "Pro 主题",
+          "text": "再多 20 种风格：玻璃、奢华、大胆"
+        },
+        "analytics": {
+          "title": "一年的数据分析",
+          "text": "谁来访问、从哪里来、点了什么"
+        },
+        "pixels": {
+          "title": "广告像素和 Google Analytics",
+          "text": "衡量你的 Facebook 和 TikTok 广告效果"
+        }
+      }
+    },
+    "traffic": {
+      "title": "已经有人来访：目前 {n} 次浏览 | 已经有人来访：目前 {n} 次浏览",
+      "text": "让它真正属于你：绑定自己的域名、使用 Pro 主题，并查看一整年的访问数据。",
+      "dismiss": "关闭"
     }
   }
 }

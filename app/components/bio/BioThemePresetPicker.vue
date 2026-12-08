@@ -79,11 +79,40 @@
       </button>
     </div>
 
-    <!-- Pro themes are open to everyone for now; say so, and where Pro lives -->
-    <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-gradient-to-r from-amber-50 to-pink-50 px-3 py-2.5 text-xs text-amber-900 ring-1 ring-amber-200/70 dark:from-amber-500/15 dark:to-pink-500/10 dark:ring-amber-400/25">
+    <!-- Wearing a Pro theme on a plan without them: it's theirs to try, and
+         this is the way to keep it when they publish -->
+    <div v-if="trying" class="mt-4 rounded-xl bg-gradient-to-r from-amber-50 to-pink-50 p-3 ring-1 ring-amber-200/70 dark:from-amber-500/15 dark:to-pink-500/10 dark:ring-amber-400/25">
+      <p class="flex items-center gap-1.5 text-sm font-semibold text-amber-900 dark:text-amber-200">
+        <UIcon name="i-lucide-crown" class="size-4 shrink-0 text-amber-500" />
+        {{ t('theme.presetActions.tryingTitle', { name: presetName(trying) }) }}
+      </p>
+      <p class="mt-1 text-xs text-amber-900/80 dark:text-amber-100/80">{{ t('theme.presetActions.tryingText') }}</p>
+      <div class="mt-2.5 flex flex-wrap items-center gap-2">
+        <UButton
+          v-if="billing?.canTrial"
+          size="xs"
+          icon="i-lucide-sparkles"
+          :loading="trialStarting"
+          :label="t('dashboard.billing.prompt.trial')"
+          @click="startTrial('theme_picker', 'proThemes')"
+        />
+        <UButton
+          size="xs"
+          :color="billing?.canTrial ? 'neutral' : 'primary'"
+          :variant="billing?.canTrial ? 'ghost' : 'solid'"
+          :label="t('theme.presetActions.seePlans')"
+          @click="upgrade.open('proThemes', 'starter')"
+        />
+      </div>
+    </div>
+
+    <!-- Pro themes can be tried by everyone; say so, and where Pro lives
+         (not shown once the plan has them) -->
+    <div v-else-if="!billing?.limits.proThemes" class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-gradient-to-r from-amber-50 to-pink-50 px-3 py-2.5 text-xs text-amber-900 ring-1 ring-amber-200/70 dark:from-amber-500/15 dark:to-pink-500/10 dark:ring-amber-400/25">
       <UIcon name="i-lucide-crown" class="size-4 shrink-0 text-amber-500" />
       <span class="min-w-0 flex-1">{{ t('theme.presetActions.proNote') }}</span>
-      <NuxtLink to="/dashboard/upgrade" class="font-semibold underline-offset-2 hover:underline">{{ t('theme.presetActions.seePlans') }}</NuxtLink>
+      <button v-if="billing" type="button" class="font-semibold underline-offset-2 hover:underline" @click="upgrade.open('proThemes', 'starter')">{{ t('theme.presetActions.seePlans') }}</button>
+      <NuxtLink v-else to="/dashboard/upgrade" class="font-semibold underline-offset-2 hover:underline">{{ t('theme.presetActions.seePlans') }}</NuxtLink>
     </div>
   </div>
 </template>
@@ -108,6 +137,17 @@ const props = defineProps<{
 const emit = defineEmits<{
   select: [preset: ThemePreset]
 }>()
+
+const { info: billing, ensure: ensureBilling } = useBilling()
+const upgrade = useUpgradePrompt()
+const { starting: trialStarting, start: startTrial } = useTrialCheckout()
+onMounted(() => ensureBilling())
+
+/** The Pro theme on the page, when the plan doesn't publish Pro themes */
+const trying = computed(() => {
+  if (!billing.value || billing.value.limits.proThemes) return null
+  return THEME_PRESETS.find(p => p.id === props.selectedId && p.pro) ?? null
+})
 
 // Opens on the newest, most striking looks
 const activeCategory = ref<ThemePresetCategory | 'pro'>('glass')

@@ -9,11 +9,15 @@
       {{ t('dashboard.domain.unavailable') }}
     </p>
 
-    <!-- Connect a domain -->
-    <form v-else-if="!domain" class="flex flex-col gap-2 sm:flex-row" @submit.prevent="connect">
-      <UInput v-model="hostname" placeholder="www.myshop.com" icon="i-lucide-globe" autocomplete="off" class="min-w-0 flex-1" />
-      <UButton type="submit" :loading="busy" :disabled="!hostname.trim()" :label="t('dashboard.domain.connect')" />
-    </form>
+    <!-- Connect a domain (plans without one see what it takes first; the
+         field stays, and connecting opens the upgrade prompt) -->
+    <div v-else-if="!domain" class="space-y-3">
+      <BillingLockedNote v-if="locked" feature="customDomain" plan="plus" :text="t('dashboard.domain.locked')" />
+      <form class="flex flex-col gap-2 sm:flex-row" @submit.prevent="connect">
+        <UInput v-model="hostname" placeholder="www.myshop.com" icon="i-lucide-globe" autocomplete="off" class="min-w-0 flex-1" />
+        <UButton type="submit" :loading="busy" :disabled="!hostname.trim()" :label="t('dashboard.domain.connect')" />
+      </form>
+    </div>
 
     <!-- Connected: status and DNS records -->
     <div v-else class="space-y-3">
@@ -133,6 +137,9 @@ const props = defineProps<{ username: string }>()
 const { t } = useI18n()
 const toast = useToast()
 const confirm = useConfirm()
+const { info, ensure } = useBilling()
+onMounted(() => ensure())
+const locked = computed(() => !!info.value && !info.value.limits.customDomain)
 
 const loading = ref(true)
 const checking = ref(false)
