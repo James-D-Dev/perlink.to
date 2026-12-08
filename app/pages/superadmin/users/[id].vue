@@ -51,6 +51,7 @@
                 <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-medium ring-1" :class="planChip.class">
                   <UIcon :name="planChip.icon" class="size-3.5" />{{ planChip.label }}
                   <span v-if="user.planExpiresAt && user.plan !== 'free'" class="font-normal opacity-80">· until {{ shortDate(user.planExpiresAt) }}</span>
+                  <span v-if="user.endedPlan && user.planExpiresAt" class="font-normal opacity-80">· <span class="capitalize">{{ user.endedPlan }}</span> ended {{ shortDate(user.planExpiresAt) }}</span>
                 </span>
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-sand px-2.5 py-1 text-ink-soft ring-1 ring-line">
                   <span v-if="user.country" class="text-sm leading-none">{{ flag(user.country) }}</span>
@@ -268,6 +269,8 @@ interface User {
   country: string | null
   language: string | null
   planExpiresAt: string | null
+  /** The paid plan that ran out (the account is Free now) */
+  endedPlan?: string | null
   providers: string[]
   createdAt: string
   updatedAt: string

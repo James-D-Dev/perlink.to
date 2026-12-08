@@ -1,5 +1,6 @@
 import { getDB } from "../../../../utils/db"
 import { requireSuperadmin } from "../../../../utils/superadmin"
+import { effectivePlan } from "#shared/plans"
 
 export default defineEventHandler(async (event) => {
   requireSuperadmin(event)
@@ -61,7 +62,9 @@ export default defineEventHandler(async (event) => {
         username: user.username || null,
         name: user.name || user.username || null,
         avatar: user.avatar || null,
-        plan: user.plan || 'free',
+        // The plan as it counts now; endedPlan is the paid plan that ran out
+        plan: effectivePlan(user.plan, user.planExpiresAt),
+        endedPlan: user.plan && user.plan !== 'free' && effectivePlan(user.plan, user.planExpiresAt) === 'free' ? user.plan : null,
         status: user.status || 'active',
         country: user.country || null,
         language: user.language || null,

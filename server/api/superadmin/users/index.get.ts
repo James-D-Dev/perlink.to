@@ -1,5 +1,6 @@
 import { getDB } from "../../../utils/db"
 import { requireSuperadmin } from "../../../utils/superadmin"
+import { effectivePlan } from "#shared/plans"
 
 export default defineEventHandler(async (event) => {
   requireSuperadmin(event)
@@ -16,6 +17,7 @@ export default defineEventHandler(async (event) => {
         p.name,
         p.avatar,
         p.plan,
+        p.plan_expires_at as planExpiresAt,
         p.status,
         p.created_at as createdAt,
         (SELECT COUNT(*) FROM bio_pages b WHERE b.user_id = p.id) as bioCount,
@@ -34,7 +36,8 @@ export default defineEventHandler(async (event) => {
       username: u.username || null,
       name: u.name || u.username || null,
       avatar: u.avatar || null,
-      plan: u.plan || 'free',
+      // The plan as it counts now: a trial or period that has ended is Free
+      plan: effectivePlan(u.plan, u.planExpiresAt),
       status: u.status || 'active',
       createdAt: u.createdAt,
       bioCount: u.bioCount || 0,
