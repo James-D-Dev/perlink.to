@@ -1,4 +1,5 @@
 import { AnalyticsRepository } from '../../../repositories/analyticsRepository'
+import { requireAnalyticsAccess } from '../../../utils/analyticsAccess'
 
 export default defineEventHandler(async (event) => {
   const linkId = getRouterParam(event, 'link_id')
@@ -8,6 +9,8 @@ export default defineEventHandler(async (event) => {
   if (!linkId) {
     return { success: false, message: 'Link ID is required' }
   }
+  // Only the owner sees a site's or link's numbers (errors go to the client as they are)
+  await requireAnalyticsAccess(event, linkId, period)
 
   try {
     const analyticsRepo = new AnalyticsRepository(event)
