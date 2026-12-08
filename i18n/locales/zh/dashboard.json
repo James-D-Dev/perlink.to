@@ -958,7 +958,7 @@
       "startFree": "免费开始",
       "contact": "联系我们升级",
       "contactNote": "在线支付即将推出。在此之前，请联系我们为你升级账户。",
-      "payNote": "按月或按年订阅，可随时取消。付款成功后套餐立即生效。每个账户还可以免费试用一次 Plus 7 天，无需绑卡。",
+      "payNote": "按月或按年订阅，可随时取消。付款成功后套餐立即生效。新账户还可以免费试用 Plus 7 天：绑定银行卡，今天不扣款，试用结束前可随时取消。",
       "status": {
         "free": "你正在使用免费套餐",
         "paid": "你正在使用 {plan}",
@@ -1124,7 +1124,46 @@
         "done": "套餐已取消。你可以继续使用 {plan} 至 {date}。",
         "doneTrial": "试用已取消，不会扣款。{plan} 将保留至 {date}。",
         "close": "关闭",
-        "failed": "无法取消"
+        "failed": "无法取消",
+        "continue": "继续",
+        "anyway": "仍然取消",
+        "back": "返回",
+        "perMonthPrice": "每月 {price}",
+        "perYear": "每年 {price}",
+        "switchFailed": "无法更换套餐",
+        "offers": {
+          "starter": {
+            "title": "改用 Starter 怎么样？",
+            "text": "Starter 只需 {price}（{plan} 为 {current}），并保留大多数人常用的功能：",
+            "note": "今天不扣款。你的订阅会立即改为 Starter，Creem 会在下一张账单中结算差额。",
+            "trialNote": "今天不扣款。试用结束后按 Starter 的价格收费。",
+            "accept": "改用 Starter · {price}"
+          },
+          "free": {
+            "title": "你的网站都会保留",
+            "text": "{date} 之后，你的账户将转为免费套餐。账户和网站都会保留，你仍可免费继续编辑。需要时随时可以再升级。",
+            "confirm": "取消并保留免费套餐"
+          },
+          "feature": {
+            "title": "告诉我们缺少什么",
+            "text": "你的留言会直接发给我们的团队。每条我们都会认真阅读，并在客服聊天中回复你。",
+            "placeholder": "你希望 Perlink 能做什么？",
+            "accept": "发送并保留 {plan}"
+          },
+          "help": {
+            "title": "先让我们帮帮你",
+            "text": "告诉我们遇到了什么问题。真人客服会在聊天中回复，通常一天之内。",
+            "accept": "联系客服"
+          }
+        },
+        "switched": {
+          "title": "正在为你切换到 Starter",
+          "text": "几秒钟后套餐就会更换，之后按 {price} 收费。感谢你继续使用 Perlink！"
+        },
+        "kept": {
+          "title": "感谢你留下来！",
+          "text": "我们已收到你的留言，会在客服聊天中回复你。"
+        }
       },
       "usdNoteBank": "价格以美元计；结账时可能会产生税费。在越南也可以通过银行转账（VietQR）以越南盾付款。",
       "switch": {
@@ -1150,6 +1189,34 @@
         "once": "一次性",
         "noRenew": "一次付款，不会续费。",
         "history": "婚礼通行证"
+      },
+      "entry": "入门首选",
+      "saveYearly": "省 {amount}",
+      "saveWithYearly": "按年付费可省 {amount}",
+      "trialCta": "开始 {n} 天免费试用",
+      "trialFine": "今天不扣款 · 之后每月 {price} · 可随时取消",
+      "payNow": "或直接订阅",
+      "trust": {
+        "secure": "通过 Creem 安全刷卡支付（Visa、Mastercard、Apple Pay、Google Pay）",
+        "secureShort": "通过 Creem 安全刷卡支付",
+        "cancel": "可随时在控制台取消",
+        "refund": "7 天退款保证",
+        "refundLink": "退款政策"
+      },
+      "compare": {
+        "title": "套餐对比",
+        "liveSites": "可上线网站数",
+        "proThemes": "Pro 主题",
+        "password": "网站密码或定时开放",
+        "customDomain": "自定义域名",
+        "badge": "去除“Made with Perlink”标识",
+        "tracking": "Facebook 和 TikTok 像素、Google Analytics",
+        "analytics": "数据分析保留时长",
+        "soon": "即将推出",
+        "yes": "包含",
+        "no": "不包含",
+        "days": "{n} 天",
+        "years": "{n} 年"
       }
     },
     "telegram": {

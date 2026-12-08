@@ -68,6 +68,10 @@
             <div class="min-w-0 flex-1">
               <p class="font-medium text-ink">{{ t('dashboard.billing.trial.title') }}</p>
               <p class="mt-0.5 text-sm text-ink-muted">{{ t('dashboard.billing.trial.text', { price: formatUsd(PLAN_PRICES_USD[TRIAL_PLAN].monthly) }) }}</p>
+              <p class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">
+                <span class="inline-flex items-center gap-1"><UIcon name="i-lucide-lock" class="size-3.5 text-emerald-600" />{{ t('dashboard.billing.trust.secureShort') }}</span>
+                <NuxtLink to="/refund" class="inline-flex items-center gap-1 underline decoration-line underline-offset-2 hover:text-ink"><UIcon name="i-lucide-badge-check" class="size-3.5 text-emerald-600" />{{ t('dashboard.billing.trust.refundLink') }}</NuxtLink>
+              </p>
             </div>
             <UButton icon="i-lucide-sparkles" :loading="startingTrial" :label="t('dashboard.billing.trial.start')" @click="startTrial" />
           </div>
@@ -121,7 +125,14 @@ useSeoMeta({ title: () => t('dashboard.upgrade.seoTitle'), robots: 'noindex' })
 
 const { info, refresh } = useBilling()
 const { cancel: cancelPlan } = useCancelPlan()
-onMounted(refresh)
+onMounted(async () => {
+  await refresh()
+  // Signed in from the pricing page's "start free trial": straight on to it
+  if (route.query.trial === '1') {
+    navigateTo({ query: { ...route.query, trial: undefined } }, { replace: true })
+    if (info.value?.canTrial) startTrial()
+  }
+})
 
 const subscriptionLine = computed(() => {
   const sub = info.value?.subscription
