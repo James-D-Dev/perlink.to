@@ -768,6 +768,8 @@ export interface BioData {
   blocks: BioBlock[];
   /** Public pages: false when the owner's plan removes the Perlink badge */
   showBranding?: boolean;
+  /** Public pages: the template the site was made from, offered to visitors who click the badge */
+  sourceTemplate?: string | null;
 }
 
 export interface Template {

@@ -1,5 +1,7 @@
 <template>
   <AppHeader />
+  <!-- Arrived from a site's "Made with Perlink" badge: say so, offer its template -->
+  <MarketingMkFromSite />
   <main>
     <slot />
   </main>

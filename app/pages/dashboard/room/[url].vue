@@ -33,6 +33,15 @@
     <!-- The room editor has its own layout: the plan and pack prompts live here too -->
     <BillingUpgradeDialog />
     <BillingPackDialog />
+    <!-- A site that just went live: share it -->
+    <SiteShareSheet
+      v-if="bioPage"
+      v-model:open="shareOpen"
+      live
+      :username="bioPage.username"
+      :title="bioPage.title || undefined"
+      :language="bioPage.themeConfig.language"
+    />
   </div>
 </template>
 
@@ -120,7 +129,11 @@ async function saveRoomPicture() {
   }
 }
 
+// Opened when a site goes live for the first time
+const shareOpen = ref(false)
+
 async function publish(): Promise<boolean> {
+  const firstTime = !bioPage.value?.isPublished
   publishing.value = true
   try {
     // Publishing saves first; only the publish result gets a toast
@@ -134,6 +147,7 @@ async function publish(): Promise<boolean> {
       color: 'success',
       actions: [{ label: t('room.toast.view'), onClick: () => { window.open(`/${username.value}`, '_blank') } }],
     })
+    if (firstTime) shareOpen.value = true
     return true
   } catch (error: any) {
     if (useUpgradePrompt().fromError(error)) return false

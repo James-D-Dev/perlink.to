@@ -1383,6 +1383,27 @@
       "lockedButtonBirthday": "查看生日通行证",
       "telegramHint": "宾客打开请柬时，在 Telegram 上收到消息。",
       "failed": "无法更新宾客名单"
+    },
+    "shareSheet": {
+      "titleLive": "你的网站已上线！",
+      "title": "分享你的网站",
+      "lead": "被分享的网站才有访客。把链接放在大家已经能找到你的地方。",
+      "copy": "复制",
+      "copied": "已复制",
+      "native": "分享…",
+      "qrTitle": "二维码",
+      "qrText": "用于印刷、柜台、包装或演示文稿。",
+      "qrDownload": "下载 PNG",
+      "instagram": "Instagram 简介",
+      "instagramTitle": "添加到你的 Instagram 简介",
+      "instagramStep1": "链接已复制。",
+      "instagramStep2": "在 Instagram 中打开你的主页，点按“编辑主页”。",
+      "instagramStep3": "点按“链接”，再点按“添加外部链接”。",
+      "instagramStep4": "粘贴链接并点按“完成”。它会显示在你的简介下方。",
+      "openInstagram": "打开 Instagram",
+      "pasteIn": "链接已复制。粘贴到 {app} 聊天中即可。",
+      "back": "返回",
+      "done": "完成"
     }
   }
 }

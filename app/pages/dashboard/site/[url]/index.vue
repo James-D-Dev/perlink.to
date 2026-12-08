@@ -721,6 +721,17 @@
           :blocks="bioData.blocks"
         />
 
+        <!-- Share: opens by itself when the site first goes live -->
+        <SiteShareSheet
+          v-if="existingBio?.username"
+          v-model:open="shareOpen"
+          :live="shareLive"
+          :username="existingBio.username"
+          :title="bioData.title"
+          :language="bioData.themeConfig.language"
+          @shared="markShared"
+        />
+
         <!-- Phones, page view: the part tapped on the page, edited in a sheet
              over it (the page above changes as you type) -->
         <AppSheet
@@ -1209,25 +1220,27 @@ const onOnboardingAction = (step: string) => {
   }
 };
 
-const sharePage = async () => {
-  markShared();
-  useAnalytics().track("share_site", { from: "site_editor", method: "share" in navigator ? "native" : "copy" });
-  const url = `https://perlink.to/${username.value}`;
-  try {
-    await navigator.share({
-      title: bioData.title || t("dashboard.editor.shareFallbackTitle"),
-      url: url,
-    });
-  } catch (err) {
-    // Fallback: copy to clipboard
-    await navigator.clipboard.writeText(url);
-    toast.add({
-      title: t("dashboard.toast.copied"),
-      description: t("dashboard.toast.urlCopied"),
-      color: "success",
-    });
-  }
+// The share sheet (components/site/SiteShareSheet): from the Share menu and
+// the checklist, and by itself when a site first goes live
+const shareOpen = ref(false);
+const shareLive = ref(false);
+const sharePage = () => {
+  shareLive.value = false;
+  shareOpen.value = true;
 };
+function openShareLive() {
+  shareLive.value = true;
+  shareOpen.value = true;
+}
+// Publishing from the address dialog moves to the new address (a fresh
+// editor), so the sheet is asked for across that move
+const shareAfterMove = useState<string | null>("share-live-site", () => null);
+watch(() => existingBio.value?.username, (name) => {
+  if (name && shareAfterMove.value === name) {
+    shareAfterMove.value = null;
+    openShareLive();
+  }
+}, { immediate: true });
 
 const checkUsername = async () => {
   if (username.value.length < 3) {
@@ -1358,6 +1371,7 @@ async function onRenamed(username: string) {
     try {
       await $fetch(`/api/admin/bio/${username}/publish`, { method: "POST" as const });
       useAnalytics().track("publish_site", publishParams());
+      shareAfterMove.value = username;
       toast.add({ title: t("dashboard.toast.published"), description: t("dashboard.editor.publishedText", { username }), color: "success" });
     } catch (error: any) {
       // The address change went through either way, so carry on to it
@@ -1439,6 +1453,7 @@ const publishNow = async () => {
     return;
   }
 
+  const firstTime = !existingBio.value.isPublished;
   publishing.value = true;
   try {
     // Save the edits, then publishing applies them to the live site
@@ -1463,6 +1478,8 @@ const publishNow = async () => {
       description: t("dashboard.editor.publishedText", { username: existingBio.value.username }),
       color: "success",
     });
+    // Live for the first time: the moment to share it
+    if (firstTime) openShareLive();
   } catch (error: any) {
     useAnalytics().track("publish_failed", { status: error?.statusCode ?? 0, reason: String(error?.data?.statusMessage || error?.message || "").slice(0, 90) });
     if (upgradePrompt.fromError(error)) return;

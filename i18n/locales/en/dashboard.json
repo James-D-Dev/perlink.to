@@ -1383,6 +1383,27 @@
       "lockedButtonBirthday": "See the Birthday pass",
       "telegramHint": "Get a message on Telegram when a guest opens the invitation.",
       "failed": "Couldn’t update the guest list"
+    },
+    "shareSheet": {
+      "titleLive": "Your site is live!",
+      "title": "Share your site",
+      "lead": "Sites that get shared get visitors. Put your link where people already find you.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "native": "Share…",
+      "qrTitle": "QR code",
+      "qrText": "For print, your counter, packaging or a slide.",
+      "qrDownload": "Download PNG",
+      "instagram": "Instagram bio",
+      "instagramTitle": "Add it to your Instagram bio",
+      "instagramStep1": "Your link is copied.",
+      "instagramStep2": "In Instagram, open your profile and tap Edit profile.",
+      "instagramStep3": "Tap Links, then Add external link.",
+      "instagramStep4": "Paste the link and tap Done. It shows under your bio.",
+      "openInstagram": "Open Instagram",
+      "pasteIn": "Link copied. Paste it in a {app} chat.",
+      "back": "Back",
+      "done": "Done"
     }
   }
 }

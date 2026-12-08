@@ -1383,6 +1383,27 @@
       "lockedButtonBirthday": "생일 패스 보기",
       "telegramHint": "하객이 청첩장을 열면 Telegram으로 알림을 받으세요.",
       "failed": "하객 목록을 업데이트하지 못했어요"
+    },
+    "shareSheet": {
+      "titleLive": "사이트가 공개되었어요!",
+      "title": "사이트 공유하기",
+      "lead": "공유된 사이트에 방문자가 찾아와요. 사람들이 이미 나를 찾는 곳에 링크를 올려 보세요.",
+      "copy": "복사",
+      "copied": "복사됨",
+      "native": "공유…",
+      "qrTitle": "QR 코드",
+      "qrText": "인쇄물, 매장 카운터, 포장, 발표 자료에 활용하세요.",
+      "qrDownload": "PNG 다운로드",
+      "instagram": "인스타그램 프로필",
+      "instagramTitle": "인스타그램 프로필에 추가하기",
+      "instagramStep1": "링크가 복사되었어요.",
+      "instagramStep2": "인스타그램에서 프로필을 열고 프로필 편집을 누르세요.",
+      "instagramStep3": "링크를 누른 다음 외부 링크 추가를 누르세요.",
+      "instagramStep4": "링크를 붙여넣고 완료를 누르면 소개 아래에 표시돼요.",
+      "openInstagram": "인스타그램 열기",
+      "pasteIn": "링크가 복사되었어요. {app} 채팅에 붙여넣으세요.",
+      "back": "뒤로",
+      "done": "완료"
     }
   }
 }

@@ -7,6 +7,12 @@ export const SOURCE_COOKIE_DAYS = 60
 /** The cookie's value once it has been saved (or the person already had an account) */
 export const SOURCE_DONE = 'done'
 
+/** utm_medium of the "Made with Perlink" badge under a page and over a 3D room */
+export const BADGE_MEDIUM = { page: 'badge', room: 'room-badge' } as const
+
+/** A template id (app/data/pageTemplates) as carried in a link (?tpl=) */
+export const TEMPLATE_ID = /^[a-z0-9-]{1,60}$/
+
 export interface SignupSource {
   /** site, affiliate, email, search, social, referral, direct, or a utm_source */
   s: string
@@ -36,6 +42,16 @@ export function sourceOf(query: Record<string, unknown>, referrer: string, ownHo
   if (SEARCH.test(host)) return { s: 'search', m: host }
   if (SOCIAL.test(host)) return { s: 'social', m: host }
   return { s: 'referral', m: host.slice(0, 80) }
+}
+
+/**
+ * Whether a newer visit should replace the source kept so far. Only one case:
+ * someone who first just saw a site (site/view) and later tapped a site's
+ * badge. Their first visit (perlink.to/<site>) already set the cookie, so
+ * without this a badge click on a perlink.to site would never be counted.
+ */
+export function upgradesSource(kept: SignupSource | null, next: SignupSource): boolean {
+  return kept?.s === 'site' && kept.m === 'view' && next.s === 'site' && !!next.m && next.m !== 'view'
 }
 
 /** Groups sources for reports: a site seen or its badge, then the rest */

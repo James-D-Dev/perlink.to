@@ -1383,6 +1383,27 @@
       "lockedButtonBirthday": "Xem Gói Sinh nhật",
       "telegramHint": "Nhận tin Telegram khi khách mở thiệp.",
       "failed": "Không cập nhật được danh sách khách"
+    },
+    "shareSheet": {
+      "titleLive": "Trang của bạn đã lên sóng!",
+      "title": "Chia sẻ trang của bạn",
+      "lead": "Trang được chia sẻ mới có người xem. Đặt link ở nơi mọi người vẫn tìm thấy bạn.",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép",
+      "native": "Chia sẻ…",
+      "qrTitle": "Mã QR",
+      "qrText": "Để in ấn, đặt ở quầy, trên bao bì hay trong slide.",
+      "qrDownload": "Tải PNG",
+      "instagram": "Bio Instagram",
+      "instagramTitle": "Thêm vào bio Instagram",
+      "instagramStep1": "Đã sao chép link của bạn.",
+      "instagramStep2": "Trong Instagram, mở trang cá nhân và chạm Chỉnh sửa trang cá nhân.",
+      "instagramStep3": "Chạm Liên kết, rồi Thêm liên kết ngoài.",
+      "instagramStep4": "Dán link và chạm Xong. Link sẽ hiện dưới bio của bạn.",
+      "openInstagram": "Mở Instagram",
+      "pasteIn": "Đã sao chép link. Dán vào một cuộc trò chuyện {app}.",
+      "back": "Quay lại",
+      "done": "Xong"
     }
   }
 }

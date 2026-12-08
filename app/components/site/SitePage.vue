@@ -95,6 +95,7 @@
           :blocks="bioPage.blocks"
           :accent="bioPage.themeConfig?.colors?.primary"
           :branding="bioPage.showBranding !== false"
+          :source-template="bioPage.sourceTemplate"
           @switch2d="show2d = true"
           @ready="onViewerMounted"
         />
@@ -154,6 +155,8 @@ interface ApiBioPage {
   viewCount: number;
   blocks?: BioBlock[];
   showBranding?: boolean;
+  /** The template it was made from, if known (the badge offers it) */
+  sourceTemplate?: string | null;
   /** False for thin or untouched-template sites: noindex (server/utils/siteIndexing) */
   indexable?: boolean;
   /** A draft shown to the superadmin (not published, nobody else sees it) */
@@ -207,6 +210,7 @@ const bioPageAsBioData = computed<BioData | undefined>(() => {
     avatarUrl: p.avatarUrl || "",
     templateId: p.templateId,
     showBranding: p.showBranding,
+    sourceTemplate: p.sourceTemplate ?? null,
     themeConfig: {
       // Keep every saved setting (social, page, language, showShare...),
       // then merge the nested groups over their defaults

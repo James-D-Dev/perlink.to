@@ -314,7 +314,7 @@
       <p class="rounded-full bg-black/30 px-3 py-1 text-xs text-white/90 backdrop-blur">
         {{ t('roomHint') }}
       </p>
-      <SiteMadeWith v-if="branding && username" :username="username" :lang="lang" variant="pill" />
+      <SiteMadeWith v-if="branding && username" :username="username" :lang="lang" :template="sourceTemplate" variant="pill" />
       <p v-if="track && musicOn" class="text-[10px] text-white/60">
         Music: {{ track.title }} by {{ track.artist }} ·
         <a :href="track.sourceUrl" target="_blank" rel="noopener noreferrer" class="underline">Pixabay</a>
@@ -355,6 +355,8 @@ const props = defineProps<{
   lang?: SiteLanguage
   /** The "Made with Perlink" badge (see showsBranding) */
   branding?: boolean
+  /** The template the site was made from, carried by the badge's link */
+  sourceTemplate?: string | null
 }>()
 
 const emit = defineEmits<{ switch2d: []; ready: [] }>()

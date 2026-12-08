@@ -1383,6 +1383,27 @@
       "lockedButtonBirthday": "バースデーパスを見る",
       "telegramHint": "ゲストが招待状を開いたときに Telegram で通知を受け取れます。",
       "failed": "ゲストリストを更新できませんでした"
+    },
+    "shareSheet": {
+      "titleLive": "サイトが公開されました！",
+      "title": "サイトをシェア",
+      "lead": "シェアされたサイトに訪問者が来ます。あなたを見つけてもらえる場所にリンクを置きましょう。",
+      "copy": "コピー",
+      "copied": "コピーしました",
+      "native": "共有…",
+      "qrTitle": "QRコード",
+      "qrText": "印刷物、店頭、パッケージ、スライドに。",
+      "qrDownload": "PNGをダウンロード",
+      "instagram": "Instagramのプロフィール",
+      "instagramTitle": "Instagramのプロフィールに追加",
+      "instagramStep1": "リンクをコピーしました。",
+      "instagramStep2": "Instagramでプロフィールを開き、「プロフィールを編集」をタップします。",
+      "instagramStep3": "「リンク」をタップし、「外部リンクを追加」をタップします。",
+      "instagramStep4": "リンクを貼り付けて「完了」をタップ。自己紹介の下に表示されます。",
+      "openInstagram": "Instagramを開く",
+      "pasteIn": "リンクをコピーしました。{app}のトークに貼り付けてください。",
+      "back": "戻る",
+      "done": "完了"
     }
   }
 }
