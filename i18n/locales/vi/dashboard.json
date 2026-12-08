@@ -963,7 +963,7 @@
       "startFree": "Bắt đầu miễn phí",
       "contact": "Liên hệ nâng cấp",
       "contactNote": "Thanh toán online sắp mở. Trong lúc chờ, hãy liên hệ để được nâng cấp.",
-      "payNote": "Thuê bao theo tháng hoặc năm, huỷ bất cứ lúc nào. Gói bật ngay khi thanh toán thành công. Mỗi tài khoản được dùng thử Plus miễn phí một lần trong 7 ngày, không cần thẻ.",
+      "payNote": "Thuê bao theo tháng hoặc năm, huỷ bất cứ lúc nào. Gói bật ngay khi thanh toán thành công. Tài khoản mới còn được dùng thử Plus miễn phí 7 ngày: thêm thẻ, hôm nay không trừ tiền, huỷ bất cứ lúc nào trước khi hết thời gian dùng thử.",
       "status": {
         "free": "Bạn đang dùng gói Miễn phí",
         "paid": "Bạn đang dùng gói {plan}",
@@ -1129,7 +1129,46 @@
         "done": "Đã huỷ gói. Bạn vẫn dùng được {plan} đến {date}.",
         "doneTrial": "Đã huỷ dùng thử, bạn sẽ không bị trừ tiền. {plan} vẫn bật đến {date}.",
         "close": "Đóng",
-        "failed": "Không huỷ được"
+        "failed": "Không huỷ được",
+        "continue": "Tiếp tục",
+        "anyway": "Vẫn huỷ",
+        "back": "Quay lại",
+        "perMonthPrice": "{price}/tháng",
+        "perYear": "{price}/năm",
+        "switchFailed": "Không đổi được gói",
+        "offers": {
+          "starter": {
+            "title": "Chuyển sang Starter thay vì huỷ?",
+            "text": "Starter chỉ {price} (gói {plan} là {current}) mà vẫn giữ những gì đa số mọi người dùng:",
+            "note": "Hôm nay không trừ tiền. Thuê bao chuyển sang Starter ngay, phần chênh lệch được Creem tính vào hoá đơn kỳ sau.",
+            "trialNote": "Hôm nay không trừ tiền. Hết thời gian dùng thử, bạn trả theo giá Starter.",
+            "accept": "Chuyển sang Starter · {price}"
+          },
+          "free": {
+            "title": "Các trang của bạn vẫn còn",
+            "text": "Sau {date}, tài khoản chuyển về gói miễn phí. Tài khoản và các trang vẫn còn nguyên, bạn vẫn sửa được miễn phí. Khi cần, quay lại gói trả phí bất cứ lúc nào.",
+            "confirm": "Huỷ và dùng gói miễn phí"
+          },
+          "feature": {
+            "title": "Cho chúng mình biết còn thiếu gì",
+            "text": "Tin nhắn gửi thẳng tới đội ngũ Perlink. Chúng mình đọc hết và trả lời bạn trong khung chat hỗ trợ.",
+            "placeholder": "Bạn cần Perlink làm được gì?",
+            "accept": "Gửi và giữ gói {plan}"
+          },
+          "help": {
+            "title": "Để chúng mình giúp trước nhé",
+            "text": "Kể cho chúng mình điều gì làm bạn vướng. Người thật sẽ trả lời trong khung chat hỗ trợ, thường trong vòng một ngày.",
+            "accept": "Chat với hỗ trợ"
+          }
+        },
+        "switched": {
+          "title": "Đang chuyển bạn sang Starter",
+          "text": "Vài giây nữa gói sẽ đổi, từ giờ là {price}. Cảm ơn bạn đã ở lại!"
+        },
+        "kept": {
+          "title": "Cảm ơn bạn đã ở lại!",
+          "text": "Chúng mình đã nhận tin nhắn và sẽ trả lời trong khung chat hỗ trợ."
+        }
       },
       "usdNoteBank": "Giá theo đô la Mỹ, có thể cộng thuế khi thanh toán. Tại Việt Nam bạn cũng có thể chuyển khoản (VietQR) bằng VND.",
       "switch": {
@@ -1171,6 +1210,34 @@
         "once": "một lần",
         "noRenew": "Trả một lần, không tự gia hạn.",
         "history": "Gói Đám cưới"
+      },
+      "entry": "Khởi đầu tiết kiệm",
+      "saveYearly": "tiết kiệm {amount}",
+      "saveWithYearly": "Trả theo năm, tiết kiệm {amount}",
+      "trialCta": "Dùng thử miễn phí {n} ngày",
+      "trialFine": "Hôm nay không trừ tiền · sau đó {price}/tháng · huỷ bất cứ lúc nào",
+      "payNow": "hoặc đăng ký luôn",
+      "trust": {
+        "secure": "Thanh toán thẻ an toàn qua Creem (Visa, Mastercard, Apple Pay, Google Pay)",
+        "secureShort": "Thanh toán thẻ an toàn qua Creem",
+        "cancel": "Huỷ bất cứ lúc nào ngay trong trang quản lý",
+        "refund": "Hoàn tiền trong 7 ngày",
+        "refundLink": "Chính sách hoàn tiền"
+      },
+      "compare": {
+        "title": "So sánh các gói",
+        "liveSites": "Số trang đang bật",
+        "proThemes": "Theme Pro",
+        "password": "Đặt mật khẩu hoặc hẹn giờ mở trang",
+        "customDomain": "Tên miền riêng",
+        "badge": "Gỡ dòng “Tạo bằng Perlink”",
+        "tracking": "Facebook & TikTok Pixel, Google Analytics",
+        "analytics": "Lưu thống kê",
+        "soon": "Sắp có",
+        "yes": "Có",
+        "no": "Không có",
+        "days": "{n} ngày",
+        "years": "{n} năm"
       }
     },
     "telegram": {

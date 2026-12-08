@@ -267,14 +267,23 @@ export async function creemPortalUrl(event: H3Event, subscriptionId: string) {
 /**
  * Move a running subscription to another plan or period. Creem charges the
  * prorated difference now; the subscription webhook then switches the plan.
+ * A move down (the cancel sheet's "switch to Starter") passes
+ * 'proration-charge' instead, so nothing is charged today and the unused
+ * part of the dearer plan is settled on the next invoice.
  */
-export async function switchCreemSubscription(event: H3Event, subscriptionId: string, plan: PaidPlanId, period: BillingPeriod) {
+export async function switchCreemSubscription(
+  event: H3Event,
+  subscriptionId: string,
+  plan: PaidPlanId,
+  period: BillingPeriod,
+  behavior: 'proration-charge-immediately' | 'proration-charge' = 'proration-charge-immediately',
+) {
   const { byKey } = await creemCatalog(event)
   const productId = byKey[planKey(plan, period)]
   if (!productId) return false
   await creemApi(event, `/v1/subscriptions/${encodeURIComponent(subscriptionId)}/upgrade`, {
     method: 'POST',
-    body: { product_id: productId, update_behavior: 'proration-charge-immediately' },
+    body: { product_id: productId, update_behavior: behavior },
   })
   return true
 }
