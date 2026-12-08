@@ -19,10 +19,10 @@ export default defineNuxtConfig({
     defaultLocale: "en",
     locales: [
       { code: "en", language: "en-US", name: "English", files: ["en/common.json", "en/dashboard.json", "en/blocks.json", "en/theme.json", "en/room.json"] },
-      { code: "vi", language: "vi-VN", name: "Tiếng Việt", files: ["vi/common.json", "vi/dashboard.json", "vi/blocks.json", "vi/theme.json", "vi/room.json"] },
       { code: "zh", language: "zh-CN", name: "简体中文", files: ["zh/common.json", "zh/dashboard.json", "zh/blocks.json", "zh/theme.json", "zh/room.json"] },
       { code: "ja", language: "ja-JP", name: "日本語", files: ["ja/common.json", "ja/dashboard.json", "ja/blocks.json", "ja/theme.json", "ja/room.json"] },
       { code: "ko", language: "ko-KR", name: "한국어", files: ["ko/common.json", "ko/dashboard.json", "ko/blocks.json", "ko/theme.json", "ko/room.json"] },
+      { code: "vi", language: "vi-VN", name: "Tiếng Việt", files: ["vi/common.json", "vi/dashboard.json", "vi/blocks.json", "vi/theme.json", "vi/room.json"] },
     ],
     // English unless the visitor picked another language (Settings, the
     // header switch); the browser's language isn't used. The choice is kept
@@ -143,9 +143,8 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    // The Linktree comparison page was taken down
-    "/linktree-alternative": { redirect: { to: "/", statusCode: 301 } },
-    "/vi/thay-the-linktree": { redirect: { to: "/vi", statusCode: 301 } },
+    // The first Linktree comparison page's address (data/compare has the pages now)
+    "/linktree-alternative": { redirect: { to: "/linktree-alternatives", statusCode: 301 } },
     // The room pack shop was called the marketplace
     "/marketplace": { redirect: { to: "/3d-room-packs", statusCode: 301 } },
     // "/" is rendered per request: on a site's own domain it shows that site

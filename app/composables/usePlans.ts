@@ -1,8 +1,11 @@
 import type { SelectItem } from '@nuxt/ui'
+import { BRANDING_FOR_ALL, PLAN_LIMITS, PLAN_PRICES_USD, type PlanId } from '#shared/plans'
+import { PLANS_WITH_ALL_PACKS } from '#shared/roomPacks'
 
 export interface Plan {
-  id: string
+  id: PlanId
   name: string
+  /** USD a month / a year (shared/plans PLAN_PRICES_USD) */
   price: number
   priceAnnual: number
   description: string
@@ -10,64 +13,53 @@ export interface Plan {
   popular?: boolean
 }
 
-export const PLANS = {
-  free: {
-    id: 'free',
-    name: 'Free',
-    price: 0,
-    priceAnnual: 0,
-    description: 'With ads',
-    features: [
-      '1 page',
-      'Portfolio templates',
-      '1 custom theme',
-      'A 3D world for your page',
-      '30-day analytics',
-    ],
-  },
-  starter: {
-    id: 'starter',
-    name: 'Starter',
-    price: 5,
-    priceAnnual: 60,
-    description: 'For individuals',
-    features: [
-      '2 pages',
-      '5 custom themes',
-      'All lands and room styles',
-      '90-day analytics',
-    ],
-  },
-  plus: {
-    id: 'plus',
-    name: 'Plus',
-    price: 9,
-    priceAnnual: 108,
-    description: 'For small businesses',
-    features: [
-      '10 pages',
-      'Premium themes',
-      'Custom domain',
-      'Remove branding',
-      'Photo frames and music in 3D',
-      'Full analytics history',
-    ],
-    popular: true,
-  },
-  max: {
-    id: 'max',
-    name: 'Max',
-    price: 100,
-    priceAnnual: 1000,
-    description: 'For agencies and growing businesses',
-    features: [
-      'Everything in Plus',
-      '50 live sites and 20 custom domains',
-      'Every 3D room pack included',
-      'Priority online support',
-    ],
-  },
-} as const
+// Built from shared/plans (prices, limits) so it can't drift from what's sold
+const NAMES: Record<PlanId, string> = { free: 'Free', starter: 'Starter', plus: 'Plus', max: 'Max' }
+const DESCRIPTIONS: Record<PlanId, string> = {
+  free: 'One live site',
+  starter: 'For individuals',
+  plus: 'For small businesses',
+  max: 'For agencies and growing businesses',
+}
+
+function featuresOf(id: PlanId): string[] {
+  const l = PLAN_LIMITS[id]
+  const list = [
+    `${l.sites} live site${l.sites === 1 ? '' : 's'}, unlimited drafts`,
+    'A 3D world for every site',
+    `${l.analyticsDays >= 365 ? `${Math.round(l.analyticsDays / 365)} year${l.analyticsDays >= 730 ? 's' : ''}` : `${l.analyticsDays}-day`} analytics`,
+    l.posts === Infinity ? 'Unlimited blog posts' : `${l.posts} blog posts`,
+  ]
+  if (l.proThemes) list.push('Pro themes')
+  if (l.protect) list.push('Password and opening time')
+  if (l.tracking) list.push('Facebook / TikTok pixels, Google Analytics')
+  if (l.orders) list.push('Order statuses')
+  if (l.cleanVideo) list.push('Room videos without watermark')
+  if (l.guestTracking) list.push('Who opened their invitation')
+  if (l.domains) list.push(`${l.domains} custom domain${l.domains === 1 ? '' : 's'}`)
+  if (l.removeBranding && !BRANDING_FOR_ALL) list.push('No "Made with Perlink" badge')
+  if (PLANS_WITH_ALL_PACKS.has(id)) list.push('Every 3D room pack', 'Priority support')
+  return list
+}
+
+function plan(id: PlanId): Plan {
+  return {
+    id,
+    name: NAMES[id],
+    price: id === 'free' ? 0 : PLAN_PRICES_USD[id].monthly,
+    priceAnnual: id === 'free' ? 0 : PLAN_PRICES_USD[id].annual,
+    description: DESCRIPTIONS[id],
+    features: featuresOf(id),
+    ...(id === 'plus' ? { popular: true } : {}),
+  }
+}
+
+export const PLANS: Record<PlanId, Plan> = {
+  free: plan('free'),
+  starter: plan('starter'),
+  plus: plan('plus'),
+  max: plan('max'),
+}
 
 export const PLAN_OPTIONS: SelectItem[] = [
   { label: PLANS.free.name, value: PLANS.free.id },
@@ -81,7 +73,7 @@ export const PLAN_OPTIONS_WITH_ALL: SelectItem[] = [
   ...PLAN_OPTIONS,
 ]
 
-export type PlanId = 'free' | 'starter' | 'plus' | 'max'
+export type { PlanId }
 
 export function usePlans() {
   return {

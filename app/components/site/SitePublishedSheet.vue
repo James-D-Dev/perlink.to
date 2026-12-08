@@ -1,11 +1,22 @@
 <template>
-  <!-- "You're live!": once, after the account's first site goes live (see
-       useFirstPublish). On the free plan it also shows what people usually
-       want next, with the free trial; nothing here blocks anything. -->
+  <!-- Once, after the account's first site goes live (see useFirstPublish):
+       "You're live!" where nothing else celebrates it, or after the share
+       sheet only what's next. On the free plan it shows what people usually
+       add next, with the free trial; nothing here blocks anything. Never the
+       Perlink badge while every plan shows it (BRANDING_FOR_ALL). -->
   <AppSheet :open="!!username" :ui="{ content: 'max-w-md' }" @update:open="(value: boolean) => { if (!value) close() }">
     <template #content>
       <div v-if="username" class="max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain sm:max-h-[min(88dvh,780px)]">
-        <div class="px-6 pb-6 pt-8 text-center">
+        <!-- Right after the share sheet: the link was just there, so only a heading -->
+        <div v-if="afterShare" class="px-6 pt-8 text-center">
+          <div class="mx-auto flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-pink-500 text-white shadow-lg">
+            <UIcon name="i-lucide-sparkles" class="size-7" />
+          </div>
+          <h2 class="mt-4 text-xl font-bold tracking-tight text-ink">{{ t('dashboard.published.nextHeading') }}</h2>
+          <p class="mt-1.5 text-sm text-ink-muted">{{ t('dashboard.published.nextText') }}</p>
+        </div>
+
+        <div v-else class="px-6 pb-6 pt-8 text-center">
           <div class="mx-auto flex size-16 items-center justify-center rounded-[22px] bg-gradient-to-br from-emerald-300 via-teal-400 to-sky-500 text-white shadow-[0_14px_36px_-10px_rgb(20_184_166/0.6)]">
             <UIcon name="i-lucide-party-popper" class="size-8" />
           </div>
@@ -21,8 +32,8 @@
         </div>
 
         <!-- Free plan: what people add next -->
-        <div v-if="showNext" class="border-t border-line bg-paper px-6 pb-6 pt-5">
-          <p class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{{ t('dashboard.published.nextTitle') }}</p>
+        <div v-if="showNext" class="bg-paper px-6 pb-6 pt-5" :class="!afterShare && 'border-t border-line'">
+          <p v-if="!afterShare" class="text-xs font-semibold uppercase tracking-wide text-ink-muted">{{ t('dashboard.published.nextTitle') }}</p>
           <ul class="mt-3 space-y-3 text-left">
             <li v-for="item in nextItems" :key="item.key" class="flex items-start gap-3">
               <span class="flex size-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-100 to-pink-100 text-amber-700">
@@ -57,7 +68,7 @@
 import { BRANDING_FOR_ALL, CUSTOM_DOMAINS_LIVE } from '#shared/plans'
 
 const { t } = useI18n()
-const { username, close } = useFirstPublish()
+const { username, afterShare, close } = useFirstPublish()
 const { info } = useBilling()
 const { starting: trialStarting, start: startTrial } = useTrialCheckout()
 
@@ -67,9 +78,10 @@ const showNext = computed(() => info.value?.plan === 'free')
 const nextItems = computed(() => [
   ...(CUSTOM_DOMAINS_LIVE ? [{ key: 'domain', icon: 'i-lucide-globe' }] : []),
   ...(BRANDING_FOR_ALL ? [] : [{ key: 'badge', icon: 'i-lucide-badge-check' }]),
+  { key: 'sites', icon: 'i-lucide-layers' },
   { key: 'themes', icon: 'i-lucide-crown' },
+  { key: 'protect', icon: 'i-lucide-lock' },
   { key: 'analytics', icon: 'i-lucide-chart-column' },
-  { key: 'pixels', icon: 'i-lucide-target' },
 ])
 
 const copied = ref(false)

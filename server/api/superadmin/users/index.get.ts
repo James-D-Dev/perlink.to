@@ -1,5 +1,6 @@
 import { getDB } from "../../../utils/db"
 import { requireSuperadmin } from "../../../utils/superadmin"
+import { effectivePlan } from "#shared/plans"
 
 export default defineEventHandler(async (event) => {
   requireSuperadmin(event)
@@ -16,11 +17,13 @@ export default defineEventHandler(async (event) => {
         p.name,
         p.avatar,
         p.plan,
+        p.plan_expires_at as planExpiresAt,
         p.status,
         p.created_at as createdAt,
         (SELECT COUNT(*) FROM bio_pages b WHERE b.user_id = p.id) as bioCount,
         (SELECT COUNT(*) FROM links l WHERE l.user_id = p.id) as linkCount,
-        (SELECT COUNT(*) FROM qr_codes q WHERE q.user_id = p.id) as qrCount
+        (SELECT COUNT(*) FROM qr_codes q WHERE q.user_id = p.id) as qrCount,
+        (SELECT GROUP_CONCAT(DISTINCT a.provider) FROM auth_accounts a WHERE a.user_id = p.id) as providers
       FROM profiles p
       ORDER BY p.created_at DESC
     `).all()
@@ -33,12 +36,15 @@ export default defineEventHandler(async (event) => {
       username: u.username || null,
       name: u.name || u.username || null,
       avatar: u.avatar || null,
-      plan: u.plan || 'free',
+      // The plan as it counts now: a trial or period that has ended is Free
+      plan: effectivePlan(u.plan, u.planExpiresAt),
       status: u.status || 'active',
       createdAt: u.createdAt,
       bioCount: u.bioCount || 0,
       linkCount: u.linkCount || 0,
       qrCount: u.qrCount || 0,
+      // Google sign-ins aren't in auth_accounts: an email account with no other provider is Google
+      providers: u.providers ? String(u.providers).split(',') : (u.email ? ['google'] : []),
     }))
 
     return {

@@ -13,6 +13,7 @@
 		"lint": "eslint .",
 		"typecheck": "nuxt typecheck",
 		"postbuild": "node scripts/fix-routes.mjs",
+		"indexnow": "node scripts/indexnow.mjs",
 		"deploy": "pnpm run build && npx wrangler --cwd dist pages deploy",
 		"cf-typegen": "wrangler types"
 	},

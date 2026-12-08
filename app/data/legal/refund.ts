@@ -14,7 +14,7 @@ export const REFUND: LegalDocs = {
       {
         id: 'try',
         title: 'Try before you pay',
-        blocks: ['Perlink has a free plan with no time limit, and every account can try the Plus plan free for 7 days, with no payment details. You can cancel a paid subscription at any time and it won’t be charged again.'],
+        blocks: ['Perlink has a free plan with no time limit, and every account can try the Plus plan free for 7 days. The trial asks for a card but charges nothing on the day; cancel before the 7 days end and you are never charged. You can cancel a paid subscription at any time and it won’t be charged again.'],
       },
       {
         id: 'guarantee',
@@ -65,7 +65,7 @@ export const REFUND: LegalDocs = {
       {
         id: 'try',
         title: 'Dùng thử trước khi trả tiền',
-        blocks: ['Perlink có gói Miễn phí không giới hạn thời gian, và mỗi tài khoản được dùng thử gói Plus miễn phí 7 ngày, không cần thông tin thanh toán. Bạn có thể huỷ thuê bao trả phí bất cứ lúc nào và sẽ không bị trừ tiền thêm.'],
+        blocks: ['Perlink có gói Miễn phí không giới hạn thời gian, và mỗi tài khoản được dùng thử gói Plus miễn phí 7 ngày. Khi dùng thử bạn cần thêm thẻ nhưng không bị trừ tiền ngày hôm đó; huỷ trước khi hết 7 ngày thì không bao giờ bị trừ tiền. Bạn có thể huỷ thuê bao trả phí bất cứ lúc nào và sẽ không bị trừ tiền thêm.'],
       },
       {
         id: 'guarantee',

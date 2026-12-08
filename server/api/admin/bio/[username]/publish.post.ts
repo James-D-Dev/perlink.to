@@ -1,3 +1,4 @@
+import { pingIndexNow } from '../../../../utils/indexNow'
 import { BioRepository, type CreateBioPageInput } from '../../../../repositories/bioRepository'
 import { requireRoomPacksAllowed } from '../../../../utils/roomPacks'
 import { requireRoomToPublish, requireThemeAllowed } from '../../../../utils/plan'
@@ -57,6 +58,7 @@ export default defineEventHandler(async (event) => {
       await bioRepo.clearDraft(bioPage.id)
     }
     const updated = await bioRepo.publish(bioPage.id)
+    pingIndexNow(event, [`https://perlink.to/${username}`])
 
     return {
       success: true,

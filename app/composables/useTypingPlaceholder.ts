@@ -56,6 +56,13 @@ const TOPIC_EXAMPLES: Record<string, Record<AppLanguage, string[]>> = {
     ja: ['misaki-sato', 'yui-yoga', 'chef-kenta', 'studio-lumi'],
     ko: ['kim-jieun', 'seoyeon-yoga', 'chef-minjun', 'studio-lumi'],
   },
+  blog: {
+    en: ['anna-writes', 'minh-notes', 'mia-diary', 'slow-days'],
+    vi: ['nhat-ky-cua-ha', 'ghi-chep-cua-minh', 'mai-viet', 'ngay-cham'],
+    zh: ['xiaoyu-diary', 'hao-notes', 'lin-writes', 'slow-days'],
+    ja: ['misaki-diary', 'kenta-notes', 'yui-writes', 'slow-days'],
+    ko: ['jieun-diary', 'minjun-notes', 'seoyeon-writes', 'slow-days'],
+  },
   personal: {
     en: ['anna-smith', 'james-lee', 'minh-tran', 'hello-mia'],
     vi: ['nguyen-minh-anh', 'tran-tuan', 'le-thu-ha', 'xin-chao-mai'],

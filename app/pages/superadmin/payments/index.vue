@@ -198,6 +198,39 @@
             </li>
           </ul>
         </div>
+
+        <!-- Why people cancel, and whether the offer kept them -->
+        <section v-if="cancels?.items.length" class="overflow-hidden rounded-3xl bg-paper ring-1 ring-line">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3 sm:px-5">
+            <h2 class="flex items-center gap-2 font-semibold text-ink">
+              <UIcon name="i-lucide-message-circle-warning" class="size-4 text-orange-500" />
+              Why people cancel
+            </h2>
+            <p class="text-xs text-ink-muted">
+              {{ cancels.items.length }} answered<template v-if="cancels.source === 'cancel_feedback'"> · {{ cancels.saved }} stayed after the offer</template>
+            </p>
+          </div>
+          <div v-if="cancels.reasons.length" class="flex flex-wrap gap-1.5 border-b border-line px-4 py-3 sm:px-5">
+            <span v-for="r in cancels.reasons" :key="r.reason" class="rounded-full bg-sand px-2.5 py-0.5 text-xs text-ink-soft">
+              {{ REASON[r.reason] ?? r.reason }} <span class="font-semibold tabular-nums text-ink">{{ r.n }}</span>
+            </span>
+          </div>
+          <ul class="divide-y divide-line">
+            <li v-for="c in cancels.items" :key="c.id" class="px-4 py-3 text-sm sm:px-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <NuxtLink :to="`/superadmin/users/${c.userId}`" class="min-w-0 truncate text-ink-soft hover:text-primary">{{ c.name ? `${c.name} · ${c.email}` : c.email ?? 'Deleted account' }}</NuxtLink>
+                <span class="flex items-center gap-2 text-xs text-ink-muted">
+                  {{ capital(c.plan ?? '') }}{{ c.trial ? ' trial' : '' }} · {{ formatDate(c.createdAt) }}
+                  <span class="rounded-full px-2 py-0.5 font-medium ring-1" :class="OUTCOME[c.outcome]?.class ?? 'bg-sand text-ink-muted ring-line'">{{ OUTCOME[c.outcome]?.label ?? c.outcome }}</span>
+                </span>
+              </div>
+              <p class="mt-1 text-xs text-ink-muted">
+                {{ c.reasons.map(r => REASON[r] ?? r).join(' · ') || 'No reason picked' }}<template v-if="c.offer"> → offered {{ OFFER[c.offer] ?? c.offer }}</template>
+              </p>
+              <p v-if="c.message" class="mt-1 whitespace-pre-line text-ink-soft">“{{ c.message }}”</p>
+            </li>
+          </ul>
+        </section>
       </div>
     </template>
   </UDashboardPanel>
@@ -300,6 +333,26 @@ const payments = computed(() => data.value?.payments ?? [])
 const counts = computed(() => data.value?.counts ?? { submitted: 0, paid: 0, refunded: 0, trial: 0, all: 0 })
 const totals = computed(() => data.value?.totals ?? { paidUsd: 0, paidVnd: 0, paidUsd30: 0, refundedUsd: 0 })
 
+// The cancel sheet's answers, under the list
+interface CancelFeedback {
+  source: 'cancel_feedback' | 'feedback'
+  reasons: { reason: string; n: number }[]
+  saved: number
+  items: { id: string; userId: string; email: string | null; name: string | null; plan: string | null; period: string | null; trial: boolean; reasons: string[]; message: string | null; offer: string | null; outcome: string; createdAt: string }[]
+}
+const { data: cancels } = useFetch<CancelFeedback>('/api/superadmin/cancel-feedback', { server: false, lazy: true })
+const REASON: Record<string, string> = {
+  price: 'Too expensive', notNeeded: 'Didn’t need paid features', missing: 'Missing feature', hard: 'Hard to use',
+  bugs: 'Something broke', shortTerm: 'Only needed it a while', switching: 'Moving elsewhere', other: 'Other',
+}
+const OFFER: Record<string, string> = { starter: 'Starter', free: 'free plan', feature: 'tell us what’s missing', help: 'support chat' }
+const OUTCOME: Record<string, { label: string; class: string }> = {
+  cancelled: { label: 'Cancelled', class: 'bg-orange-500/10 text-orange-500 ring-orange-500/25' },
+  switched: { label: 'Switched to Starter', class: 'bg-success/10 text-success ring-success/25' },
+  kept: { label: 'Stayed', class: 'bg-success/10 text-success ring-success/25' },
+  asked: { label: 'Cancelled in portal', class: 'bg-sand text-ink-muted ring-line' },
+}
+
 const shown = computed(() => {
   const q = query.value.trim().toLowerCase()
   if (!q) return payments.value
@@ -333,6 +386,7 @@ const emptyText = computed(() => ({
 
 const productTile = (p: Payment): { class: string; icon?: string; emoji?: string } => {
   if (p.product === 'wedding') return { class: 'bg-pink-500/15', emoji: '💍' }
+  if (p.product === 'birthday') return { class: 'bg-fuchsia-500/15', emoji: '🎂' }
   if (isPack(p)) return { class: 'bg-fuchsia-500/15', emoji: PACK_EMOJI[packId(p)] ?? '🎁' }
   return { class: PLAN_TILE[p.plan ?? ''] ?? 'bg-sand text-ink-soft', icon: p.plan === 'max' ? 'i-lucide-crown' : p.plan === 'plus' ? 'i-lucide-sparkles' : 'i-lucide-rocket' }
 }
@@ -346,6 +400,7 @@ const capital = (s: string) => `${s.charAt(0).toUpperCase()}${s.slice(1)}`
 const title = (p: Payment) => {
   if (isTrial(p)) return `${capital(p.plan ?? 'plus')} free trial`
   if (p.product === 'wedding') return 'Wedding pass'
+  if (p.product === 'birthday') return 'Birthday pass'
   if (isPack(p)) return `${capital(packId(p))} room pack`
   return `${capital(p.plan ?? 'Unknown')} plan`
 }

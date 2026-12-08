@@ -68,13 +68,19 @@
             <div class="min-w-0 flex-1">
               <p class="font-medium text-ink">{{ t('dashboard.billing.trial.title') }}</p>
               <p class="mt-0.5 text-sm text-ink-muted">{{ t('dashboard.billing.trial.text', { price: formatUsd(PLAN_PRICES_USD[TRIAL_PLAN].monthly) }) }}</p>
+              <p class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">
+                <span class="inline-flex items-center gap-1"><UIcon name="i-lucide-lock" class="size-3.5 text-emerald-600" />{{ t('dashboard.billing.trust.secureShort') }}</span>
+                <NuxtLink to="/refund" class="inline-flex items-center gap-1 underline decoration-line underline-offset-2 hover:text-ink"><UIcon name="i-lucide-badge-check" class="size-3.5 text-emerald-600" />{{ t('dashboard.billing.trust.refundLink') }}</NuxtLink>
+              </p>
             </div>
             <UButton icon="i-lucide-sparkles" :loading="startingTrial" :label="t('dashboard.billing.trial.start')" @click="startTrial" />
           </div>
         </div>
 
-        <!-- Paid once, for a wedding site -->
-        <BillingWeddingPass class="mb-8" :auto-open="route.query.pass === 'wedding'" />
+        <!-- Paid once, for an occasion's site (Wedding, Birthday) -->
+        <div class="mb-8 space-y-4">
+          <BillingPass v-for="product in PRODUCTS" :key="product" :product="product" :auto-open="route.query.pass === product" />
+        </div>
 
         <MarketingMkPricing :highlight="highlight" />
 
@@ -85,7 +91,7 @@
             <div v-for="p in info.payments" :key="p.id" class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
               <div class="min-w-0">
                 <p class="font-medium text-ink">
-                  <template v-if="p.product === 'wedding'">{{ t('dashboard.billing.weddingPass.history') }}</template>
+                  <template v-if="isProduct(p.product)">{{ t(`dashboard.billing.${p.product}Pass.history`) }}</template>
                   <template v-else>{{ t(`dashboard.billing.plans.${p.plan}.name`) }} · {{ t(p.period === 'annual' ? 'dashboard.billing.checkout.periodAnnual' : 'dashboard.billing.checkout.periodMonthly') }}</template>
                 </p>
                 <p class="text-xs text-ink-muted">{{ formatDate(p.paidAt || p.createdAt) }} · <span class="font-mono">{{ p.code }}</span></p>
@@ -104,7 +110,7 @@
 
 <script setup lang="ts">
 import { LANGUAGE_INFO, toAppLanguage } from '#shared/language'
-import { PLAN_PRICES_USD, TRIAL_PLAN, formatUsd, formatVnd, isPlanId } from '#shared/plans'
+import { PLAN_PRICES_USD, PRODUCTS, TRIAL_PLAN, formatUsd, formatVnd, isPlanId, isProduct } from '#shared/plans'
 
 const STATUS_COLOR: Record<string, 'success' | 'warning' | 'error' | 'neutral'> = { paid: 'success', submitted: 'warning', rejected: 'error' }
 
@@ -121,7 +127,14 @@ useSeoMeta({ title: () => t('dashboard.upgrade.seoTitle'), robots: 'noindex' })
 
 const { info, refresh } = useBilling()
 const { cancel: cancelPlan } = useCancelPlan()
-onMounted(refresh)
+onMounted(async () => {
+  await refresh()
+  // Signed in from the pricing page's "start free trial": straight on to it
+  if (route.query.trial === '1') {
+    navigateTo({ query: { ...route.query, trial: undefined } }, { replace: true })
+    if (info.value?.canTrial) startTrial()
+  }
+})
 
 const subscriptionLine = computed(() => {
   const sub = info.value?.subscription

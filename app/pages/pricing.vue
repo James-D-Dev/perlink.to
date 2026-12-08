@@ -10,24 +10,32 @@
         <MarketingMkPricing />
       </div>
 
-      <!-- Paid once, for a wedding site -->
-      <div id="wedding-pass" class="mx-auto mt-10 flex max-w-4xl scroll-mt-24 flex-col gap-5 rounded-3xl bg-gradient-to-br from-rose-50 to-amber-50 p-6 text-left ring-1 ring-rose-100 sm:flex-row sm:items-center sm:p-8">
-        <div class="min-w-0 flex-1">
-          <p class="flex flex-wrap items-center gap-2 text-lg font-semibold text-ink">
-            <UIcon name="i-lucide-gem" class="size-5 text-rose-500" />
-            {{ t('dashboard.billing.weddingPass.title') }}
-            <span class="rounded-full bg-white px-2 py-0.5 text-xs font-medium text-rose-700 ring-1 ring-rose-100">{{ t('dashboard.billing.weddingPass.badge') }}</span>
-          </p>
-          <p class="mt-2 text-sm text-ink-muted">{{ t('dashboard.billing.weddingPass.text') }}</p>
-          <ul class="mt-3 space-y-1.5">
-            <li v-for="(perk, i) in passPerks" :key="i" class="flex gap-2 text-sm text-ink">
-              <UIcon name="i-lucide-check" class="mt-0.5 size-4 shrink-0 text-rose-500" />{{ perk }}
-            </li>
-          </ul>
-        </div>
-        <div class="shrink-0 sm:w-56">
-          <p class="text-3xl font-semibold tabular-nums text-ink">{{ passPrice }} <span class="text-base font-normal text-ink-muted">/ {{ t('dashboard.billing.weddingPass.once') }}</span></p>
-          <UButton class="mt-3" block size="lg" to="/dashboard/upgrade?pass=wedding" icon="i-lucide-gem" :label="t('dashboard.billing.weddingPass.buy')" />
+      <!-- Paid once, for an occasion's site (Wedding, Birthday) -->
+      <div class="mx-auto mt-10 grid max-w-4xl gap-5">
+        <div
+          v-for="pass in passCards"
+          :id="`${pass.product}-pass`"
+          :key="pass.product"
+          class="flex scroll-mt-24 flex-col gap-5 rounded-3xl bg-gradient-to-br p-6 text-left ring-1 sm:flex-row sm:items-center sm:p-8"
+          :class="pass.look.card"
+        >
+          <div class="min-w-0 flex-1">
+            <p class="flex flex-wrap items-center gap-2 text-lg font-semibold text-ink">
+              <UIcon :name="pass.look.icon" class="size-5" :class="pass.look.accent" />
+              {{ t(`${pass.key}.title`) }}
+              <span class="rounded-full bg-white px-2 py-0.5 text-xs font-medium ring-1" :class="pass.look.badge">{{ t(`${pass.key}.badge`) }}</span>
+            </p>
+            <p class="mt-2 text-sm text-ink-muted">{{ t(`${pass.key}.text`) }}</p>
+            <ul class="mt-3 space-y-1.5">
+              <li v-for="(perk, i) in pass.perks" :key="i" class="flex gap-2 text-sm text-ink">
+                <UIcon name="i-lucide-check" class="mt-0.5 size-4 shrink-0" :class="pass.look.accent" />{{ perk }}
+              </li>
+            </ul>
+          </div>
+          <div class="shrink-0 sm:w-64">
+            <p class="text-3xl font-semibold tabular-nums text-ink">{{ pass.price }} <span class="text-base font-normal text-ink-muted">/ {{ t('dashboard.billing.weddingPass.once') }}</span></p>
+            <UButton class="mt-3" block size="lg" :to="`/dashboard/upgrade?pass=${pass.product}`" :icon="pass.look.icon" :label="t(`${pass.key}.buy`)" />
+          </div>
         </div>
       </div>
     </MarketingMkSection>
@@ -47,15 +55,27 @@
 </template>
 
 <script setup lang="ts">
-import { WEDDING_PASS, formatUsd, formatVnd } from '#shared/plans'
+import { PASSES, PRODUCTS, formatUsd, formatVnd, type Product } from '#shared/plans'
 
 definePageMeta({ layout: 'default', colorMode: 'light' })
 
 const { t, tm, rt, locale } = useI18n()
 
-// The Wedding pass, next to the monthly plans
-const passPerks = computed(() => (tm('dashboard.billing.weddingPass.perks') as unknown[]).map(p => rt(p as never)))
-const passPrice = computed(() => (locale.value === 'vi' ? formatVnd(WEDDING_PASS.price) : formatUsd(WEDDING_PASS.priceUsd)))
+// Passes (Wedding, Birthday), next to the monthly plans
+const PASS_LOOKS: Record<Product, { icon: string; card: string; accent: string; badge: string }> = {
+  wedding: { icon: 'i-lucide-gem', card: 'from-rose-50 to-amber-50 ring-rose-100', accent: 'text-rose-500', badge: 'text-rose-700 ring-rose-100' },
+  birthday: { icon: 'i-lucide-cake', card: 'from-fuchsia-50 to-orange-50 ring-fuchsia-100', accent: 'text-fuchsia-500', badge: 'text-fuchsia-700 ring-fuchsia-100' },
+}
+const passCards = computed(() => PRODUCTS.map((product) => {
+  const key = `dashboard.billing.${product}Pass`
+  return {
+    product,
+    key,
+    look: PASS_LOOKS[product],
+    perks: (tm(`${key}.perks`) as unknown[]).map(p => rt(p as never)),
+    price: locale.value === 'vi' ? formatVnd(PASSES[product].price) : formatUsd(PASSES[product].priceUsd),
+  }
+}))
 
 const title = computed(() => t('pricingPage.seoTitle'))
 const description = computed(() => t('pricingPage.seoDescription'))

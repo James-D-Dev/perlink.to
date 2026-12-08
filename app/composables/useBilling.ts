@@ -1,4 +1,4 @@
-import type { PlanFeature, PlanId, PlanLimits } from '#shared/plans'
+import type { PlanFeature, PlanId, PlanLimits, Product } from '#shared/plans'
 
 export interface BillingInfo {
   plan: PlanId
@@ -11,8 +11,8 @@ export interface BillingInfo {
   liveSites?: number
   canTrial: boolean
   checkoutEnabled: boolean
-  /** The Wedding pass (paid once): how it can be paid, and whether the plan already includes it */
-  weddingPass?: { bank: boolean; card: boolean; included: boolean }
+  /** Passes (paid once): how each can be paid, and whether the plan already includes it */
+  passes?: Partial<Record<Product, { bank: boolean; card: boolean; included: boolean }>>
   /** Ways to pay that are set up */
   paymentMethods?: { card?: boolean; bank: boolean; crypto: boolean }
   /** Cancelled in Creem's portal: ask why, once */

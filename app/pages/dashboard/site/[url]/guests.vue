@@ -43,9 +43,9 @@
             <p class="font-medium text-ink">{{ t('dashboard.guests.lockedTitle') }}</p>
             <p class="mt-0.5 text-sm text-ink-muted">{{ t('dashboard.guests.lockedText', { opened: data.stats.opened, total: data.stats.guests }) }}</p>
           </div>
-          <!-- The Wedding pass fits a wedding best; the free trial shows it today -->
+          <!-- The one-time pass fits the occasion best; the free trial shows it today -->
           <div class="flex flex-wrap gap-2">
-            <UButton to="/dashboard/upgrade?pass=wedding" icon="i-lucide-gem" :label="t('dashboard.guests.lockedButton')" />
+            <UButton :to="`/dashboard/upgrade?pass=${data.pass ?? 'wedding'}`" :icon="data.pass === 'birthday' ? 'i-lucide-cake' : 'i-lucide-gem'" :label="t(data.pass === 'birthday' ? 'dashboard.guests.lockedButtonBirthday' : 'dashboard.guests.lockedButton')" />
             <UButton
               v-if="billing?.canTrial"
               color="neutral"
@@ -181,6 +181,7 @@ interface Guest {
 interface GuestList {
   tracking: boolean
   trackingPlan: PlanId
+  pass?: 'wedding' | 'birthday'
   stats: { guests: number; opened: number; notOpened: number; replied: number }
   guests: Guest[]
 }

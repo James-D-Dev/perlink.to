@@ -35,6 +35,7 @@
 <script setup lang="ts">
 import { ABOUT_PAIR, GUIDES } from '~/data/guides'
 import { USE_CASES } from '~/data/useCases'
+import { COMPARE_TOPICS } from '~/data/compare'
 
 const year = new Date().getFullYear()
 
@@ -60,6 +61,8 @@ const columns = computed(() => {
         { label: f.faq, to: anchor('faq') },
         { label: f.affiliates, to: local('/affiliates') },
         ...GUIDES.map(guide => ({ label: guide[lang.value].title, to: local(guide.path.en) })),
+        // Comparisons are in English and Vietnamese only
+        ...COMPARE_TOPICS.map(topic => (lang.value === 'vi' ? { label: topic.vi.eyebrow, to: topic.path.vi } : { label: topic.en.eyebrow, to: topic.path.en })),
         { label: f.about, to: local(ABOUT_PAIR[0]) },
       ],
     },

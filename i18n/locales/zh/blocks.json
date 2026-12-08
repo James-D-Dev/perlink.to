@@ -163,7 +163,7 @@
       "bookingButtonPlaceholder": "预订座位",
       "bookingLink": "预订链接",
       "quickBar": "快捷联系按钮",
-      "quickBarHelp": "固定在页面底部的电话、导航和聊天按钮。聊天会使用社交图标区块中的 Zalo、WhatsApp 或 Telegram。"
+      "quickBarHelp": "固定在页面底部的电话、导航和聊天按钮。聊天会使用社交图标区块中的 WhatsApp、Telegram 或 Zalo。"
     },
     "birthday": {
       "title": "倒计时",
@@ -230,7 +230,7 @@
         },
         "social": {
           "label": "社交图标",
-          "description": "一排 Instagram、TikTok、Zalo 等平台的图标。"
+          "description": "一排 Instagram、TikTok、WhatsApp 等平台的图标。"
         },
         "text": {
           "label": "文字",
@@ -274,7 +274,7 @@
         },
         "products": {
           "label": "商品",
-          "description": "销售：在页面上接单，或链接到 Shopee、TikTok Shop 等平台。"
+          "description": "销售：在页面上接单，或链接到 Etsy、Amazon、TikTok Shop 等平台。"
         },
         "blog": {
           "label": "最新文章",
@@ -420,7 +420,7 @@
       "price": "价格",
       "comparePrice": "原价（如有折扣）",
       "descriptionPlaceholder": "简短描述（可选）",
-      "urlPlaceholder": "Shopee、TikTok Shop、Lazada... 链接（可选）",
+      "urlPlaceholder": "Etsy、Amazon、TikTok Shop… 链接（可选）",
       "urlHelp": "粘贴商店链接，让客户去那里购买。",
       "urlHelpOrder": "留空则在页面上接单，或粘贴商店链接让客户去那里购买。",
       "urlHelpStore": "客户点击“购买”后前往 {store}。",

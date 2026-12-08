@@ -37,7 +37,7 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-terminal',
     preview: { bg: '#07070D', accent: '#00F0FF' },
     build: () => ({
-      title: s('Minh Tran', 'Trần Minh'),
+      title: s('Max Turner', 'Trần Minh'),
       bio: s('Creative developer. I build fast web apps, playful 3D and tools people actually enjoy.', 'Creative developer. Mình làm web app nhanh, 3D vui mắt và những công cụ mà người dùng thật sự thích.'),
       avatarUrl: photo('neon-avatar'),
       themeConfig: {
@@ -51,7 +51,7 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
         roomButton: true,
       },
       blocks: withIndex([
-        { name: 'text', data: { title: s('Now', 'Hiện tại'), content: s('Building a realtime design tool at a small studio in Saigon. Open to freelance work from January.', 'Đang làm công cụ thiết kế realtime ở một studio nhỏ tại Sài Gòn. Nhận dự án freelance từ tháng 1.'), align: 'left', style: 'card' } },
+        { name: 'text', data: { title: s('Now', 'Hiện tại'), content: s('Building a realtime design tool at a small studio in Berlin. Open to freelance work from January.', 'Đang làm công cụ thiết kế realtime ở một studio nhỏ tại Sài Gòn. Nhận dự án freelance từ tháng 1.'), align: 'left', style: 'card' } },
         { name: 'links', data: { title: s('Ship log', 'Sản phẩm đã ra mắt'), items: links(
           [s('Pixel Garden: a 3D habit tracker', 'Pixel Garden: app theo dõi thói quen 3D'), 'https://github.com'],
           [s('Open-source UI kit (2.4k stars)', 'Bộ UI mã nguồn mở (2.4k sao)'), 'https://github.com'],
@@ -71,7 +71,7 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
           ] },
         ]) } },
         { name: 'testimonials', data: { title: s('From clients', 'Khách hàng nói'), items: reviews(
-          [s('Shipped our 3D configurator two weeks early, and it flies on old Androids.', 'Bàn giao trình cấu hình 3D sớm hai tuần, chạy mượt cả trên Android cũ.'), 'Quỳnh Anh', s('PM, Nội thất Gỗ Việt', 'PM, Nội thất Gỗ Việt')],
+          [s('Shipped our 3D configurator two weeks early, and it flies on old Androids.', 'Bàn giao trình cấu hình 3D sớm hai tuần, chạy mượt cả trên Android cũ.'), s('Quinn A.', 'Quỳnh Anh'), s('PM, Oakline Furniture', 'PM, Nội thất Gỗ Việt')],
           [s('Clear estimates, daily updates, zero drama.', 'Báo giá rõ ràng, cập nhật mỗi ngày, không rắc rối.'), 'Daniel P.', s('Founder, Kite Labs', 'Nhà sáng lập, Kite Labs')],
         ) } },
         { name: 'form', data: { title: s('Got a project?', 'Có dự án cần làm?'), description: s('Pick what you need and tell me what you’re building. I reply within two days.', 'Chọn dịch vụ và kể mình nghe bạn đang làm gì. Mình trả lời trong hai ngày.'), kind: 'contact', fields: { phone: false, email: true, date: false, time: false, guests: false, message: true, service: true }, submitLabel: s('Send it', 'Gửi đi') } },
@@ -88,8 +88,8 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-book-open',
     preview: { bg: '#F4EFE9', accent: '#B3122E' },
     build: () => ({
-      title: s('Lena Vo', 'Lena Võ'),
-      bio: s('Model & creative director · Saigon / Paris', 'Người mẫu & giám đốc sáng tạo · Sài Gòn / Paris'),
+      title: s('Lena Voss', 'Lena Võ'),
+      bio: s('Model & creative director · New York / Paris', 'Người mẫu & giám đốc sáng tạo · Sài Gòn / Paris'),
       avatarUrl: photo('edit-avatar'),
       themeConfig: {
         ...look({
@@ -101,7 +101,7 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
       },
       blocks: withIndex([
         { name: 'text', data: { title: s('As seen in', 'Xuất hiện trên'), content: 'VOGUE · ELLE · HARPER’S BAZAAR · L’OFFICIEL', align: 'left', style: 'plain' } },
-        { name: 'text', data: { title: s('Measurements', 'Số đo'), content: s('Height 176 · Bust 82 · Waist 60 · Hips 89\nShoes 39 · Hair dark brown · Eyes brown\nLanguages: Vietnamese, English, French', 'Chiều cao 176 · Ngực 82 · Eo 60 · Hông 89\nGiày 39 · Tóc nâu đậm · Mắt nâu\nNgôn ngữ: Tiếng Việt, Tiếng Anh, Tiếng Pháp'), align: 'left', style: 'card' } },
+        { name: 'text', data: { title: s('Measurements', 'Số đo'), content: s('Height 176 · Bust 82 · Waist 60 · Hips 89\nShoes 39 · Hair dark brown · Eyes brown\nLanguages: English, French, Spanish', 'Chiều cao 176 · Ngực 82 · Eo 60 · Hông 89\nGiày 39 · Tóc nâu đậm · Mắt nâu\nNgôn ngữ: Tiếng Việt, Tiếng Anh, Tiếng Pháp'), align: 'left', style: 'card' } },
         { name: 'image-album', data: { title: s('Recent editorials', 'Bộ ảnh gần đây'), images: album('edit-cover', 'edit-2', 'edit-1', 'edit-3', 'edit-4'), layout: 'masonry' } },
         { name: 'timeline', data: { title: s('Campaigns', 'Chiến dịch'), items: [
           { id: nanoid(6), date: s('Spring 2026', 'Xuân 2026'), title: s('“Red Season”, lead model', '“Mùa Đỏ”, người mẫu chính'), text: s('A capsule shot in one day in an empty theatre.', 'Bộ sưu tập chụp trong một ngày ở một nhà hát trống.') },
@@ -113,7 +113,7 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
           [s('Represented by Muse Models', 'Đại diện bởi Muse Models'), 'https://example.com'],
         ) } },
         { name: 'testimonials', data: { title: s('Worked with', 'Đã hợp tác'), items: reviews(
-          [s('Lena brings the idea to the set, not just the pose. Our best campaign this year.', 'Lena mang ý tưởng đến trường quay, không chỉ là dáng chụp. Chiến dịch tốt nhất năm của chúng tôi.'), 'Hà Trần', s('Creative lead, Silk & Stone', 'Trưởng nhóm sáng tạo, Silk & Stone')],
+          [s('Lena brings the idea to the set, not just the pose. Our best campaign this year.', 'Lena mang ý tưởng đến trường quay, không chỉ là dáng chụp. Chiến dịch tốt nhất năm của chúng tôi.'), s('Holly Grant', 'Hà Trần'), s('Creative lead, Silk & Stone', 'Trưởng nhóm sáng tạo, Silk & Stone')],
         ) } },
         { name: 'form', data: { title: s('Bookings', 'Đặt lịch làm việc'), description: s('Shoots, campaigns and creative direction.', 'Chụp ảnh, chiến dịch và chỉ đạo sáng tạo.'), kind: 'contact', fields: { phone: true, email: true, date: true, time: false, guests: false, message: true }, submitLabel: s('Send a request', 'Gửi yêu cầu') } },
         { name: 'social', data: { links: social('instagram', 'tiktok', 'pinterest') } },
@@ -129,8 +129,8 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-file-user',
     preview: { bg: '#F5F7FB', accent: '#2453FF' },
     build: () => ({
-      title: s('Nguyen Thu Ha', 'Nguyễn Thu Hà'),
-      bio: s('Marketing executive · 6 years in growth and content · Hanoi, open to remote', 'Chuyên viên marketing · 6 năm growth & content · Hà Nội, nhận làm từ xa'),
+      title: s('Hannah Taylor', 'Nguyễn Thu Hà'),
+      bio: s('Marketing executive · 6 years in growth and content · London, open to remote', 'Chuyên viên marketing · 6 năm growth & content · Hà Nội, nhận làm từ xa'),
       avatarUrl: photo('cv-avatar'),
       themeConfig: {
         ...look({
@@ -149,14 +149,14 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
         { name: 'timeline', data: { title: s('Experience', 'Kinh nghiệm'), items: [
           { id: nanoid(6), date: s('2024 – now', '2024 – nay'), title: s('Senior marketing executive, Lumen Edu', 'Chuyên viên marketing cấp cao, Lumen Edu'), text: s('Led a team of 4; grew sign-ups 2.3× in a year.', 'Dẫn dắt nhóm 4 người; tăng lượt đăng ký 2,3 lần trong một năm.') },
           { id: nanoid(6), date: '2021 – 2024', title: s('Content marketer, Nova Shop', 'Content marketer, Nova Shop'), text: s('SEO, email and TikTok content for 1,200 products.', 'SEO, email và nội dung TikTok cho 1.200 sản phẩm.') },
-          { id: nanoid(6), date: '2016 – 2020', title: s('BA in Marketing, Foreign Trade University', 'Cử nhân Marketing, Đại học Ngoại thương'), text: s('Graduated with distinction.', 'Tốt nghiệp loại giỏi.') },
+          { id: nanoid(6), date: '2016 – 2020', title: s('BA in Marketing, King’s College London', 'Cử nhân Marketing, Đại học Ngoại thương'), text: s('Graduated with distinction.', 'Tốt nghiệp loại giỏi.') },
         ] } },
-        { name: 'text', data: { title: s('What I’m looking for', 'Vị trí tôi đang tìm'), content: s('Marketing lead or senior growth role · Hanoi or remote · Available from January 2027', 'Trưởng nhóm marketing hoặc growth cấp cao · Hà Nội hoặc làm từ xa · Có thể bắt đầu từ tháng 1/2027'), align: 'left', style: 'card' } },
+        { name: 'text', data: { title: s('What I’m looking for', 'Vị trí tôi đang tìm'), content: s('Marketing lead or senior growth role · London or remote · Available from January 2027', 'Trưởng nhóm marketing hoặc growth cấp cao · Hà Nội hoặc làm từ xa · Có thể bắt đầu từ tháng 1/2027'), align: 'left', style: 'card' } },
         { name: 'image-album', data: { title: s('Campaign snapshots', 'Một vài chiến dịch'), images: album('cv-1', 'cv-2', 'personal-work-3'), layout: 'grid' } },
-        { name: 'text', data: { title: s('Skills', 'Kỹ năng'), content: s('SEO & content strategy · Meta & TikTok ads · Google Analytics 4 · Email automation · Figma · English (IELTS 7.5)', 'Chiến lược SEO & nội dung · Quảng cáo Meta & TikTok · Google Analytics 4 · Email tự động · Figma · Tiếng Anh (IELTS 7.5)'), align: 'left', style: 'card' } },
+        { name: 'text', data: { title: s('Skills', 'Kỹ năng'), content: s('SEO & content strategy · Meta & TikTok ads · Google Analytics 4 · Email automation · Figma · Spanish (B2)', 'Chiến lược SEO & nội dung · Quảng cáo Meta & TikTok · Google Analytics 4 · Email tự động · Figma · Tiếng Anh (IELTS 7.5)'), align: 'left', style: 'card' } },
         { name: 'testimonials', data: { title: s('Recommendations', 'Nhận xét từ đồng nghiệp'), items: reviews(
-          [s('Ha turns vague goals into plans that work. The best marketer I’ve managed.', 'Hà biến những mục tiêu mơ hồ thành kế hoạch chạy được. Người làm marketing giỏi nhất tôi từng quản lý.'), 'Tuan Pham', s('Head of Growth, Lumen Edu', 'Trưởng phòng Growth, Lumen Edu')],
-          [s('Reliable, curious and great with data.', 'Đáng tin, ham học hỏi và rất giỏi số liệu.'), 'Linh Do', s('Former teammate', 'Đồng nghiệp cũ')],
+          [s('Hannah turns vague goals into plans that work. The best marketer I’ve managed.', 'Hà biến những mục tiêu mơ hồ thành kế hoạch chạy được. Người làm marketing giỏi nhất tôi từng quản lý.'), s('Tom Parker', 'Tuan Pham'), s('Head of Growth, Lumen Edu', 'Trưởng phòng Growth, Lumen Edu')],
+          [s('Reliable, curious and great with data.', 'Đáng tin, ham học hỏi và rất giỏi số liệu.'), s('Laura Dean', 'Linh Do'), s('Former teammate', 'Đồng nghiệp cũ')],
         ) } },
         { name: 'form', data: { title: s('Let’s talk', 'Liên hệ với tôi'), description: s('Recruiters and hiring managers welcome.', 'Rất hoan nghênh nhà tuyển dụng liên hệ.'), kind: 'contact', fields: { phone: true, email: true, date: false, time: false, guests: false, message: true }, submitLabel: s('Send message', 'Gửi tin nhắn') } },
         { name: 'social', data: { links: social('linkedin', 'email', 'phone') } },
@@ -172,7 +172,7 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-compass',
     preview: { bg: '#F2EBDD', accent: '#E0662B' },
     build: () => ({
-      title: s('Khoa on the road', 'Khoa trên đường'),
+      title: s('Kai on the road', 'Khoa trên đường'),
       bio: s('Product designer working from wherever the Wi-Fi is good. 23 countries and counting.', 'Product designer làm việc ở bất cứ đâu có Wi-Fi tốt. Đã qua 23 nước và chưa dừng.'),
       avatarUrl: photo('nomad-avatar'),
       themeConfig: {
@@ -187,7 +187,7 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
       blocks: withIndex([
         { name: 'birthday-countdown', data: { birthDate: '2023-03-01', theme: 'card', showAge: false, label: s('Living out of a backpack for', 'Sống cùng chiếc ba lô được'), mode: 'since' } },
         { name: 'timeline', data: { title: s('Where I’ve worked from', 'Những nơi mình đã làm việc'), items: [
-          { id: nanoid(6), date: s('Now', 'Hiện tại'), title: s('Ha Giang, Vietnam', 'Hà Giang, Việt Nam'), text: s('Mountain passes by day, Figma by night.', 'Ngày chạy đèo, tối mở Figma.'), imageUrl: photo('nomad-3') },
+          { id: nanoid(6), date: s('Now', 'Hiện tại'), title: s('Pokhara, Nepal', 'Hà Giang, Việt Nam'), text: s('Mountain passes by day, Figma by night.', 'Ngày chạy đèo, tối mở Figma.'), imageUrl: photo('nomad-3') },
           { id: nanoid(6), date: '2025', title: s('Chiang Mai, Thailand', 'Chiang Mai, Thái Lan'), text: s('The café-to-desk ratio is perfect.', 'Tỉ lệ quán cà phê trên bàn làm việc là hoàn hảo.'), imageUrl: photo('nomad-1') },
           { id: nanoid(6), date: '2024', title: s('Lisbon, Portugal', 'Lisbon, Bồ Đào Nha'), text: s('Hills, tiles and very fast internet.', 'Đồi dốc, gạch men và mạng cực nhanh.') },
           { id: nanoid(6), date: '2023', title: s('Day one: Bali', 'Ngày đầu tiên: Bali'), text: s('Quit the office, kept the laptop.', 'Bỏ văn phòng, giữ lại laptop.') },
@@ -262,8 +262,8 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-camera',
     preview: { bg: '#0E0E0E', accent: '#F2F2F2' },
     build: () => ({
-      title: s('Dat Nguyen Photography', 'Đạt Nguyễn Photography'),
-      bio: s('Landscapes, portraits and quiet places. Based in Da Lat, shooting everywhere.', 'Phong cảnh, chân dung và những nơi yên tĩnh. Ở Đà Lạt, chụp khắp nơi.'),
+      title: s('Daniel North Photography', 'Đạt Nguyễn Photography'),
+      bio: s('Landscapes, portraits and quiet places. Based in Vancouver, shooting everywhere.', 'Phong cảnh, chân dung và những nơi yên tĩnh. Ở Đà Lạt, chụp khắp nơi.'),
       avatarUrl: photo('photog-avatar'),
       themeConfig: {
         ...look({
@@ -278,13 +278,13 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
         { name: 'menu', data: { title: s('Sessions & prints', 'Gói chụp & ảnh in'), currency: '₫', layout: 'cards', sections: priced([
           { name: '', items: [
             [s('Portrait session', 'Chụp chân dung'), '1,500,000', s('1 hour, 25 edited photos', '1 giờ, 25 ảnh đã chỉnh'), undefined, 'photog-2'],
-            [s('Couple & pre-wedding', 'Ảnh đôi & pre-wedding'), '4,500,000', s('Half a day in Da Lat, 60 photos', 'Nửa ngày ở Đà Lạt, 60 ảnh'), s('Most chosen', 'Được chọn nhiều'), 'photo-2'],
+            [s('Couple & pre-wedding', 'Ảnh đôi & pre-wedding'), '4,500,000', s('Half a day on location, 60 photos', 'Nửa ngày ở Đà Lạt, 60 ảnh'), s('Most chosen', 'Được chọn nhiều'), 'photo-2'],
             [s('Fine-art print, 40×60', 'Ảnh in fine-art 40×60'), '600,000', s('Museum paper, signed', 'Giấy bảo tàng, có chữ ký'), undefined, 'photog-3'],
           ] },
         ]) } },
         faq(s('Before your shoot', 'Trước buổi chụp'), s('📅 Edited photos in 7 days, in a private online gallery\n👗 Outfit and location ideas sent a week before\n🌧️ Rain? We move the date for free\n💳 30% deposit to hold the date', '📅 Nhận ảnh đã chỉnh sau 7 ngày, trong album online riêng\n👗 Gửi gợi ý trang phục và địa điểm trước một tuần\n🌧️ Trời mưa được dời lịch miễn phí\n💳 Cọc 30% để giữ ngày')),
         { name: 'testimonials', data: { title: s('Words from clients', 'Lời khách gửi'), items: reviews(
-          [s('He found light where we saw fog. Our favourite photos ever.', 'Anh ấy tìm ra ánh sáng giữa màn sương. Bộ ảnh tụi mình thích nhất.'), 'Mai & Huy', s('Pre-wedding, 2025', 'Pre-wedding, 2025')],
+          [s('He found light where we saw fog. Our favourite photos ever.', 'Anh ấy tìm ra ánh sáng giữa màn sương. Bộ ảnh tụi mình thích nhất.'), s('Mia & Hugo', 'Mai & Huy'), s('Pre-wedding, 2025', 'Pre-wedding, 2025')],
           [s('Calm, patient and so good with nervous people.', 'Điềm tĩnh, kiên nhẫn và rất biết cách giúp người ngại chụp.'), 'Anna L.', s('Portrait session', 'Chụp chân dung')],
         ) } },
         { name: 'form', data: { title: s('Book a shoot', 'Đặt lịch chụp'), description: s('Tell me the date and the kind of photos you want.', 'Cho mình biết ngày và kiểu ảnh bạn muốn.'), kind: 'booking', fields: booking(true, false, false) } },
@@ -329,7 +329,7 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
         { name: 'form', data: { title: s('Book a consultation', 'Đặt lịch tư vấn'), description: s('Send your idea, size and placement. We reply with a sketch plan.', 'Gửi ý tưởng, kích thước và vị trí. Tụi mình sẽ trả lời kèm hướng phác thảo.'), kind: 'booking', fields: booking(true, false, false) } },
         { name: 'vietqr', data: {} },
         { name: 'hours', data: { title: s('Studio hours', 'Giờ làm việc'), days: hours('12:00', '21:00', [1]), note: s('By appointment; walk-ins on Fridays.', 'Theo lịch hẹn; thứ Sáu nhận khách vãng lai.') } },
-        { name: 'contact', data: { title: s('The studio', 'Studio'), address: s('41 Phan Xich Long, Phu Nhuan, HCMC', '41 Phan Xích Long, Phú Nhuận, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
+        { name: 'contact', data: { title: s('The studio', 'Studio'), address: s('41 Mercer Street, Brooklyn, NY', '41 Phan Xích Long, Phú Nhuận, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
         { name: 'social', data: { links: social('instagram', 'tiktok', 'facebook', 'googlemaps') } },
       ] as Blocks),
       room: nightRoom('#120d0b', '#c8102e', s('Book a consultation', 'Đặt lịch tư vấn')),
@@ -374,13 +374,13 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
         ]) } },
         { name: 'image-album', data: { title: s('Fresh from the chair', 'Vừa rời ghế salon'), images: album('salon-1', 'salon-2', 'salon-3', 'hair-1'), layout: 'carousel' } },
         { name: 'testimonials', data: { title: s('Happy heads', 'Khách nói gì'), items: reviews(
-          [s('Finally a pink that didn’t fade in a week!', 'Cuối cùng cũng có màu hồng không phai sau một tuần!'), 'Trang N.', s('Sample review', 'Đánh giá mẫu')],
-          [s('They listened, then did even better than my photo.', 'Các bạn lắng nghe rồi làm còn đẹp hơn ảnh mẫu.'), 'Phuong L.', s('Regular since 2023', 'Khách quen từ 2023')],
+          [s('Finally a pink that didn’t fade in a week!', 'Cuối cùng cũng có màu hồng không phai sau một tuần!'), s('Tara N.', 'Trang N.'), s('Sample review', 'Đánh giá mẫu')],
+          [s('They listened, then did even better than my photo.', 'Các bạn lắng nghe rồi làm còn đẹp hơn ảnh mẫu.'), s('Fiona L.', 'Phuong L.'), s('Regular since 2023', 'Khách quen từ 2023')],
         ) } },
         faq(s('Before you come', 'Trước khi đến'), s('⏱️ Balayage and vivid colours take 3–4 hours: book a morning slot\n📸 Bring a photo of the look you love\n🧴 Free aftercare shampoo with every colour\n⏰ Running late? We hold your chair for 15 minutes', '⏱️ Balayage và màu nổi mất 3–4 tiếng, nên đặt buổi sáng\n📸 Mang theo ảnh kiểu tóc bạn thích\n🧴 Tặng dầu gội giữ màu khi nhuộm\n⏰ Đến trễ? Salon giữ chỗ 15 phút')),
-        { name: 'form', data: { title: s('Book your chair', 'Đặt lịch làm tóc'), description: s('Pick a time; we’ll confirm on Zalo.', 'Chọn giờ, tụi mình sẽ xác nhận qua Zalo.'), kind: 'booking', fields: booking(true, true, false) } },
+        { name: 'form', data: { title: s('Book your chair', 'Đặt lịch làm tóc'), description: s('Pick a time; we’ll confirm on WhatsApp.', 'Chọn giờ, tụi mình sẽ xác nhận qua Zalo.'), kind: 'booking', fields: booking(true, true, false) } },
         { name: 'hours', data: { title: s('Opening hours', 'Giờ mở cửa'), days: hours('09:00', '20:00', [1]) } },
-        { name: 'contact', data: { title: s('Come see us', 'Ghé salon'), address: s('18 Ly Tu Trong, District 1, HCMC', '18 Lý Tự Trọng, Quận 1, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
+        { name: 'contact', data: { title: s('Come see us', 'Ghé salon'), address: s('18 King Street, Manchester', '18 Lý Tự Trọng, Quận 1, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
         { name: 'social', data: { links: social('instagram', 'tiktok', 'zalo', 'facebook', 'googlemaps') } },
       ] as Blocks),
       room: shopRoom('#fff4ee', '#d9b8a0', '#e2463b', s('Book your chair', 'Đặt lịch làm tóc')),
@@ -394,8 +394,8 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-brush',
     preview: { bg: '#1A1116', accent: '#E9B4C8' },
     build: () => ({
-      title: s('Bao Ngan Makeup', 'Bảo Ngân Makeup'),
-      bio: s('Bridal & event makeup that still looks like you. Hanoi, travels for weddings.', 'Trang điểm cô dâu & sự kiện mà vẫn là chính bạn. Hà Nội, nhận đi tỉnh.'),
+      title: s('Bianca Rose Makeup', 'Bảo Ngân Makeup'),
+      bio: s('Bridal & event makeup that still looks like you. Chicago, travels for weddings.', 'Trang điểm cô dâu & sự kiện mà vẫn là chính bạn. Hà Nội, nhận đi tỉnh.'),
       avatarUrl: photo('makeup-avatar'),
       themeConfig: {
         ...look({
@@ -410,17 +410,17 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
         { name: 'menu', data: { title: s('Makeup packages', 'Gói trang điểm'), currency: '₫', layout: 'cards', sections: priced([
           { name: '', items: [
             [s('Bridal makeup & hair', 'Trang điểm & làm tóc cô dâu'), '2,500,000', s('Trial included, touch-ups all day', 'Đã gồm thử trước, dặm lại cả ngày'), s('Top pick', 'Đặt nhiều nhất'), 'makeup-1'],
-            [s('Engagement day', 'Lễ ăn hỏi, vu quy'), '1,800,000', s('Ao dai look, hair styling', 'Phong cách áo dài, búi tóc'), undefined, 'vn-wedding-4'],
+            [s('Engagement day', 'Lễ ăn hỏi, vu quy'), '1,800,000', s('Traditional dress look, hair styling', 'Phong cách áo dài, búi tóc'), undefined, 'vn-wedding-4'],
             [s('Event & party', 'Sự kiện & tiệc'), '900,000', s('90 minutes', '90 phút')],
             [s('Personal makeup class', 'Lớp tự trang điểm 1-1'), '1,500,000', s('3 hours, your own products', '3 giờ, dùng mỹ phẩm của bạn')],
           ] },
         ]) } },
         { name: 'image-album', data: { title: s('Lookbook', 'Lookbook'), images: album('makeup-4', 'makeup-3', 'makeup-2'), layout: 'masonry' } },
         { name: 'testimonials', data: { title: s('From my brides', 'Cô dâu nói gì'), items: reviews(
-          [s('I cried twice and my makeup didn’t move. Magic.', 'Mình khóc hai lần mà lớp trang điểm vẫn y nguyên. Như phép thuật.'), 'Thao V.', s('Bride, October 2025', 'Cô dâu, tháng 10/2025')],
-          [s('Soft, glowing and exactly me, just better.', 'Nhẹ nhàng, rạng rỡ, vẫn là mình mà đẹp hơn.'), 'Hanh P.', s('Engagement day look', 'Lễ ăn hỏi')],
+          [s('I cried twice and my makeup didn’t move. Magic.', 'Mình khóc hai lần mà lớp trang điểm vẫn y nguyên. Như phép thuật.'), s('Tessa V.', 'Thao V.'), s('Bride, October 2025', 'Cô dâu, tháng 10/2025')],
+          [s('Soft, glowing and exactly me, just better.', 'Nhẹ nhàng, rạng rỡ, vẫn là mình mà đẹp hơn.'), s('Hayley P.', 'Hanh P.'), s('Engagement day look', 'Lễ ăn hỏi')],
         ) } },
-        faq(s('Brides often ask', 'Cô dâu hay hỏi'), s('🚗 Outside Hanoi? Travel is 300,000₫ plus transport\n🌅 Early ceremonies welcome, from 4:30 am\n💄 High-end, skin-friendly products; tell me about allergies\n💳 A 30% deposit holds your date', '🚗 Ngoài Hà Nội: phụ phí 300.000₫ cộng chi phí đi lại\n🌅 Nhận lễ sớm, từ 4 giờ 30 sáng\n💄 Mỹ phẩm cao cấp, dịu da; dị ứng gì nhớ báo trước\n💳 Cọc 30% để giữ ngày')),
+        faq(s('Brides often ask', 'Cô dâu hay hỏi'), s('🚗 Outside Chicago? Travel is 300,000₫ plus transport\n🌅 Early ceremonies welcome, from 4:30 am\n💄 High-end, skin-friendly products; tell me about allergies\n💳 A 30% deposit holds your date', '🚗 Ngoài Hà Nội: phụ phí 300.000₫ cộng chi phí đi lại\n🌅 Nhận lễ sớm, từ 4 giờ 30 sáng\n💄 Mỹ phẩm cao cấp, dịu da; dị ứng gì nhớ báo trước\n💳 Cọc 30% để giữ ngày')),
         { name: 'form', data: { title: s('Check my date', 'Kiểm tra lịch trống'), description: s('Wedding season fills up fast. Send your date and I’ll confirm within a day.', 'Mùa cưới kín lịch rất nhanh. Gửi ngày của bạn, mình xác nhận trong một ngày.'), kind: 'booking', fields: booking(true, true, false), submitLabel: s('See if I’m free', 'Kiểm tra lịch') } },
         { name: 'vietqr', data: {} },
         { name: 'social', data: { links: social('instagram', 'tiktok', 'facebook', 'zalo') } },

@@ -2,8 +2,8 @@ import { rememberReferral } from '../../utils/affiliate'
 import { getDB } from '../../utils/db'
 import { getAccountPlan } from '../../utils/plan'
 import { paymentMethods } from '../../utils/billing'
-import { PLAN_LIMITS, PLAN_ORDER, WEDDING_PASS } from '#shared/plans'
-import { paymentProducts, weddingPassByCard } from '../../utils/weddingPass'
+import { PASSES, PLAN_LIMITS, PLAN_ORDER, PRODUCTS } from '#shared/plans'
+import { passesByCard, paymentProducts } from '../../utils/weddingPass'
 
 // The signed-in user's plan, what it allows, and their recent payments.
 // A 'pending' payment is only an opened checkout (e.g. a look at the crypto
@@ -31,7 +31,7 @@ export default defineEventHandler(async (event) => {
       .bind(user.id)
       .first<{ id: string; plan: string; period: string; status: string; renews_at: string | null; ends_at: string | null; portal_url: string | null }>()
       .catch(() => null),
-    weddingPassByCard(event),
+    passesByCard(event),
   ])
   // Cancelled outside the dashboard (Creem's portal) and not asked why yet:
   // the dashboard asks once
@@ -56,12 +56,12 @@ export default defineEventHandler(async (event) => {
     canTrial: methods.card && !account.trialUsed && account.plan === 'free' && !subscription
       && !(payments.results ?? []).some(p => p.status === 'paid' || p.status === 'refunded'),
     checkoutEnabled: Object.values(methods).some(Boolean),
-    // The Wedding pass, paid once: how it can be paid, and whether this account would gain from it
-    weddingPass: {
+    // Passes, paid once: how each can be paid, and whether this account would gain from it
+    passes: Object.fromEntries(PRODUCTS.map(product => [product, {
       bank: methods.bank,
-      card: passByCard,
-      included: PLAN_ORDER.indexOf(account.plan) > PLAN_ORDER.indexOf(WEDDING_PASS.plan),
-    },
+      card: passByCard[product],
+      included: PLAN_ORDER.indexOf(account.plan) > PLAN_ORDER.indexOf(PASSES[product].plan),
+    }])),
     paymentMethods: methods,
     /** The plan to ask about */
     askCancelReason: askCancelReason ? subscription!.plan : null,

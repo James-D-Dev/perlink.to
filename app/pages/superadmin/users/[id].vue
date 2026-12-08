@@ -51,6 +51,7 @@
                 <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-medium ring-1" :class="planChip.class">
                   <UIcon :name="planChip.icon" class="size-3.5" />{{ planChip.label }}
                   <span v-if="user.planExpiresAt && user.plan !== 'free'" class="font-normal opacity-80">· until {{ shortDate(user.planExpiresAt) }}</span>
+                  <span v-if="user.endedPlan && user.planExpiresAt" class="font-normal opacity-80">· <span class="capitalize">{{ user.endedPlan }}</span> ended {{ shortDate(user.planExpiresAt) }}</span>
                 </span>
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-sand px-2.5 py-1 text-ink-soft ring-1 ring-line">
                   <span v-if="user.country" class="text-sm leading-none">{{ flag(user.country) }}</span>
@@ -268,6 +269,8 @@ interface User {
   country: string | null
   language: string | null
   planExpiresAt: string | null
+  /** The paid plan that ran out (the account is Free now) */
+  endedPlan?: string | null
   providers: string[]
   createdAt: string
   updatedAt: string
@@ -397,12 +400,14 @@ const siteChip = (b: BioPageRow) => b.removed
 const PACK_EMOJI: Record<string, string> = { valentine: '💝', birthday: '🎂', proposal: '💍', wedding: '💒', christmas: '🎄', halloween: '🎃' };
 const purchaseTile = (p: Purchase): { class: string; icon?: string; emoji?: string } => {
   if (p.product === 'wedding') return { class: 'bg-pink-500/15', emoji: '💍' };
+  if (p.product === 'birthday') return { class: 'bg-fuchsia-500/15', emoji: '🎂' };
   if (p.product?.startsWith('pack:')) return { class: 'bg-fuchsia-500/15', emoji: PACK_EMOJI[p.product.slice(5)] ?? '🎁' };
   const style = PLAN_STYLE[p.plan || 'free'] ?? PLAN_STYLE.free!;
   return { class: style.class.replace(/ring-\S+/g, ''), icon: style.icon };
 };
 const purchaseTitle = (p: Purchase) => {
   if (p.product === 'wedding') return 'Wedding pass';
+  if (p.product === 'birthday') return 'Birthday pass';
   if (p.product?.startsWith('pack:')) { const id = p.product.slice(5); return `${id.charAt(0).toUpperCase()}${id.slice(1)} room pack`; }
   const plan = p.plan || 'plan';
   return `${plan.charAt(0).toUpperCase()}${plan.slice(1)} · ${p.period === 'annual' ? 'yearly' : 'monthly'}`;

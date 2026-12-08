@@ -209,7 +209,7 @@ const GIFT_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-mail-heart',
     preview: { bg: '#FBF7F1', accent: '#A8834F' },
     build: () => ({
-      title: s('Linh & Nam', 'Linh & Nam'),
+      title: s('Sophie & Noah', 'Linh & Nam'),
       bio: s('We’re getting married · Saturday, 12 December 2026', 'Chúng mình về chung một nhà · Thứ Bảy, 12.12.2026'),
       avatarUrl: photo('event-avatar'),
       themeConfig: {
@@ -222,7 +222,7 @@ const GIFT_TEMPLATES: PageTemplate[] = [
         music: { trackId: 'romantic-piano' },
       },
       blocks: withIndex([
-        { name: 'letter', data: { to: s('our family and friends', 'gia đình và bạn bè'), body: s('With joy in our hearts, we invite you to celebrate our wedding.\nIt would mean the world to have you with us as we start this new chapter: a day of vows, good food, music and a garden full of flowers.\nPlease let us know if you can come by 30 November.', 'Với niềm hạnh phúc, chúng mình trân trọng mời bạn đến chung vui trong ngày cưới.\nSự hiện diện của bạn là niềm vinh hạnh lớn khi chúng mình bắt đầu một chặng đường mới: một ngày của lời hứa, bữa tiệc ấm cúng, âm nhạc và thật nhiều hoa.\nBạn xác nhận tham dự giúp chúng mình trước ngày 30/11 nhé.'), from: s('Linh & Nam', 'Linh & Nam'), sealed: true, paper: 'cream' } },
+        { name: 'letter', data: { to: s('our family and friends', 'gia đình và bạn bè'), body: s('With joy in our hearts, we invite you to celebrate our wedding.\nIt would mean the world to have you with us as we start this new chapter: a day of vows, good food, music and a garden full of flowers.\nPlease let us know if you can come by 30 November.', 'Với niềm hạnh phúc, chúng mình trân trọng mời bạn đến chung vui trong ngày cưới.\nSự hiện diện của bạn là niềm vinh hạnh lớn khi chúng mình bắt đầu một chặng đường mới: một ngày của lời hứa, bữa tiệc ấm cúng, âm nhạc và thật nhiều hoa.\nBạn xác nhận tham dự giúp chúng mình trước ngày 30/11 nhé.'), from: s('Sophie & Noah', 'Linh & Nam'), sealed: true, paper: 'cream' } },
         { name: 'birthday-countdown', data: { birthDate: '2026-12-12', theme: 'card', showAge: false, label: s('The big day in', 'Còn bao lâu đến ngày cưới'), mode: 'until', repeat: false } },
         { name: 'timeline', data: { title: s('The day', 'Lịch trình ngày cưới'), items: [
           { id: nanoid(6), date: '09:00', title: s('Family ceremony', 'Lễ gia tiên'), text: s('At the bride’s home, with close family.', 'Tại nhà gái, cùng gia đình hai bên.') },
@@ -230,8 +230,8 @@ const GIFT_TEMPLATES: PageTemplate[] = [
           { id: nanoid(6), date: '12:00', title: s('Wedding lunch', 'Tiệc cưới'), text: s('Grand ballroom, Rose Garden Hotel.', 'Sảnh chính, khách sạn Rose Garden.') },
           { id: nanoid(6), date: '14:00', title: s('Music & dancing', 'Âm nhạc & giao lưu') },
         ] } },
-        { name: 'event', data: { name: s('Family ceremony', 'Lễ gia tiên'), date: '2026-12-12', startTime: '09:00', endTime: '10:30', venue: s('The bride’s family home', 'Tư gia nhà gái'), address: s('14 Phan Dinh Phung, Ba Dinh, Hanoi', '14 Phan Đình Phùng, Ba Đình, Hà Nội') } },
-        { name: 'event', data: { name: s('Wedding lunch', 'Tiệc cưới'), date: '2026-12-12', startTime: '11:00', endTime: '14:30', venue: s('Rose Garden Hotel, Grand ballroom', 'Khách sạn Rose Garden, sảnh chính'), address: s('8 Lake Road, Tay Ho, Hanoi', '8 Đường Ven Hồ, Tây Hồ, Hà Nội'), dressCode: s('Soft neutrals and gold', 'Tông trung tính và vàng nhạt'), note: s('Parking in the hotel basement.', 'Gửi xe tại hầm khách sạn.') } },
+        { name: 'event', data: { name: s('Family ceremony', 'Lễ gia tiên'), date: '2026-12-12', startTime: '09:00', endTime: '10:30', venue: s('The bride’s family home', 'Tư gia nhà gái'), address: s('14 Maple Avenue, Hillside', '14 Phan Đình Phùng, Ba Đình, Hà Nội') } },
+        { name: 'event', data: { name: s('Wedding lunch', 'Tiệc cưới'), date: '2026-12-12', startTime: '11:00', endTime: '14:30', venue: s('Rose Garden Hotel, Grand ballroom', 'Khách sạn Rose Garden, sảnh chính'), address: s('8 Lake Road, Westlake', '8 Đường Ven Hồ, Tây Hồ, Hà Nội'), dressCode: s('Soft neutrals and gold', 'Tông trung tính và vàng nhạt'), note: s('Parking in the hotel basement.', 'Gửi xe tại hầm khách sạn.') } },
         { name: 'form', data: { title: s('Will you come?', 'Bạn sẽ đến chứ?'), description: s('Please reply by 30 November.', 'Bạn xác nhận giúp trước ngày 30/11 nhé.'), kind: 'rsvp', fields: RSVP_FIELDS, submitLabel: s('Send my reply', 'Gửi xác nhận') } },
         { name: 'image-album', data: { title: s('Our photos', 'Ảnh cưới'), images: album('photo-1', 'photo-2', 'photo-avatar', 'photo-cover'), layout: 'grid' } },
         { name: 'vietqr', data: {} },
@@ -256,7 +256,7 @@ const LOVE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-heart',
     preview: { bg: '#FFE3EC', accent: '#E63962' },
     build: () => ({
-      title: s('Hey Lan, a question for you…', 'Lan ơi, anh hỏi cái này…'),
+      title: s('Hey Lucy, a question for you…', 'Lan ơi, anh hỏi cái này…'),
       bio: s('Read to the end. No pressure (there’s only one right answer).', 'Đọc đến cuối nha. Không ép đâu (chỉ có một đáp án đúng thôi).'),
       avatarUrl: photo('val-avatar'),
       themeConfig: {
@@ -271,7 +271,7 @@ const LOVE_TEMPLATES: PageTemplate[] = [
       },
       blocks: withIndex([
         { name: 'question', data: { question: s('Will you be my Valentine?', 'Làm người yêu anh nhé?'), yesLabel: s('Yes! 💘', 'Đồng ý! 💘'), noLabel: s('No', 'Không'), answer: s('I knew it! Saturday, 7 pm. I’ll pick you up 🌹', 'Biết ngay mà! Tối thứ Bảy, 7 giờ anh qua đón nhé 🌹'), playful: true } },
-        { name: 'letter', data: { to: s('Lan', 'Lan'), body: s('I’ve wanted to ask you this since the day we got lost looking for that tiny café.\nYou make ordinary days feel like something I want to remember. So I made you a page, because a text message felt too small.', 'Anh muốn hỏi em câu này từ hôm hai đứa lạc đường đi tìm quán cà phê bé xíu đó.\nỞ cạnh em, ngày bình thường cũng thành ngày đáng nhớ. Nên anh làm cho em một trang web, vì tin nhắn thì nhỏ quá.'), from: s('Yours, Minh', 'Minh của em'), sealed: true, paper: 'blush' } },
+        { name: 'letter', data: { to: s('Lucy', 'Lan'), body: s('I’ve wanted to ask you this since the day we got lost looking for that tiny café.\nYou make ordinary days feel like something I want to remember. So I made you a page, because a text message felt too small.', 'Anh muốn hỏi em câu này từ hôm hai đứa lạc đường đi tìm quán cà phê bé xíu đó.\nỞ cạnh em, ngày bình thường cũng thành ngày đáng nhớ. Nên anh làm cho em một trang web, vì tin nhắn thì nhỏ quá.'), from: s('Yours, Max', 'Minh của em'), sealed: true, paper: 'blush' } },
         { name: 'image-album', data: { title: s('Us, so far', 'Tụi mình đến giờ'), images: album('val-1', 'val-2', 'val-3', 'love-6'), layout: 'grid' } },
         { name: 'links', data: { title: s('Our playlist', 'Playlist của tụi mình'), items: links([s('Songs that remind me of you 🎧', 'Những bài làm anh nhớ em 🎧'), 'https://open.spotify.com']) } },
       ] as Blocks),
@@ -300,7 +300,7 @@ const LOVE_TEMPLATES: PageTemplate[] = [
       },
       blocks: withIndex([
         { name: 'birthday-countdown', data: { birthDate: '2021-11-20', theme: 'card', showAge: false, label: s('Married for', 'Mình đã cưới nhau được'), mode: 'since' } },
-        { name: 'letter', data: { to: s('my husband', 'chồng yêu'), body: s('Five years ago you promised to make me laugh every day. You kept your word, even on the hard days.\nThank you for the coffee in bed, for holding my hand at every check-up, for being the calm in our house.\nHere’s to the next fifty.', 'Năm năm trước anh hứa ngày nào cũng làm em cười. Anh giữ lời, kể cả những ngày khó khăn nhất.\nCảm ơn anh vì ly cà phê mỗi sáng, vì luôn nắm tay em mỗi lần đi khám, vì là sự bình yên của nhà mình.\nCòn năm mươi năm nữa nhé.'), from: s('Always yours, Hà', 'Mãi là của anh, Hà'), sealed: true, paper: 'night' } },
+        { name: 'letter', data: { to: s('my husband', 'chồng yêu'), body: s('Five years ago you promised to make me laugh every day. You kept your word, even on the hard days.\nThank you for the coffee in bed, for holding my hand at every check-up, for being the calm in our house.\nHere’s to the next fifty.', 'Năm năm trước anh hứa ngày nào cũng làm em cười. Anh giữ lời, kể cả những ngày khó khăn nhất.\nCảm ơn anh vì ly cà phê mỗi sáng, vì luôn nắm tay em mỗi lần đi khám, vì là sự bình yên của nhà mình.\nCòn năm mươi năm nữa nhé.'), from: s('Always yours, Hannah', 'Mãi là của anh, Hà'), sealed: true, paper: 'night' } },
         { name: 'timeline', data: { title: s('Our five years', 'Năm năm của tụi mình'), items: [
           { id: nanoid(6), date: '2021', title: s('The wedding', 'Ngày cưới'), text: s('It rained in the morning and cleared up just in time.', 'Sáng mưa, rồi tạnh vừa kịp giờ làm lễ.'), imageUrl: photo('event-2') },
           { id: nanoid(6), date: '2022', title: s('Our first home', 'Căn nhà đầu tiên'), text: s('Two chairs, one table and a lot of plans.', 'Hai cái ghế, một cái bàn và thật nhiều dự định.') },
@@ -309,7 +309,7 @@ const LOVE_TEMPLATES: PageTemplate[] = [
           { id: nanoid(6), date: '2026', title: s('Five years', 'Năm năm'), text: s('Still choosing you, every morning.', 'Sáng nào em cũng vẫn chọn anh.') },
         ] } },
         { name: 'image-album', data: { title: s('From our wedding album', 'Từ album cưới'), images: album('photo-2', 'photo-cover', 'event-1', 'photo-4'), layout: 'grid' } },
-        { name: 'event', data: { name: s('Our anniversary dinner', 'Bữa tối kỷ niệm của mình'), date: '2026-11-20', startTime: '19:00', endTime: '21:30', venue: s('La Maison Rooftop', 'Nhà hàng La Maison Rooftop'), address: s('22 Ly Tu Trong, District 1, HCMC', '22 Lý Tự Trọng, Quận 1, TP.HCM'), dressCode: s('The dress you wore when we met', 'Chiếc váy em mặc hôm mình gặp nhau'), note: s('Babysitter booked. Just bring yourself.', 'Đã nhờ người trông con rồi. Anh chỉ cần đến thôi.') } },
+        { name: 'event', data: { name: s('Our anniversary dinner', 'Bữa tối kỷ niệm của mình'), date: '2026-11-20', startTime: '19:00', endTime: '21:30', venue: s('La Maison Rooftop', 'Nhà hàng La Maison Rooftop'), address: s('22 River Street, City Centre', '22 Lý Tự Trọng, Quận 1, TP.HCM'), dressCode: s('The dress you wore when we met', 'Chiếc váy em mặc hôm mình gặp nhau'), note: s('Babysitter booked. Just bring yourself.', 'Đã nhờ người trông con rồi. Anh chỉ cần đến thôi.') } },
       ] as Blocks),
       room: giftRoom('#2a221b', '#6b4f3a', '#d8b98a', s('5 years', '5 năm'), ['photo-avatar', 'photo-2', 'photo-1'], 'night', 'romantic-piano'),
     }),
@@ -322,7 +322,7 @@ const LOVE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-mails',
     preview: { bg: '#F4EDE1', accent: '#B5523B' },
     build: () => ({
-      title: s('Letters for you, Mai', 'Thư cho em, Mai'),
+      title: s('Letters for you, Maya', 'Thư cho em, Mai'),
       bio: s('One for each moment. Open only when it’s time (I’ll know if you cheat).', 'Mỗi lá cho một khoảnh khắc. Đến lúc mới được mở nha (mở trước là anh biết đó).'),
       avatarUrl: photo('letters-avatar'),
       themeConfig: {
@@ -335,10 +335,10 @@ const LOVE_TEMPLATES: PageTemplate[] = [
         music: { trackId: 'love-acoustic' },
       },
       blocks: withIndex([
-        { name: 'letter', data: { cover: s('Open when you miss me', 'Mở khi em nhớ anh'), to: s('Mai', 'Mai'), body: s('Close your eyes and count to ten. That’s about how long it takes me to think of you again.\nCall me. Whatever time it is, I’ll pick up.', 'Nhắm mắt lại, đếm đến mười. Chừng đó là đủ để anh lại nghĩ về em rồi.\nGọi anh đi. Mấy giờ anh cũng nghe máy.'), from: s('Minh', 'Minh'), sealed: true, paper: 'cream' } },
-        { name: 'letter', data: { cover: s('Open when you can’t sleep', 'Mở khi em không ngủ được'), to: s('Mai', 'Mai'), body: s('Put on the playlist below, drink some warm milk, and remember: tomorrow is a new page.\nYou did enough today. Rest.', 'Mở playlist bên dưới, uống ly sữa ấm, và nhớ rằng ngày mai là một trang mới.\nHôm nay em đã cố gắng đủ rồi. Ngủ ngon nha.'), from: s('Minh', 'Minh'), sealed: true, paper: 'night' } },
-        { name: 'letter', data: { cover: s('Open when we’ve had a fight', 'Mở khi mình giận nhau'), to: s('Mai', 'Mai'), body: s('I’m probably being stubborn right now. I’m sorry.\nWhatever it was, it’s smaller than us. Come here.', 'Chắc giờ anh đang cứng đầu lắm. Anh xin lỗi.\nChuyện gì thì cũng nhỏ hơn tụi mình. Lại đây nào.'), from: s('Minh', 'Minh'), sealed: true, paper: 'blush' } },
-        { name: 'letter', data: { cover: s('Open on your birthday', 'Mở vào sinh nhật em'), to: s('Mai', 'Mai'), body: s('Happy birthday to my favourite person.\nCheck the drawer under your desk. 🎁', 'Chúc mừng sinh nhật người anh thương nhất.\nMở ngăn kéo dưới bàn làm việc ra xem nhé. 🎁'), from: s('Minh', 'Minh'), sealed: true, paper: 'cream' } },
+        { name: 'letter', data: { cover: s('Open when you miss me', 'Mở khi em nhớ anh'), to: s('Maya', 'Mai'), body: s('Close your eyes and count to ten. That’s about how long it takes me to think of you again.\nCall me. Whatever time it is, I’ll pick up.', 'Nhắm mắt lại, đếm đến mười. Chừng đó là đủ để anh lại nghĩ về em rồi.\nGọi anh đi. Mấy giờ anh cũng nghe máy.'), from: s('Leo', 'Minh'), sealed: true, paper: 'cream' } },
+        { name: 'letter', data: { cover: s('Open when you can’t sleep', 'Mở khi em không ngủ được'), to: s('Maya', 'Mai'), body: s('Put on the playlist below, drink some warm milk, and remember: tomorrow is a new page.\nYou did enough today. Rest.', 'Mở playlist bên dưới, uống ly sữa ấm, và nhớ rằng ngày mai là một trang mới.\nHôm nay em đã cố gắng đủ rồi. Ngủ ngon nha.'), from: s('Leo', 'Minh'), sealed: true, paper: 'night' } },
+        { name: 'letter', data: { cover: s('Open when we’ve had a fight', 'Mở khi mình giận nhau'), to: s('Maya', 'Mai'), body: s('I’m probably being stubborn right now. I’m sorry.\nWhatever it was, it’s smaller than us. Come here.', 'Chắc giờ anh đang cứng đầu lắm. Anh xin lỗi.\nChuyện gì thì cũng nhỏ hơn tụi mình. Lại đây nào.'), from: s('Leo', 'Minh'), sealed: true, paper: 'blush' } },
+        { name: 'letter', data: { cover: s('Open on your birthday', 'Mở vào sinh nhật em'), to: s('Maya', 'Mai'), body: s('Happy birthday to my favourite person.\nCheck the drawer under your desk. 🎁', 'Chúc mừng sinh nhật người anh thương nhất.\nMở ngăn kéo dưới bàn làm việc ra xem nhé. 🎁'), from: s('Leo', 'Minh'), sealed: true, paper: 'cream' } },
         { name: 'links', data: { title: s('For sleepless nights', 'Cho những đêm khó ngủ'), items: links([s('Our sleepy playlist 🌙', 'Playlist ru ngủ 🌙'), 'https://open.spotify.com']) } },
       ] as Blocks),
       room: giftRoom('#f4ede1', '#c9a27e', '#b5523b', s('Open when…', 'Mở khi…'), ['letters-avatar', 'letters-1', 'love-1'], 'day', 'love-acoustic'),
@@ -352,7 +352,7 @@ const LOVE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-plane',
     preview: { bg: '#0F1433', accent: '#B9A7FF' },
     build: () => ({
-      title: s('Hanoi ✈ Saigon', 'Hà Nội ✈ Sài Gòn'),
+      title: s('London ✈ Barcelona', 'Hà Nội ✈ Sài Gòn'),
       bio: s('1,137 km apart, and still the closest person to me.', 'Cách nhau 1.137 km, mà vẫn là người gần anh nhất.'),
       avatarUrl: photo('ld-avatar'),
       themeConfig: {
@@ -367,14 +367,14 @@ const LOVE_TEMPLATES: PageTemplate[] = [
       },
       blocks: withIndex([
         { name: 'birthday-countdown', data: { birthDate: '2026-12-24', theme: 'card', showAge: false, label: s('Until I see you again', 'Còn bao lâu nữa mình gặp nhau'), mode: 'until', repeat: false } },
-        { name: 'letter', data: { to: s('my faraway girl', 'cô gái ở xa của anh'), body: s('Every night at ten, when we say goodnight on video, I count one day less.\nDistance is just a test, and we’re passing it. See you at the arrivals gate. I’ll be the one with the flowers.', 'Mỗi tối mười giờ, lúc mình chúc ngủ ngon qua video, anh lại gạch đi một ngày.\nKhoảng cách chỉ là bài kiểm tra, và tụi mình đang qua bài rất tốt. Hẹn em ở cổng đến. Người cầm hoa là anh đó.'), from: s('Your Huy', 'Huy của em'), sealed: true, paper: 'night' } },
+        { name: 'letter', data: { to: s('my faraway girl', 'cô gái ở xa của anh'), body: s('Every night at ten, when we say goodnight on video, I count one day less.\nDistance is just a test, and we’re passing it. See you at the arrivals gate. I’ll be the one with the flowers.', 'Mỗi tối mười giờ, lúc mình chúc ngủ ngon qua video, anh lại gạch đi một ngày.\nKhoảng cách chỉ là bài kiểm tra, và tụi mình đang qua bài rất tốt. Hẹn em ở cổng đến. Người cầm hoa là anh đó.'), from: s('Your Henry', 'Huy của em'), sealed: true, paper: 'night' } },
         { name: 'timeline', data: { title: s('Every time we met', 'Những lần mình gặp nhau'), items: [
-          { id: nanoid(6), date: s('March', 'Tháng 3'), title: s('The first flight', 'Chuyến bay đầu tiên'), text: s('Three days in Hanoi, and I missed my flight home on purpose.', 'Ba ngày ở Hà Nội, và anh cố tình lỡ chuyến bay về.'), imageUrl: photo('ld-2') },
-          { id: nanoid(6), date: s('June', 'Tháng 6'), title: s('Summer in Saigon', 'Mùa hè Sài Gòn'), text: s('Rain every afternoon, and we didn’t mind.', 'Chiều nào cũng mưa, mà hai đứa chẳng ai phàn nàn.') },
-          { id: nanoid(6), date: s('September', 'Tháng 9'), title: s('Halfway, in Da Nang', 'Gặp nhau ở Đà Nẵng'), text: s('We met in the middle, by the sea.', 'Mỗi người đi một nửa đường, gặp nhau bên biển.'), imageUrl: photo('ld-1') },
+          { id: nanoid(6), date: s('March', 'Tháng 3'), title: s('The first flight', 'Chuyến bay đầu tiên'), text: s('Three days in London, and I missed my flight home on purpose.', 'Ba ngày ở Hà Nội, và anh cố tình lỡ chuyến bay về.'), imageUrl: photo('ld-2') },
+          { id: nanoid(6), date: s('June', 'Tháng 6'), title: s('Summer in Barcelona', 'Mùa hè Sài Gòn'), text: s('Rain every afternoon, and we didn’t mind.', 'Chiều nào cũng mưa, mà hai đứa chẳng ai phàn nàn.') },
+          { id: nanoid(6), date: s('September', 'Tháng 9'), title: s('Halfway, in Biarritz', 'Gặp nhau ở Đà Nẵng'), text: s('We met in the middle, by the sea.', 'Mỗi người đi một nửa đường, gặp nhau bên biển.'), imageUrl: photo('ld-1') },
           { id: nanoid(6), date: s('Christmas', 'Giáng sinh'), title: s('Next stop: you', 'Điểm đến tiếp theo: em'), text: s('Ticket booked. ✈', 'Vé đã đặt rồi. ✈') },
         ] } },
-        { name: 'event', data: { name: s('I land in Saigon', 'Anh hạ cánh ở Sài Gòn'), date: '2026-12-24', startTime: '21:30', venue: s('Tan Son Nhat Airport, Domestic arrivals', 'Sân bay Tân Sơn Nhất, ga quốc nội'), address: s('Tan Son Nhat International Airport, Tan Binh, HCMC', 'Sân bay Tân Sơn Nhất, Tân Bình, TP.HCM'), note: s('Flight VN 227. Wait for me by gate 3.', 'Chuyến VN 227. Đợi anh ở cửa số 3 nhé.') } },
+        { name: 'event', data: { name: s('I land in Barcelona', 'Anh hạ cánh ở Sài Gòn'), date: '2026-12-24', startTime: '21:30', venue: s('Barcelona Airport, Terminal 1 arrivals', 'Sân bay Tân Sơn Nhất, ga quốc nội'), address: s('Barcelona–El Prat Airport, Terminal 1', 'Sân bay Tân Sơn Nhất, Tân Bình, TP.HCM'), note: s('Flight BA 227. Wait for me by gate 3.', 'Chuyến VN 227. Đợi anh ở cửa số 3 nhé.') } },
         { name: 'image-album', data: { title: s('Our last trip', 'Chuyến đi gần nhất'), images: album('love-2', 'love-7', 'love-4', 'love-cover'), layout: 'grid' } },
       ] as Blocks),
       room: giftRoom('#1a2050', '#3b3f6b', '#b9a7ff', s('See you soon', 'Sắp gặp rồi'), ['ld-avatar', 'ld-2', 'ld-1'], 'night', 'romantic-date'),
@@ -388,7 +388,7 @@ const LOVE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-heart-handshake',
     preview: { bg: '#FFF1E6', accent: '#FF7A59' },
     build: () => ({
-      title: s('I’m sorry, Vy 🥺', 'Anh xin lỗi, Vy 🥺'),
+      title: s('I’m sorry, Zoe 🥺', 'Anh xin lỗi, Vy 🥺'),
       bio: s('I was wrong. Here’s my whole apology, with pictures.', 'Anh sai rồi. Đây là lời xin lỗi đầy đủ, có cả hình minh hoạ.'),
       avatarUrl: photo('sorry-avatar'),
       themeConfig: {
@@ -401,7 +401,7 @@ const LOVE_TEMPLATES: PageTemplate[] = [
         music: { trackId: 'cozy-love-lofi' },
       },
       blocks: withIndex([
-        { name: 'letter', data: { to: s('Vy', 'Vy'), body: s('I shouldn’t have raised my voice, and I shouldn’t have gone quiet after.\nYou were right to be upset. I’m not making excuses, I’m making it right.', 'Anh không nên lớn tiếng, càng không nên im lặng sau đó.\nEm giận là đúng. Anh không biện minh đâu, anh sẽ sửa.'), from: s('Your (very sorry) Khoa', 'Khoa (biết lỗi rồi) của em'), sealed: true, paper: 'blush' } },
+        { name: 'letter', data: { to: s('Zoe', 'Vy'), body: s('I shouldn’t have raised my voice, and I shouldn’t have gone quiet after.\nYou were right to be upset. I’m not making excuses, I’m making it right.', 'Anh không nên lớn tiếng, càng không nên im lặng sau đó.\nEm giận là đúng. Anh không biện minh đâu, anh sẽ sửa.'), from: s('Your (very sorry) Kevin', 'Khoa (biết lỗi rồi) của em'), sealed: true, paper: 'blush' } },
         { name: 'timeline', data: { title: s('What I promise', 'Anh hứa'), items: [
           { id: nanoid(6), date: '01', title: s('Listen first', 'Nghe em nói hết'), text: s('Before I answer, and without checking my phone.', 'Trước khi trả lời, và không cầm điện thoại.') },
           { id: nanoid(6), date: '02', title: s('Never go to sleep angry', 'Không giận qua đêm'), text: s('We talk it out, even if it takes a while.', 'Nói chuyện cho xong, lâu mấy cũng được.') },
@@ -426,7 +426,7 @@ const INVITE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-heart',
     preview: { bg: '#7E1016', accent: '#E9C46A' },
     build: () => ({
-      title: s('Thu Trang ❤ Đức Anh', 'Thu Trang ❤ Đức Anh'),
+      title: s('Emma ❤ James', 'Thu Trang ❤ Đức Anh'),
       bio: s('Together with our families, we invite you to our wedding.', 'Trân trọng kính mời bạn đến dự lễ thành hôn của chúng mình.'),
       avatarUrl: photo('vn-wedding-avatar'),
       themeConfig: {
@@ -439,11 +439,11 @@ const INVITE_TEMPLATES: PageTemplate[] = [
         music: { trackId: 'romantic-piano' },
       },
       blocks: withIndex([
-        { name: 'letter', data: { to: s('our dear guest', 'quý khách'), body: s('Our families are delighted to announce the marriage of our children, Thu Trang and Đức Anh.\nWe would be honoured to have you with us to share this happy day.', 'Hai gia đình chúng tôi trân trọng báo tin vui lễ thành hôn của con chúng tôi: Thu Trang và Đức Anh.\nSự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi.'), from: s('Thu Trang & Đức Anh', 'Thu Trang & Đức Anh'), sealed: true, paper: 'cream', personal: true } },
-        { name: 'text', data: { title: s('Our families', 'Hai gia đình'), content: s('The bride’s family\nMr Nguyễn Văn Hùng · Mrs Trần Thị Lan\nHanoi\n\nThe groom’s family\nMr Lê Minh Tuấn · Mrs Phạm Thu Hà\nNam Định', 'Nhà gái\nÔng Nguyễn Văn Hùng · Bà Trần Thị Lan\nHà Nội\n\nNhà trai\nÔng Lê Minh Tuấn · Bà Phạm Thu Hà\nNam Định'), align: 'center', style: 'card' } },
+        { name: 'letter', data: { to: s('our dear guest', 'quý khách'), body: s('Our families are delighted to announce the marriage of our children, Emma and James.\nWe would be honoured to have you with us to share this happy day.', 'Hai gia đình chúng tôi trân trọng báo tin vui lễ thành hôn của con chúng tôi: Thu Trang và Đức Anh.\nSự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi.'), from: s('Emma & James', 'Thu Trang & Đức Anh'), sealed: true, paper: 'cream', personal: true } },
+        { name: 'text', data: { title: s('Our families', 'Hai gia đình'), content: s('The bride’s family\nMr Robert Hughes · Mrs Linda Hughes\nBoston\n\nThe groom’s family\nMr Thomas Carter · Mrs Helen Carter\nPortland', 'Nhà gái\nÔng Nguyễn Văn Hùng · Bà Trần Thị Lan\nHà Nội\n\nNhà trai\nÔng Lê Minh Tuấn · Bà Phạm Thu Hà\nNam Định'), align: 'center', style: 'card' } },
         { name: 'birthday-countdown', data: { birthDate: '2026-12-20', theme: 'card', showAge: false, label: s('Our wedding day in', 'Còn bao lâu đến ngày vui'), mode: 'until', repeat: false } },
-        { name: 'event', data: { name: s('Engagement ceremony', 'Lễ Vu Quy'), date: '2026-12-20', startTime: '08:00', venue: s('The bride’s home', 'Tư gia nhà gái'), address: s('25 Hang Bac Street, Hoan Kiem, Hanoi', '25 Hàng Bạc, Hoàn Kiếm, Hà Nội') } },
-        { name: 'event', data: { name: s('Wedding party', 'Tiệc cưới'), date: '2026-12-20', startTime: '11:00', endTime: '14:00', venue: s('Golden Lotus Restaurant, Hall A', 'Nhà hàng Sen Vàng, sảnh A'), address: s('88 Tran Hung Dao, Hoan Kiem, Hanoi', '88 Trần Hưng Đạo, Hoàn Kiếm, Hà Nội'), note: s('Guests are welcomed from 10:30.', 'Đón khách từ 10 giờ 30.') } },
+        { name: 'event', data: { name: s('Engagement ceremony', 'Lễ Vu Quy'), date: '2026-12-20', startTime: '08:00', venue: s('The bride’s home', 'Tư gia nhà gái'), address: s('25 Silver Street, Old Town', '25 Hàng Bạc, Hoàn Kiếm, Hà Nội') } },
+        { name: 'event', data: { name: s('Wedding party', 'Tiệc cưới'), date: '2026-12-20', startTime: '11:00', endTime: '14:00', venue: s('Golden Lotus Restaurant, Hall A', 'Nhà hàng Sen Vàng, sảnh A'), address: s('88 Harbour Road, Old Town', '88 Trần Hưng Đạo, Hoàn Kiếm, Hà Nội'), note: s('Guests are welcomed from 10:30.', 'Đón khách từ 10 giờ 30.') } },
         { name: 'image-album', data: { title: s('Our wedding photos', 'Album ảnh cưới'), images: album('vn-wedding-1', 'vn-wedding-2', 'vn-wedding-3', 'vn-wedding-4'), layout: 'grid' } },
         { name: 'form', data: { title: s('Will you join us?', 'Bạn sẽ đến chung vui chứ?'), kind: 'rsvp', fields: RSVP_FIELDS, submitLabel: s('Send my reply', 'Gửi xác nhận') } },
         { name: 'vietqr', data: {} },
@@ -460,7 +460,7 @@ const INVITE_TEMPLATES: PageTemplate[] = [
     preview: { bg: '#EEF1EA', accent: '#5F7F63' },
     build: () => ({
       title: s('Chloe & Daniel', 'Chloe & Daniel'),
-      bio: s('Saturday, 9 January 2027 · The Olive Garden, Da Lat', 'Thứ Bảy, 09.01.2027 · Vườn Ô Liu, Đà Lạt'),
+      bio: s('Saturday, 9 January 2027 · The Olive Garden, Sonoma', 'Thứ Bảy, 09.01.2027 · Vườn Ô Liu, Đà Lạt'),
       avatarUrl: photo('garden-avatar'),
       themeConfig: {
         ...look({
@@ -472,8 +472,8 @@ const INVITE_TEMPLATES: PageTemplate[] = [
       },
       blocks: withIndex([
         { name: 'letter', data: { to: s('our dear friend', 'bạn thân mến'), body: s('We’re getting married under the olive trees, and we’d love you to be there. Expect flowers, a long table, good wine and dancing until late.', 'Chúng mình sẽ cưới dưới hàng cây ô liu, và rất mong có bạn ở đó. Sẽ có hoa, một bàn tiệc dài, rượu ngon và nhảy đến khuya.'), from: s('Chloe & Daniel', 'Chloe & Daniel'), sealed: true, paper: 'cream', personal: true } },
-        { name: 'event', data: { name: s('Ceremony', 'Lễ cưới'), date: '2027-01-09', startTime: '16:00', endTime: '17:00', venue: s('The Olive Garden', 'Vườn Ô Liu'), address: s('12 Hoa Hong Street, Ward 4, Da Lat', '12 Hoa Hồng, Phường 4, Đà Lạt'), dressCode: s('Garden formal, soft colours', 'Lịch sự, tông màu nhẹ') } },
-        { name: 'event', data: { name: s('Dinner & dancing', 'Tiệc tối & khiêu vũ'), date: '2027-01-09', startTime: '18:00', endTime: '22:30', venue: s('The Glasshouse', 'Nhà kính'), address: s('12 Hoa Hong Street, Ward 4, Da Lat', '12 Hoa Hồng, Phường 4, Đà Lạt'), note: s('Da Lat gets cold at night: bring a jacket.', 'Đà Lạt về đêm khá lạnh, bạn mang theo áo khoác nhé.') } },
+        { name: 'event', data: { name: s('Ceremony', 'Lễ cưới'), date: '2027-01-09', startTime: '16:00', endTime: '17:00', venue: s('The Olive Garden', 'Vườn Ô Liu'), address: s('12 Rose Lane, Sonoma', '12 Hoa Hồng, Phường 4, Đà Lạt'), dressCode: s('Garden formal, soft colours', 'Lịch sự, tông màu nhẹ') } },
+        { name: 'event', data: { name: s('Dinner & dancing', 'Tiệc tối & khiêu vũ'), date: '2027-01-09', startTime: '18:00', endTime: '22:30', venue: s('The Glasshouse', 'Nhà kính'), address: s('12 Rose Lane, Sonoma', '12 Hoa Hồng, Phường 4, Đà Lạt'), note: s('Sonoma gets cold at night: bring a jacket.', 'Đà Lạt về đêm khá lạnh, bạn mang theo áo khoác nhé.') } },
         { name: 'timeline', data: { title: s('How we got here', 'Hành trình của chúng mình'), items: [
           { id: nanoid(6), date: '2019', title: s('A rainy bookshop', 'Hiệu sách ngày mưa'), text: s('Same book, same shelf, same moment.', 'Cùng một cuốn sách, cùng một kệ, cùng một lúc.') },
           { id: nanoid(6), date: '2023', title: s('Moving in', 'Về chung nhà'), text: s('Two cats, three plants, one tiny flat.', 'Hai con mèo, ba chậu cây, một căn hộ bé xíu.') },
@@ -494,7 +494,7 @@ const INVITE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-cake',
     preview: { bg: '#FFF6D8', accent: '#3FA7D6' },
     build: () => ({
-      title: s('Bông is turning one! 🎈', 'Bé Bông tròn 1 tuổi! 🎈'),
+      title: s('Poppy is turning one! 🎈', 'Bé Bông tròn 1 tuổi! 🎈'),
       bio: s('Come and celebrate with cake, balloons and lots of giggles.', 'Mời cô chú, anh chị đến chung vui cùng bé: bánh kem, bóng bay và thật nhiều tiếng cười.'),
       avatarUrl: photo('kids-avatar'),
       themeConfig: {
@@ -508,14 +508,14 @@ const INVITE_TEMPLATES: PageTemplate[] = [
       },
       blocks: withIndex([
         { name: 'birthday-countdown', data: { birthDate: '2026-12-06', theme: 'party', showAge: false, label: s('Party starts in', 'Còn bao lâu đến tiệc'), mode: 'until', repeat: false } },
-        { name: 'event', data: { name: s('Bông’s first birthday', 'Sinh nhật đầu tiên của Bông'), date: '2026-12-06', startTime: '10:00', endTime: '13:00', venue: s('Sunny Kids Café', 'Sunny Kids Café'), address: s('45 Nguyen Van Huong, Thao Dien, Thu Duc', '45 Nguyễn Văn Hưởng, Thảo Điền, Thủ Đức'), note: s('There’s a play area, so bring socks for the little ones.', 'Có khu vui chơi, các bé nhớ mang tất nhé.') } },
+        { name: 'event', data: { name: s('Poppy’s first birthday', 'Sinh nhật đầu tiên của Bông'), date: '2026-12-06', startTime: '10:00', endTime: '13:00', venue: s('Sunny Kids Café', 'Sunny Kids Café'), address: s('45 Park Avenue, Greenfield', '45 Nguyễn Văn Hưởng, Thảo Điền, Thủ Đức'), note: s('There’s a play area, so bring socks for the little ones.', 'Có khu vui chơi, các bé nhớ mang tất nhé.') } },
         { name: 'timeline', data: { title: s('The plan', 'Chương trình'), items: [
           { id: nanoid(6), date: '10:00', title: s('Welcome & games', 'Đón khách & trò chơi') },
           { id: nanoid(6), date: '10:45', title: s('The first-birthday pick', 'Bé bốc thôi nôi'), text: s('Will it be the pen, the book or the stethoscope?', 'Bé sẽ chọn bút, sách hay ống nghe?') },
           { id: nanoid(6), date: '11:15', title: s('Cake & candles', 'Cắt bánh & thổi nến') },
           { id: nanoid(6), date: '11:30', title: s('Lunch', 'Ăn trưa') },
         ] } },
-        { name: 'image-album', data: { title: s('One year of Bông', 'Một năm của Bông'), images: album('kids-1', 'kids-2', 'birthday-2'), layout: 'grid' } },
+        { name: 'image-album', data: { title: s('One year of Poppy', 'Một năm của Bông'), images: album('kids-1', 'kids-2', 'birthday-2'), layout: 'grid' } },
         { name: 'form', data: { title: s('Will you come?', 'Gia đình bạn sẽ đến chứ?'), kind: 'rsvp', fields: RSVP_FIELDS, submitLabel: s('We’ll be there', 'Gửi xác nhận') } },
       ] as Blocks),
       room: giftRoom('#fff6d8', '#e8c4a0', '#3fa7d6', s('Happy 1st!', 'Mừng 1 tuổi!'), ['kids-avatar', 'kids-1', 'kids-2'], 'day', 'happy-birthday'),
@@ -529,7 +529,7 @@ const INVITE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-store',
     preview: { bg: '#121212', accent: '#D4AF37' },
     build: () => ({
-      title: s('Mộc Coffee · Grand opening', 'Mộc Coffee · Khai trương'),
+      title: s('Oak Coffee · Grand opening', 'Mộc Coffee · Khai trương'),
       bio: s('Our doors open on Saturday 28 November. Come for the first cup on us.', 'Thứ Bảy 28/11, Mộc chính thức mở cửa. Ghé uống ly đầu tiên, Mộc mời.'),
       avatarUrl: photo('cafe-avatar'),
       themeConfig: {
@@ -541,7 +541,7 @@ const INVITE_TEMPLATES: PageTemplate[] = [
         music: { trackId: 'party-celebration' },
       },
       blocks: withIndex([
-        { name: 'event', data: { name: s('Grand opening', 'Lễ khai trương'), date: '2026-11-28', startTime: '08:00', endTime: '21:00', venue: 'Mộc Coffee', address: s('120 Le Loi, Ben Thanh, District 1, HCMC', '120 Lê Lợi, Bến Thành, Quận 1, TP.HCM'), note: s('Ribbon cutting at 8:30 with a lion dance.', 'Cắt băng lúc 8 giờ 30, có múa lân.') } },
+        { name: 'event', data: { name: s('Grand opening', 'Lễ khai trương'), date: '2026-11-28', startTime: '08:00', endTime: '21:00', venue: s('Oak Coffee', 'Mộc Coffee'), address: s('120 Market Street, City Centre', '120 Lê Lợi, Bến Thành, Quận 1, TP.HCM'), note: s('Ribbon cutting at 8:30 with a lion dance.', 'Cắt băng lúc 8 giờ 30, có múa lân.') } },
         { name: 'text', data: { title: s('Opening offers', 'Ưu đãi khai trương'), content: s('☕ Your first drink is free, all day\n🎁 30% off every drink until 5 December\n🍪 A tote bag for the first 100 guests', '☕ Ly đầu tiên miễn phí, cả ngày\n🎁 Giảm 30% mọi đồ uống đến hết 5/12\n🍪 Tặng túi vải cho 100 khách đầu tiên'), align: 'center', style: 'card' } },
         { name: 'timeline', data: { title: s('Programme', 'Chương trình'), items: [
           { id: nanoid(6), date: '08:00', title: s('Doors open', 'Mở cửa đón khách') },
@@ -551,7 +551,7 @@ const INVITE_TEMPLATES: PageTemplate[] = [
         ] } },
         { name: 'image-album', data: { title: s('A first look', 'Không gian quán'), images: album('cafe-1', 'cafe-2', 'cafe-3', 'cafe-4'), layout: 'grid' } },
         { name: 'form', data: { title: s('Let us know you’re coming', 'Báo trước để Mộc giữ chỗ'), kind: 'rsvp', fields: RSVP_FIELDS, submitLabel: s('I’ll come', 'Tôi sẽ đến') } },
-        { name: 'contact', data: { title: s('Find us', 'Đường đến quán'), address: s('120 Le Loi, Ben Thanh, District 1, HCMC', '120 Lê Lợi, Bến Thành, Quận 1, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
+        { name: 'contact', data: { title: s('Find us', 'Đường đến quán'), address: s('120 Market Street, City Centre', '120 Lê Lợi, Bến Thành, Quận 1, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
         { name: 'social', data: { links: social('facebook', 'instagram', 'tiktok', 'grabfood', 'googlemaps') } },
       ] as Blocks),
       room: loungeRoom('#1c1c1c', '#5b4636', '#d4af37', s('Grand opening', 'Khai trương')),
@@ -578,14 +578,14 @@ const INVITE_TEMPLATES: PageTemplate[] = [
         music: { trackId: 'party-celebration' },
       },
       blocks: withIndex([
-        { name: 'letter', data: { to: s('our team', 'cả nhà'), body: s('This year we shipped more, served more customers and laughed more than ever. None of it happens without you.\nJoin us for one evening of good food, awards and a lucky draw before we all go home for Tết.', 'Năm nay chúng ta làm được nhiều hơn, phục vụ nhiều khách hơn và cười nhiều hơn bao giờ hết. Không có ai trong số các bạn thì không có điều đó.\nHãy cùng nhau một buổi tối thật vui: tiệc ngon, vinh danh và bốc thăm may mắn trước khi ai cũng về quê ăn Tết.'), from: s('The board of directors', 'Ban Giám đốc'), sealed: true, paper: 'night', personal: true } },
+        { name: 'letter', data: { to: s('our team', 'cả nhà'), body: s('This year we shipped more, served more customers and laughed more than ever. None of it happens without you.\nJoin us for one evening of good food, awards and a lucky draw before we all head home for the holidays.', 'Năm nay chúng ta làm được nhiều hơn, phục vụ nhiều khách hơn và cười nhiều hơn bao giờ hết. Không có ai trong số các bạn thì không có điều đó.\nHãy cùng nhau một buổi tối thật vui: tiệc ngon, vinh danh và bốc thăm may mắn trước khi ai cũng về quê ăn Tết.'), from: s('The board of directors', 'Ban Giám đốc'), sealed: true, paper: 'night', personal: true } },
         { name: 'birthday-countdown', data: { birthDate: '2027-01-22', theme: 'card', showAge: false, label: s('The party starts in', 'Còn bao lâu đến tiệc'), mode: 'until', repeat: false } },
-        { name: 'event', data: { name: s('Year-end Gala', 'Tiệc Tất Niên'), date: '2027-01-22', startTime: '18:00', endTime: '22:00', venue: s('Riverside Palace, Grand Ballroom', 'Riverside Palace, sảnh Grand'), address: s('360D Ben Van Don, District 4, HCMC', '360D Bến Vân Đồn, Quận 4, TP.HCM'), dressCode: s('Black & gold', 'Đen & vàng ánh kim') } },
+        { name: 'event', data: { name: s('Year-end Gala', 'Tiệc Tất Niên'), date: '2027-01-22', startTime: '18:00', endTime: '22:00', venue: s('Riverside Palace, Grand Ballroom', 'Riverside Palace, sảnh Grand'), address: s('360 Riverside Drive, Harbour District', '360D Bến Vân Đồn, Quận 4, TP.HCM'), dressCode: s('Black & gold', 'Đen & vàng ánh kim') } },
         { name: 'timeline', data: { title: s('Tonight', 'Chương trình'), items: [
           { id: nanoid(6), date: '18:00', title: s('Check-in & photo wall', 'Check-in & chụp ảnh') },
           { id: nanoid(6), date: '18:45', title: s('Opening speech', 'Phát biểu khai mạc') },
           { id: nanoid(6), date: '19:15', title: s('Dinner & team awards', 'Tiệc tối & vinh danh tập thể') },
-          { id: nanoid(6), date: '20:30', title: s('Lucky draw', 'Bốc thăm may mắn'), text: s('First prize: a trip for two to Phu Quoc.', 'Giải nhất: chuyến du lịch Phú Quốc cho hai người.') },
+          { id: nanoid(6), date: '20:30', title: s('Lucky draw', 'Bốc thăm may mắn'), text: s('First prize: a trip for two to Bali.', 'Giải nhất: chuyến du lịch Phú Quốc cho hai người.') },
           { id: nanoid(6), date: '21:00', title: s('Music & dancing', 'Văn nghệ & giao lưu') },
         ] } },
         { name: 'form', data: { title: s('Please reply by 15 January', 'Vui lòng xác nhận trước 15/01'), kind: 'rsvp', fields: { ...RSVP_FIELDS, guests: false }, submitLabel: s('Send reply', 'Gửi xác nhận') } },
@@ -616,7 +616,7 @@ const BLOG_TEMPLATE: PageTemplate = {
     }),
     blocks: withIndex([
       { name: 'text', data: { title: s('Hello, I\'m glad you\'re here', 'Chào bạn, rất vui vì bạn ghé'), content: s('I write about the books I read, the places I go and the small things that make a day good. New posts every week.', 'Mình viết về những cuốn sách đã đọc, những nơi đã đi và những điều nhỏ làm nên một ngày đẹp. Mỗi tuần một bài mới.'), align: 'center', style: 'plain' } },
-      { name: 'blog', data: { title: s('Latest posts', 'Bài viết mới'), count: 5, samples: [{ title: s('The books that got me through this year', 'Những cuốn sách đưa mình qua năm nay'), coverUrl: photo('personal-work-1'), minutes: 6 }, { title: s('Notes from a slow week in Da Lat', 'Ghi chép một tuần chậm ở Đà Lạt'), coverUrl: photo('personal-work-2'), minutes: 5 }, { title: s('Why I started writing again', 'Vì sao mình bắt đầu viết lại'), coverUrl: photo('personal-work-3'), minutes: 4 }] } },
+      { name: 'blog', data: { title: s('Latest posts', 'Bài viết mới'), count: 5, samples: [{ title: s('The books that got me through this year', 'Những cuốn sách đưa mình qua năm nay'), coverUrl: photo('personal-work-1'), minutes: 6 }, { title: s('Notes from a slow week in Lisbon', 'Ghi chép một tuần chậm ở Đà Lạt'), coverUrl: photo('personal-work-2'), minutes: 5 }, { title: s('Why I started writing again', 'Vì sao mình bắt đầu viết lại'), coverUrl: photo('personal-work-3'), minutes: 4 }] } },
       { name: 'form', data: { title: s('Get new posts by email', 'Nhận bài mới qua email'), description: s('One email when there’s something new. No spam, unsubscribe any time.', 'Có bài mới là nhận một email. Không spam, huỷ lúc nào cũng được.'), kind: 'subscribe', fields: { phone: false, email: true, date: false, time: false, guests: false, message: false }, submitLabel: s('Subscribe', 'Đăng ký') } },
       { name: 'social', data: { links: social('instagram', 'threads', 'facebook') } },
     ] as Blocks),
@@ -699,7 +699,7 @@ const BLOGGER_TEMPLATES: PageTemplate[] = [
         background: { type: 'solid', color: '#FFF8F0', pattern: { id: 'dots', color: '#E9C9AE' } },
       },
       blocks: withIndex([
-        { name: 'blog', data: { title: s('New recipes', 'Công thức mới'), count: 5, samples: [{ title: s('Crispy banh xeo at home, step by step', 'Bánh xèo giòn tại nhà, từng bước một'), coverUrl: photo('street-2'), minutes: 8 }, { title: s('The croissant I baked 20 times', 'Chiếc croissant mình nướng 20 lần'), coverUrl: photo('bakery-1'), minutes: 6 }, { title: s('Saigon street snacks under 30k', 'Món ăn vặt Sài Gòn dưới 30 nghìn'), coverUrl: photo('street-1'), minutes: 4 }] } },
+        { name: 'blog', data: { title: s('New recipes', 'Công thức mới'), count: 5, samples: [{ title: s('Crispy rice pancakes at home, step by step', 'Bánh xèo giòn tại nhà, từng bước một'), coverUrl: photo('street-2'), minutes: 8 }, { title: s('The croissant I baked 20 times', 'Chiếc croissant mình nướng 20 lần'), coverUrl: photo('bakery-1'), minutes: 6 }, { title: s('The best cheap street snacks in town', 'Món ăn vặt Sài Gòn dưới 30 nghìn'), coverUrl: photo('street-1'), minutes: 4 }] } },
         { name: 'image-album', data: { title: s('From my kitchen', 'Từ căn bếp của Mia'), images: album('restaurant-cover', 'nutri-1', 'bakery-3', 'street-3'), layout: 'grid' } },
         { name: 'text', data: { title: s('Cook along', 'Nấu cùng Mia'), content: s('Every Sunday a new recipe, tested three times in my small kitchen. Ask me anything in the comments.', 'Mỗi Chủ nhật một công thức mới, đã thử ba lần trong căn bếp nhỏ. Có gì thắc mắc cứ hỏi Mia nhé.'), align: 'center', style: 'plain' } },
         { name: 'form', data: { title: s('Get new posts by email', 'Nhận bài mới qua email'), description: s('One email when there’s something new. No spam, unsubscribe any time.', 'Có bài mới là nhận một email. Không spam, huỷ lúc nào cũng được.'), kind: 'subscribe', fields: { phone: false, email: true, date: false, time: false, guests: false, message: false }, submitLabel: s('Subscribe', 'Đăng ký') } },
@@ -905,7 +905,7 @@ const BLOGGER_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-camera', preview: { bg: '#0F0F10', accent: '#F59E0B' },
     build: () => ({
       title: s('Streets & Film', 'Phố & Phim'),
-      bio: s('Film photos and short stories from the streets of Saigon and Hanoi.', 'Ảnh phim và những câu chuyện ngắn từ phố Sài Gòn, Hà Nội.'),
+      bio: s('Film photos and short stories from the streets of the city.', 'Ảnh phim và những câu chuyện ngắn từ phố Sài Gòn, Hà Nội.'),
       avatarUrl: photo('blog-diary-avatar'),
       themeConfig: {
         ...look({
@@ -918,7 +918,7 @@ const BLOGGER_TEMPLATES: PageTemplate[] = [
       },
       blocks: withIndex([
         { name: 'image-album', data: { images: album('street-cover', 'street-1', 'bar-2'), layout: 'grid' } },
-        { name: 'blog', data: { title: s('Stories', 'Câu chuyện'), count: 5, samples: [{ title: s('A rainy night on Bui Vien, on film', 'Một đêm mưa ở Bùi Viện, chụp phim'), coverUrl: photo('blog-diary-2'), minutes: 4 }, { title: s("The motorbikes of Hanoi's Old Quarter", 'Những chiếc xe máy phố cổ Hà Nội'), coverUrl: photo('blog-diary-1'), minutes: 5 }, { title: s('Plastic stools and late-night conversations', 'Ghế nhựa và những câu chuyện đêm khuya'), coverUrl: photo('blog-diary-3'), minutes: 4 }] } },
+        { name: 'blog', data: { title: s('Stories', 'Câu chuyện'), count: 5, samples: [{ title: s('A rainy night downtown, on film', 'Một đêm mưa ở Bùi Viện, chụp phim'), coverUrl: photo('blog-diary-2'), minutes: 4 }, { title: s('The motorbikes of the old town', 'Những chiếc xe máy phố cổ Hà Nội'), coverUrl: photo('blog-diary-1'), minutes: 5 }, { title: s('Plastic stools and late-night conversations', 'Ghế nhựa và những câu chuyện đêm khuya'), coverUrl: photo('blog-diary-3'), minutes: 4 }] } },
         { name: 'links', data: { items: links([s('Prints for sale', 'Bán ảnh in'), ''], [s('Photo walks', 'Dạo phố chụp ảnh'), '']) } },
         { name: 'form', data: { title: s('Get new posts by email', 'Nhận bài mới qua email'), description: s('One email when there’s something new. No spam, unsubscribe any time.', 'Có bài mới là nhận một email. Không spam, huỷ lúc nào cũng được.'), kind: 'subscribe', fields: { phone: false, email: true, date: false, time: false, guests: false, message: false }, submitLabel: s('Subscribe', 'Đăng ký') } },
         { name: 'social', data: { links: social('instagram', 'threads') } },
@@ -981,8 +981,8 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-flower-2',
     preview: { bg: '#EEF1EA', accent: '#6B7F65' },
     build: () => ({
-      title: s('Lá Spa · Massage & Facial', 'Lá Spa · Massage & Chăm sóc da'),
-      bio: s('A quiet place to slow down in District 3. Massage, facials and body care.', 'Góc yên tĩnh giữa Quận 3 để chậm lại. Massage, chăm sóc da mặt và cơ thể.'),
+      title: s('Leaf Spa · Massage & Facial', 'Lá Spa · Massage & Chăm sóc da'),
+      bio: s('A quiet place to slow down in the city centre. Massage, facials and body care.', 'Góc yên tĩnh giữa Quận 3 để chậm lại. Massage, chăm sóc da mặt và cơ thể.'),
       avatarUrl: photo('spa-avatar'),
       themeConfig: look({
         bg: '#EEF1EA', text: '#2F3A2F', accent: '#6B7F65', onAccent: '#FFFFFF', surface: '#F8F9F5', radius: 20,
@@ -1002,18 +1002,18 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
             [s('Couple’s retreat', 'Liệu trình cho hai người'), '1,100,000', s('Two 90-minute massages side by side, with tea and fruit', 'Hai suất massage 90 phút cùng phòng, kèm trà và trái cây'), s('For two', 'Cho cặp đôi')],
           ] },
         ]), 'spa-1', 'spa-2', 'spa-3', 'skin-1', 'skin-4') } },
-        { name: 'form', data: { title: s('Book a treatment', 'Đặt lịch'), description: s('Pick a treatment and a time; we confirm on Zalo within 15 minutes.', 'Chọn liệu trình và giờ, spa xác nhận qua Zalo trong 15 phút.'), kind: 'booking', fields: booking(true, true, true) } },
+        { name: 'form', data: { title: s('Book a treatment', 'Đặt lịch'), description: s('Pick a treatment and a time; we confirm on WhatsApp within 15 minutes.', 'Chọn liệu trình và giờ, spa xác nhận qua Zalo trong 15 phút.'), kind: 'booking', fields: booking(true, true, true) } },
         { name: 'products', data: { title: s('Gift a treatment', 'Tặng một liệu trình'), layout: 'list', ordering: true, askAddress: false, payment: 'cod', items: [
           product(s('Gift card · Aroma massage', 'Thẻ quà · Massage tinh dầu'), 450000, 'letters-1', { description: s('Valid for 6 months, picked up at the spa in a gift box', 'Hạn dùng 6 tháng, nhận tại spa kèm hộp quà'), tag: s('Gift idea', 'Ý tưởng quà tặng') }),
         ] } },
         faq(s('Good to know', 'Cần biết trước khi đến'), s('🛵 Free motorbike parking in front; cars at the building next door.\n⏰ Arrive 10 minutes early for tea and a short consultation.\n🔁 Need to move your booking? Tell us 2 hours ahead, no charge.\n🌸 Pregnant guests: ask for our gentle prenatal massage.', '🛵 Giữ xe máy miễn phí trước cửa, ô tô gửi toà nhà bên cạnh.\n⏰ Đến sớm 10 phút để uống trà và được tư vấn.\n🔁 Cần đổi lịch? Báo trước 2 tiếng, không mất phí.\n🌸 Mẹ bầu vui lòng báo để spa chuẩn bị liệu trình nhẹ nhàng.')),
         { name: 'hours', data: { title: s('Opening hours', 'Giờ mở cửa'), days: hours('09:00', '21:00'), note: s('Last booking one hour before closing.', 'Nhận khách cuối trước giờ đóng cửa một tiếng.') } },
         { name: 'testimonials', data: { title: s('From our guests', 'Khách nói gì'), items: reviews(
-          [s('The calmest hour of my month. Lovely staff.', 'Một tiếng thư thái nhất trong tháng. Nhân viên rất dễ thương.'), 'Thảo N.', s('Sample review', 'Đánh giá mẫu')],
+          [s('The calmest hour of my month. Lovely staff.', 'Một tiếng thư thái nhất trong tháng. Nhân viên rất dễ thương.'), s('Thea N.', 'Thảo N.'), s('Sample review', 'Đánh giá mẫu')],
           [s('Best hot stone massage in town.', 'Massage đá nóng ngon nhất thành phố.'), 'Anna L.'],
-          [s('Booked for my mum’s birthday, she loved the gift box.', 'Đặt tặng mẹ dịp sinh nhật, mẹ rất thích hộp quà.'), 'Minh Q.', s('Bought a gift card', 'Mua thẻ quà tặng')],
+          [s('Booked for my mum’s birthday, she loved the gift box.', 'Đặt tặng mẹ dịp sinh nhật, mẹ rất thích hộp quà.'), s('Megan Q.', 'Minh Q.'), s('Bought a gift card', 'Mua thẻ quà tặng')],
         ) } },
-        { name: 'contact', data: { title: s('Visit the spa', 'Ghé spa'), address: s('56 Tran Quoc Thao, District 3, HCMC', '56 Trần Quốc Thảo, Quận 3, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
+        { name: 'contact', data: { title: s('Visit the spa', 'Ghé spa'), address: s('56 Willow Street, City Centre', '56 Trần Quốc Thảo, Quận 3, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
         { name: 'social', data: { links: social('facebook', 'instagram', 'zalo', 'googlemaps') } },
       ] as Blocks),
       room: loungeRoom('#e3e8dc', '#c9b79c', '#6b7f65', s('Book a treatment', 'Đặt lịch')),
@@ -1027,8 +1027,8 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-sparkles',
     preview: { bg: '#FFE4F1', accent: '#EC4899' },
     build: () => ({
-      title: s('Mây Nail Studio', 'Mây Nail Studio'),
-      bio: s('Gel, nail art and pedicure in Phu Nhuan. Sterilised tools, new designs every week.', 'Sơn gel, vẽ móng và chăm sóc chân ở Phú Nhuận. Dụng cụ tiệt trùng, mẫu mới mỗi tuần.'),
+      title: s('Cloud Nail Studio', 'Mây Nail Studio'),
+      bio: s('Gel, nail art and pedicure in Midtown. Sterilised tools, new designs every week.', 'Sơn gel, vẽ móng và chăm sóc chân ở Phú Nhuận. Dụng cụ tiệt trùng, mẫu mới mỗi tuần.'),
       avatarUrl: photo('nail-avatar'),
       themeConfig: look({
         bg: '#FFE9F3', text: '#5B1340', accent: '#EC4899', onAccent: '#FFFFFF', surface: '#FFFFFF', radius: 999,
@@ -1052,14 +1052,14 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
           ] },
         ]) } },
         { name: 'image-album', data: { title: s('Recent designs', 'Mẫu mới làm'), images: album('nail-1', 'nail-2', 'nail-3'), layout: 'grid' } },
-        { name: 'form', data: { title: s('Book a seat', 'Đặt lịch làm móng'), description: s('Pick your service; send a photo of the design you like on Zalo.', 'Chọn dịch vụ, gửi ảnh mẫu bạn thích qua Zalo nhé.'), kind: 'booking', fields: booking() } },
+        { name: 'form', data: { title: s('Book a seat', 'Đặt lịch làm móng'), description: s('Pick your service; send a photo of the design you like on WhatsApp.', 'Chọn dịch vụ, gửi ảnh mẫu bạn thích qua Zalo nhé.'), kind: 'booking', fields: booking() } },
         faq(s('Before you come', 'Trước khi đến tiệm'), s('✨ Every tool is sterilised; files and buffers are single-use.\n💅 Removing old gel from another salon: 30,000.\n🕒 Gel with art takes about 75 minutes.\n🎁 Your 6th visit gets free nail art.', '✨ Dụng cụ tiệt trùng, dũa và phao dùng một lần.\n💅 Phá gel cũ từ tiệm khác: 30.000.\n🕒 Sơn gel kèm vẽ mất khoảng 75 phút.\n🎁 Lần thứ 6 được tặng vẽ móng.')),
         { name: 'testimonials', data: { title: s('Happy hands', 'Khách khen'), items: reviews(
-          [s('My gel lasted almost four weeks. The cat-eye is gorgeous.', 'Sơn gel giữ gần bốn tuần, màu mắt mèo đẹp mê.'), 'Linh T.', s('Sample review', 'Đánh giá mẫu')],
-          [s('Clean, quiet and they never rush you.', 'Sạch, yên tĩnh và không bao giờ làm vội.'), 'Hà P.'],
+          [s('My gel lasted almost four weeks. The cat-eye is gorgeous.', 'Sơn gel giữ gần bốn tuần, màu mắt mèo đẹp mê.'), s('Lauren T.', 'Linh T.'), s('Sample review', 'Đánh giá mẫu')],
+          [s('Clean, quiet and they never rush you.', 'Sạch, yên tĩnh và không bao giờ làm vội.'), s('Holly P.', 'Hà P.')],
         ) } },
         { name: 'hours', data: { title: s('Opening hours', 'Giờ mở cửa'), days: hours('09:00', '20:30') } },
-        { name: 'contact', data: { address: s('112 Phan Xich Long, Phu Nhuan, HCMC', '112 Phan Xích Long, Phú Nhuận, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
+        { name: 'contact', data: { address: s('112 Bloom Street, Midtown', '112 Phan Xích Long, Phú Nhuận, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
         { name: 'social', data: { links: social('instagram', 'tiktok', 'facebook', 'zalo', 'googlemaps') } },
       ] as Blocks),
       room: shopRoom('#ffd6e8', '#e8c4a0', '#ec4899', s('See our designs', 'Xem mẫu móng')),
@@ -1074,7 +1074,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
     preview: { bg: '#18181B', accent: '#D4A373' },
     build: () => ({
       title: s('Old Town Barber', 'Old Town Barber'),
-      bio: s('Classic cuts, fades and hot-towel shaves in Hanoi’s Old Quarter. Book to skip the queue.', 'Cắt cổ điển, fade và cạo mặt khăn nóng giữa Phố Cổ Hà Nội. Đặt lịch để khỏi chờ.'),
+      bio: s('Classic cuts, fades and hot-towel shaves in the Old Town. Book to skip the queue.', 'Cắt cổ điển, fade và cạo mặt khăn nóng giữa Phố Cổ Hà Nội. Đặt lịch để khỏi chờ.'),
       avatarUrl: photo('hair-avatar'),
       themeConfig: look({
         bg: '#18181B', text: '#F4F4F5', accent: '#D4A373', onAccent: '#18181B', surface: '#27272A', border: '#3F3F46', radius: 6,
@@ -1101,11 +1101,11 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
         { name: 'form', data: { title: s('Book a chair', 'Đặt lịch'), description: s('Choose your service and barber time; we hold your chair for 10 minutes.', 'Chọn dịch vụ và giờ, ghế được giữ cho bạn 10 phút.'), kind: 'booking', fields: booking() } },
         faq(s('House rules', 'Lưu ý nhỏ'), s('🪒 Walk-ins welcome, but bookings go first.\n🍺 A free cold drink with every cut.\n🛵 Park your bike in the alley, we’ll watch it.\n💳 Cash, bank transfer or card.', '🪒 Khách vãng lai vẫn được phục vụ, khách đặt lịch được ưu tiên.\n🍺 Tặng một lon nước mát mỗi lần cắt.\n🛵 Gửi xe trong hẻm, tiệm trông giúp.\n💳 Nhận tiền mặt, chuyển khoản hoặc thẻ.')),
         { name: 'testimonials', data: { title: s('From the chair', 'Khách nói gì'), items: reviews(
-          [s('Best fade I’ve had in Hanoi, and the hot towel is pure bliss.', 'Kiểu fade đẹp nhất mình từng cắt ở Hà Nội, khăn nóng phê thật sự.'), 'Đức A.', s('Sample review', 'Đánh giá mẫu')],
+          [s('Best fade I’ve had in this city, and the hot towel is pure bliss.', 'Kiểu fade đẹp nhất mình từng cắt ở Hà Nội, khăn nóng phê thật sự.'), s('Drew A.', 'Đức A.'), s('Sample review', 'Đánh giá mẫu')],
           [s('Brought my son too. Patient and quick.', 'Dẫn cả con trai đi cắt, thợ kiên nhẫn và nhanh.'), 'Tom R.'],
         ) } },
         { name: 'hours', data: { title: s('Opening hours', 'Giờ mở cửa'), days: hours('08:30', '20:00', [1]) } },
-        { name: 'contact', data: { address: s('27 Hang Bac, Hoan Kiem, Hanoi', '27 Hàng Bạc, Hoàn Kiếm, Hà Nội'), phone: SAMPLE_PHONE, quickBar: true } },
+        { name: 'contact', data: { address: s('27 Mill Lane, Old Town', '27 Hàng Bạc, Hoàn Kiếm, Hà Nội'), phone: SAMPLE_PHONE, quickBar: true } },
         { name: 'social', data: { links: social('instagram', 'tiktok', 'facebook', 'googlemaps') } },
       ] as Blocks),
       room: shopRoom('#2a2a30', '#5c4a3a', '#d4a373', s('Book a chair', 'Đặt lịch')),
@@ -1122,7 +1122,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
     preview: { bg: '#0B0B0F', accent: '#A3E635' },
     build: () => ({
       title: s('IronHouse Gym', 'IronHouse Gym'),
-      bio: s('Strength, cardio and coaching in Thao Dien. Your first session is free.', 'Tập tạ, cardio và huấn luyện 1 kèm 1 tại Thảo Điền. Buổi đầu miễn phí.'),
+      bio: s('Strength, cardio and coaching in Riverside. Your first session is free.', 'Tập tạ, cardio và huấn luyện 1 kèm 1 tại Thảo Điền. Buổi đầu miễn phí.'),
       avatarUrl: photo('gym-avatar'),
       themeConfig: look({
         bg: '#0B0B0F', text: '#F4F4F5', accent: '#A3E635', onAccent: '#0B0B0F', surface: '#18181B', radius: 10,
@@ -1136,19 +1136,19 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
             [s('Plus', 'Nâng cao'), '750,000', s('Gym, group classes and sauna', 'Gym, lớp nhóm và xông hơi'), s('Best value', 'Đáng tiền nhất')],
           ] },
           { name: s('Coaching', 'Huấn luyện'), items: [
-            [s('Personal training · 12 sessions', 'PT 1 kèm 1 · 12 buổi'), '3,500,000', s('Body scan, meal guide and a coach in your pocket on Zalo', 'Đo InBody, hướng dẫn ăn uống và HLV theo sát qua Zalo'), s('Results', 'Có kết quả')],
+            [s('Personal training · 12 sessions', 'PT 1 kèm 1 · 12 buổi'), '3,500,000', s('Body scan, meal guide and a coach in your pocket on WhatsApp', 'Đo InBody, hướng dẫn ăn uống và HLV theo sát qua Zalo'), s('Results', 'Có kết quả')],
           ] },
         ]), 'gym-1', 'gym-2', 'gym-3') } },
         { name: 'form', data: { title: s('Book a free trial', 'Đăng ký tập thử miễn phí'), description: s('One free session with a coach, no card needed.', 'Một buổi miễn phí có HLV kèm, không cần trả trước.'), kind: 'booking', fields: booking(true, true), submitLabel: s('Claim my trial', 'Nhận buổi tập thử') } },
-        { name: 'event', data: { name: s('Saturday bootcamp · free for everyone', 'Bootcamp thứ Bảy · miễn phí cho mọi người'), date: '2026-11-14', startTime: '07:00', endTime: '08:00', venue: s('IronHouse rooftop', 'Sân thượng IronHouse'), address: s('15 Thao Dien, Thu Duc, HCMC', '15 Thảo Điền, Thủ Đức, TP.HCM'), dressCode: s('Trainers and a water bottle', 'Giày thể thao và bình nước'), note: s('Bring a friend; both of you get a week pass.', 'Rủ một người bạn, cả hai được tặng vé tập 1 tuần.') } },
+        { name: 'event', data: { name: s('Saturday bootcamp · free for everyone', 'Bootcamp thứ Bảy · miễn phí cho mọi người'), date: '2026-11-14', startTime: '07:00', endTime: '08:00', venue: s('IronHouse rooftop', 'Sân thượng IronHouse'), address: s('15 Riverside Drive, Eastside', '15 Thảo Điền, Thủ Đức, TP.HCM'), dressCode: s('Trainers and a water bottle', 'Giày thể thao và bình nước'), note: s('Bring a friend; both of you get a week pass.', 'Rủ một người bạn, cả hai được tặng vé tập 1 tuần.') } },
         { name: 'testimonials', data: { title: s('Member results', 'Kết quả hội viên'), items: reviews(
-          [s('Lost 8 kg in four months with my coach. Never felt stronger.', 'Giảm 8 kg sau bốn tháng tập với HLV. Chưa bao giờ thấy khỏe như vậy.'), 'Huy N.', s('PT member', 'Hội viên PT')],
+          [s('Lost 8 kg in four months with my coach. Never felt stronger.', 'Giảm 8 kg sau bốn tháng tập với HLV. Chưa bao giờ thấy khỏe như vậy.'), s('Hugo N.', 'Huy N.'), s('PT member', 'Hội viên PT')],
           [s('Clean, friendly and open early.', 'Sạch sẽ, thân thiện và mở cửa sớm.'), 'Grace T.'],
-          [s('The sauna after leg day is everything.', 'Xông hơi sau buổi tập chân là chân ái.'), 'Vy L.'],
+          [s('The sauna after leg day is everything.', 'Xông hơi sau buổi tập chân là chân ái.'), s('Violet L.', 'Vy L.')],
         ) } },
         faq(s('Questions we get a lot', 'Câu hỏi hay gặp'), s('🧺 Towels, lockers and showers are included.\n⏸️ Travelling? Pause your membership up to 30 days a year.\n🅿️ Free parking for bikes and cars in the basement.\n👟 Beginners welcome: every new member gets a free intro session.', '🧺 Có sẵn khăn, tủ đồ và phòng tắm.\n⏸️ Đi công tác? Bảo lưu gói tập tối đa 30 ngày mỗi năm.\n🅿️ Gửi xe máy và ô tô miễn phí dưới hầm.\n👟 Người mới tập được hướng dẫn miễn phí một buổi.')),
         { name: 'hours', data: { title: s('Opening hours', 'Giờ mở cửa'), days: hours('06:00', '22:00') } },
-        { name: 'contact', data: { address: s('15 Thao Dien, Thu Duc, HCMC', '15 Thảo Điền, Thủ Đức, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
+        { name: 'contact', data: { address: s('15 Riverside Drive, Eastside', '15 Thảo Điền, Thủ Đức, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
         { name: 'social', data: { links: social('facebook', 'instagram', 'tiktok', 'zalo', 'googlemaps') } },
       ] as Blocks),
       room: nightRoom('#1c1c22', '#a3e635', s('Book a free trial', 'Đăng ký tập thử miễn phí')),
@@ -1162,7 +1162,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-stethoscope',
     preview: { bg: '#F3F6FA', accent: '#0369A1' },
     build: () => ({
-      title: s('Sao Mai Dental', 'Nha khoa Sao Mai'),
+      title: s('Morning Star Dental', 'Nha khoa Sao Mai'),
       bio: s('Gentle dental care for the whole family, with clear prices before any treatment.', 'Chăm sóc răng nhẹ nhàng cho cả gia đình, báo giá rõ ràng trước khi điều trị.'),
       avatarUrl: photo('dental-avatar'),
       themeConfig: look({
@@ -1189,10 +1189,10 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
         faq(s('Patients often ask', 'Bệnh nhân thường hỏi'), s('💳 Braces and implants can be paid monthly at 0% interest.\n🧾 Every treatment comes with a written quote first.\n👶 Children from 3 years old, with a gentle first visit.\n🅿️ Free parking for bikes; cars at the market lot next door.', '💳 Niềng răng và cấy ghép có thể trả góp 0%.\n🧾 Mọi điều trị đều có báo giá bằng văn bản trước.\n👶 Nhận khám trẻ từ 3 tuổi, buổi đầu làm quen nhẹ nhàng.\n🅿️ Gửi xe máy miễn phí, ô tô gửi bãi chợ bên cạnh.')),
         { name: 'image-album', data: { title: s('Inside the clinic', 'Không gian phòng khám'), images: album('dental-1', 'dental-2', 'clinic-2'), layout: 'grid' } },
         { name: 'testimonials', data: { title: s('Patient reviews', 'Đánh giá của bệnh nhân'), items: reviews(
-          [s('Painless and very clear about costs.', 'Không đau và báo giá rất rõ ràng.'), 'Phương A.', s('Sample review', 'Đánh giá mẫu')],
-          [s('My daughter wasn’t scared at all. Thank you, doctor.', 'Con gái mình không sợ chút nào. Cảm ơn bác sĩ.'), 'Chị Hạnh', s('Parent', 'Phụ huynh')],
+          [s('Painless and very clear about costs.', 'Không đau và báo giá rất rõ ràng.'), s('Fiona A.', 'Phương A.'), s('Sample review', 'Đánh giá mẫu')],
+          [s('My daughter wasn’t scared at all. Thank you, doctor.', 'Con gái mình không sợ chút nào. Cảm ơn bác sĩ.'), s('Mrs Hanna', 'Chị Hạnh'), s('Parent', 'Phụ huynh')],
         ) } },
-        { name: 'contact', data: { address: s('210 Nguyen Trai, Thanh Xuan, Hanoi', '210 Nguyễn Trãi, Thanh Xuân, Hà Nội'), phone: SAMPLE_PHONE, quickBar: true } },
+        { name: 'contact', data: { address: s('210 Oak Avenue, Westside', '210 Nguyễn Trãi, Thanh Xuân, Hà Nội'), phone: SAMPLE_PHONE, quickBar: true } },
         { name: 'social', data: { links: social('facebook', 'zalo', 'googlemaps') } },
       ] as Blocks),
       room: studioRoom('#e8f1f8', '#c7d2dc', '#0369a1', s('Book an appointment', 'Đặt lịch khám')),
@@ -1209,7 +1209,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
     preview: { bg: '#FFF9E6', accent: '#2563EB' },
     build: () => ({
       title: s('Bright Minds Learning Centre', 'Trung tâm Bright Minds'),
-      bio: s('English and maths for ages 6 to 15 in Cau Giay. Small classes, real progress.', 'Tiếng Anh và Toán cho bé 6 đến 15 tuổi tại Cầu Giấy. Lớp nhỏ, tiến bộ thật.'),
+      bio: s('English and maths for ages 6 to 15 in Northgate. Small classes, real progress.', 'Tiếng Anh và Toán cho bé 6 đến 15 tuổi tại Cầu Giấy. Lớp nhỏ, tiến bộ thật.'),
       avatarUrl: photo('tutor-avatar'),
       themeConfig: look({
         bg: '#FFF9E6', text: '#1E3A8A', accent: '#2563EB', onAccent: '#FFFFFF', surface: '#FFFFFF', radius: 16, shadow: 'sm',
@@ -1226,7 +1226,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
         ]), 'tutor-1', 'tutor-2', 'course-2') } },
         { name: 'timeline', data: { title: s('How a term works', 'Một khoá học diễn ra thế nào'), items: [
           step(s('Week 0', 'Tuần 0'), s('Free placement test', 'Kiểm tra đầu vào miễn phí'), s('45 minutes, results the same day', '45 phút, có kết quả trong ngày')),
-          step(s('Every class', 'Mỗi buổi'), s('Notes to parents on Zalo', 'Nhận xét gửi phụ huynh qua Zalo'), s('What they learnt and what to practise at home', 'Con học gì và nên ôn gì ở nhà')),
+          step(s('Every class', 'Mỗi buổi'), s('Notes to parents on WhatsApp', 'Nhận xét gửi phụ huynh qua Zalo'), s('What they learnt and what to practise at home', 'Con học gì và nên ôn gì ở nhà')),
           step(s('Week 6', 'Tuần 6'), s('Mid-term check', 'Kiểm tra giữa khoá')),
           step(s('Week 12', 'Tuần 12'), s('Report and a little ceremony', 'Báo cáo và lễ tổng kết nho nhỏ')),
         ] } },
@@ -1237,7 +1237,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
         ) } },
         faq(s('Parents often ask', 'Phụ huynh thường hỏi'), s('👩‍🏫 Every teacher has an IELTS 7.5+ or a teaching degree.\n🔁 Missed a class? Join a make-up lesson the same week.\n💸 Siblings get 10% off.\n🚗 Pick-up area at the gate, staff walk younger kids out.', '👩‍🏫 Giáo viên có IELTS 7.5+ hoặc bằng sư phạm.\n🔁 Nghỉ một buổi? Học bù trong cùng tuần.\n💸 Anh chị em học cùng giảm 10%.\n🚗 Có khu đón trước cổng, nhân viên dắt các bé nhỏ ra tận nơi.')),
         { name: 'hours', data: { title: s('Office hours', 'Giờ làm việc'), days: hours('08:00', '20:30', [0]) } },
-        { name: 'contact', data: { address: s('68 Tran Thai Tong, Cau Giay, Hanoi', '68 Trần Thái Tông, Cầu Giấy, Hà Nội'), phone: SAMPLE_PHONE, quickBar: true } },
+        { name: 'contact', data: { address: s('68 College Road, Northgate', '68 Trần Thái Tông, Cầu Giấy, Hà Nội'), phone: SAMPLE_PHONE, quickBar: true } },
         { name: 'social', data: { links: social('facebook', 'zalo', 'youtube') } },
       ] as Blocks),
       room: studioRoom('#fff4cc', '#d9b98c', '#2563eb', s('See our courses', 'Xem khóa học')),
@@ -1253,8 +1253,8 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-croissant',
     preview: { bg: '#FFF7E6', accent: '#D98E04' },
     build: () => ({
-      title: s('Bơ & Bột Bakery', 'Tiệm bánh Bơ & Bột'),
-      bio: s('Fresh bread every morning, birthday cakes made to order in Da Nang.', 'Bánh mì nóng mỗi sáng, bánh kem sinh nhật làm theo yêu cầu tại Đà Nẵng.'),
+      title: s('Butter & Flour Bakery', 'Tiệm bánh Bơ & Bột'),
+      bio: s('Fresh bread every morning, birthday cakes made to order.', 'Bánh mì nóng mỗi sáng, bánh kem sinh nhật làm theo yêu cầu tại Đà Nẵng.'),
       avatarUrl: photo('bakery-avatar'),
       themeConfig: look({
         bg: '#FFF7E6', text: '#5A3A1A', accent: '#D98E04', onAccent: '#FFFFFF', surface: '#FFFFFF', radius: 18, shadow: 'sm',
@@ -1266,7 +1266,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
           { name: '', items: [
             [s('Butter croissant', 'Croissant bơ'), '35,000', s('French butter, out of the oven at 7:00', 'Bơ Pháp, ra lò lúc 7 giờ'), s('Top seller', 'Bán chạy')],
             [s('Sourdough loaf', 'Bánh mì men tự nhiên'), '90,000', s('48-hour ferment, crackly crust', 'Ủ 48 giờ, vỏ giòn rụm')],
-            [s('Tiramisu slice', 'Tiramisu'), '55,000', s('Mascarpone and Da Lat coffee', 'Mascarpone và cà phê Đà Lạt')],
+            [s('Tiramisu slice', 'Tiramisu'), '55,000', s('Mascarpone and single-origin coffee', 'Mascarpone và cà phê Đà Lạt')],
           ] },
         ]), 'bakery-1', 'bakery-2', 'bakery-3') } },
         { name: 'products', data: { title: s('Birthday cakes', 'Bánh sinh nhật'), layout: 'grid', ordering: true, askAddress: true, payment: 'cod', items: [
@@ -1285,10 +1285,10 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
           }),
           product(s('Party box: cake, candles and hats', 'Combo tiệc: bánh, nến và mũ'), 650000, 'party-avatar', { description: s('A 20 cm cake, number candles, 10 party hats and a banner.', 'Bánh 20 cm, nến số, 10 mũ sinh nhật và dây chữ.'), options: [opt(s('Flavour', 'Vị'), [s('Chocolate', 'Sô-cô-la'), '#5b3a29'], [s('Mango passion', 'Xoài chanh dây'), '#f6b545'])], stock: 3 }),
         ] } },
-        { name: 'form', data: { title: s('Design your own cake', 'Đặt bánh theo mẫu riêng'), description: s('Send the size, flavour and the words to write; attach a photo on Zalo.', 'Gửi cỡ bánh, vị và chữ cần viết, ảnh mẫu gửi qua Zalo nhé.'), kind: 'booking', fields: { phone: true, email: false, date: true, time: true, guests: false, message: true }, submitLabel: s('Send order', 'Gửi đơn') } },
+        { name: 'form', data: { title: s('Design your own cake', 'Đặt bánh theo mẫu riêng'), description: s('Send the size, flavour and the words to write; attach a photo on WhatsApp.', 'Gửi cỡ bánh, vị và chữ cần viết, ảnh mẫu gửi qua Zalo nhé.'), kind: 'booking', fields: { phone: true, email: false, date: true, time: true, guests: false, message: true }, submitLabel: s('Send order', 'Gửi đơn') } },
         faq(s('Ordering cakes', 'Đặt bánh cần biết'), s('📅 Order 2 days ahead; same-day cakes only while they last.\n🚚 Delivery in the city 20,000–40,000, free over 500,000.\n❄️ Fresh cream cakes keep 2 days in the fridge.\n🕯️ Candles, a knife and a card come with every cake.', '📅 Đặt trước 2 ngày, bánh trong ngày tuỳ còn hàng.\n🚚 Giao nội thành 20.000–40.000, miễn phí đơn từ 500.000.\n❄️ Bánh kem tươi giữ được 2 ngày trong tủ lạnh.\n🕯️ Mỗi bánh kèm nến, dao cắt và thiệp.')),
         { name: 'hours', data: { title: s('Opening hours', 'Giờ mở cửa'), days: hours('06:30', '20:00') } },
-        { name: 'contact', data: { address: s('45 Le Duan, Hai Chau, Da Nang', '45 Lê Duẩn, Hải Châu, Đà Nẵng'), phone: SAMPLE_PHONE, quickBar: true } },
+        { name: 'contact', data: { address: s('45 Harbour Street, Old Port', '45 Lê Duẩn, Hải Châu, Đà Nẵng'), phone: SAMPLE_PHONE, quickBar: true } },
         { name: 'social', data: { links: social('facebook', 'instagram', 'zalo', 'grabfood', 'shopeefood') } },
       ] as Blocks),
       room: shopRoom('#fdeccb', '#c99a6b', '#d98e04', s('Order a cake', 'Đặt bánh')),
@@ -1302,8 +1302,8 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-soup',
     preview: { bg: '#FFF4D6', accent: '#DC2626' },
     build: () => ({
-      title: s('Cô Ba Street Snacks', 'Ăn vặt Cô Ba'),
-      bio: s('Grilled rice paper, banh mi and cold drinks by Ben Thanh market. Open every evening.', 'Bánh tráng nướng, bánh mì và nước mát gần chợ Bến Thành. Mở cửa mỗi tối.'),
+      title: s('Auntie Rose’s Street Snacks', 'Ăn vặt Cô Ba'),
+      bio: s('Grilled rice paper, baguette sandwiches and cold drinks by the central market. Open every evening.', 'Bánh tráng nướng, bánh mì và nước mát gần chợ Bến Thành. Mở cửa mỗi tối.'),
       avatarUrl: photo('street-avatar'),
       themeConfig: look({
         bg: '#FFF4D6', text: '#3B1D0E', accent: '#DC2626', onAccent: '#FFFFFF', surface: '#FFFFFF', radius: 14, shadow: 'md',
@@ -1314,7 +1314,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
         { name: 'menu', data: { title: s('Menu', 'Thực đơn'), currency: '₫', layout: 'list', sections: withPhotos(menu([
           { name: s('Snacks', 'Món ăn'), items: [
             [s('Grilled rice paper', 'Bánh tráng nướng'), '25,000', s('Egg, pork floss, spring onion, chilli mayo', 'Trứng, ruốc, hành lá, sốt mayo cay'), s('Must try', 'Phải thử')],
-            [s('Banh mi with pâté', 'Bánh mì pate'), '20,000', s('Homemade pâté, pickles, coriander', 'Pate nhà làm, đồ chua, ngò')],
+            [s('Pâté baguette sandwich', 'Bánh mì pate'), '20,000', s('Homemade pâté, pickles, coriander', 'Pate nhà làm, đồ chua, ngò')],
             [s('Fried fish balls', 'Cá viên chiên'), '30,000', s('With sweet chilli and tamarind sauce', 'Chấm tương ớt và nước me')],
             [s('Mixed rice paper salad', 'Bánh tráng trộn'), '25,000', s('Mango, quail eggs, beef jerky', 'Xoài, trứng cút, khô bò'), s('Spicy', 'Cay')],
           ] },
@@ -1323,7 +1323,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
         faq(s('Good to know', 'Cần biết'), s('🌧️ Open rain or shine, with a canopy for 20 people.\n🛵 Ordering for the office? Message us for 10+ portions and we’ll deliver.\n📲 Pay with cash or bank QR at the stall.', '🌧️ Mưa nắng vẫn bán, có mái che cho 20 khách.\n🛵 Đặt cho văn phòng? Nhắn trước từ 10 phần, quán giao tận nơi.\n📲 Trả tiền mặt hoặc quét mã QR tại quầy.')),
         { name: 'hours', data: { title: s('Open', 'Giờ bán'), days: hours('16:00', '23:00') } },
         { name: 'vietqr', data: {} },
-        { name: 'contact', data: { title: s('Find us', 'Địa chỉ'), address: s('Corner of Le Thanh Ton & Phan Boi Chau, District 1, HCMC', 'Góc Lê Thánh Tôn & Phan Bội Châu, Quận 1, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
+        { name: 'contact', data: { title: s('Find us', 'Địa chỉ'), address: s('Corner of Market Street & 2nd Avenue, Downtown', 'Góc Lê Thánh Tôn & Phan Bội Châu, Quận 1, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
         { name: 'social', data: { links: social('tiktok', 'facebook', 'zalo', 'grabfood', 'shopeefood') } },
       ] as Blocks),
       room: nightRoom('#3a1f1a', '#fbbf24', s('See the menu', 'Xem thực đơn')),
@@ -1338,7 +1338,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
     preview: { bg: '#0E0E0E', accent: '#C9A45C' },
     build: () => ({
       title: s('The Lantern Room', 'The Lantern Room'),
-      bio: s('Signature cocktails, vinyl and late nights above Nguyen Hue.', 'Cocktail đặc trưng, nhạc vinyl và những đêm muộn trên phố Nguyễn Huệ.'),
+      bio: s('Signature cocktails, vinyl and late nights above the walking street.', 'Cocktail đặc trưng, nhạc vinyl và những đêm muộn trên phố Nguyễn Huệ.'),
       avatarUrl: photo('bar-avatar'),
       themeConfig: look({
         bg: '#0E0E0E', text: '#F2EDE4', accent: '#C9A45C', onAccent: '#0E0E0E', surface: '#0E0E0E', border: '#3A3326', radius: 2,
@@ -1348,22 +1348,22 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
       blocks: withIndex([
         { name: 'menu', data: { title: s('Cocktail list', 'Cocktail'), currency: '₫', layout: 'list', sections: menu([
           { name: s('Signatures', 'Đặc trưng'), items: [
-            [s('Saigon Sour', 'Saigon Sour'), '180,000', s('Rum, passion fruit, lime', 'Rum, chanh dây, chanh'), s('House pick', 'Gợi ý')],
+            [s('Lantern Sour', 'Saigon Sour'), '180,000', s('Rum, passion fruit, lime', 'Rum, chanh dây, chanh'), s('House pick', 'Gợi ý')],
             [s('Lotus Martini', 'Lotus Martini'), '200,000', s('Gin, lotus tea, vermouth', 'Gin, trà sen, vermouth')],
           ] },
-          { name: s('Classics', 'Cổ điển'), items: [[s('Negroni', 'Negroni'), '170,000'], [s('Old Fashioned', 'Old Fashioned'), '170,000'], [s('Espresso Martini', 'Espresso Martini'), '180,000', s('With Vietnamese robusta', 'Pha cà phê robusta Việt')]] },
+          { name: s('Classics', 'Cổ điển'), items: [[s('Negroni', 'Negroni'), '170,000'], [s('Old Fashioned', 'Old Fashioned'), '170,000'], [s('Espresso Martini', 'Espresso Martini'), '180,000', s('With dark-roast robusta', 'Pha cà phê robusta Việt')]] },
           { name: s('No alcohol', 'Không cồn'), items: [[s('Lychee & rose spritz', 'Spritz vải hoa hồng'), '110,000']] },
         ]) } },
         { name: 'image-album', data: { images: album('bar-1', 'bar-2', 'bar-3'), layout: 'grid' } },
-        { name: 'event', data: { name: s('Live jazz · every Friday', 'Nhạc jazz sống · tối thứ Sáu'), date: '2026-11-13', startTime: '21:00', endTime: '23:30', venue: 'The Lantern Room', address: s('3rd floor, 42 Nguyen Hue, District 1, HCMC', 'Tầng 3, 42 Nguyễn Huệ, Quận 1, TP.HCM'), dressCode: s('Smart casual', 'Lịch sự, thoải mái'), note: s('No cover charge. Book a table, the sofas go first.', 'Không thu phí vào cửa. Nên đặt bàn trước, sofa hết rất nhanh.') } },
+        { name: 'event', data: { name: s('Live jazz · every Friday', 'Nhạc jazz sống · tối thứ Sáu'), date: '2026-11-13', startTime: '21:00', endTime: '23:30', venue: 'The Lantern Room', address: s('3rd floor, 42 Main Street, Downtown', 'Tầng 3, 42 Nguyễn Huệ, Quận 1, TP.HCM'), dressCode: s('Smart casual', 'Lịch sự, thoải mái'), note: s('No cover charge. Book a table, the sofas go first.', 'Không thu phí vào cửa. Nên đặt bàn trước, sofa hết rất nhanh.') } },
         { name: 'form', data: { title: s('Reserve a table', 'Đặt bàn'), description: s('Tables are held for 15 minutes past your time.', 'Bàn được giữ 15 phút sau giờ hẹn.'), kind: 'booking', fields: booking(true, true, true, false) } },
         faq(s('Before you come', 'Trước khi đến'), s('🔞 Guests 18 and over; please bring ID.\n👟 Smart casual: no flip-flops or sports vests.\n🎂 Celebrating? Tell us in your booking and we’ll bring a candle.', '🔞 Khách từ 18 tuổi, vui lòng mang theo giấy tờ.\n👟 Trang phục lịch sự: không dép lê, không áo ba lỗ.\n🎂 Có dịp đặc biệt? Ghi chú khi đặt bàn, quán sẽ chuẩn bị nến.')),
         { name: 'testimonials', data: { title: s('Guests say', 'Khách nói gì'), items: reviews(
-          [s('The Saigon Sour is the best drink in District 1.', 'Saigon Sour là ly ngon nhất Quận 1.'), 'Khánh V.', s('Sample review', 'Đánh giá mẫu')],
+          [s('The Lantern Sour is the best drink in town.', 'Saigon Sour là ly ngon nhất Quận 1.'), s('Kate V.', 'Khánh V.'), s('Sample review', 'Đánh giá mẫu')],
           [s('Great music, kind bartenders, view over the walking street.', 'Nhạc hay, bartender dễ thương, nhìn xuống phố đi bộ.'), 'Emma S.'],
         ) } },
         { name: 'hours', data: { title: s('Opening hours', 'Giờ mở cửa'), days: hours('18:00', '01:00') } },
-        { name: 'contact', data: { address: s('3rd floor, 42 Nguyen Hue, District 1, HCMC', 'Tầng 3, 42 Nguyễn Huệ, Quận 1, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
+        { name: 'contact', data: { address: s('3rd floor, 42 Main Street, Downtown', 'Tầng 3, 42 Nguyễn Huệ, Quận 1, TP.HCM'), phone: SAMPLE_PHONE, quickBar: true } },
         { name: 'social', data: { links: social('instagram', 'facebook', 'googlemaps') } },
       ] as Blocks),
       room: nightRoom('#141414', '#c9a45c', s('Reserve a table', 'Đặt bàn')),
@@ -1379,8 +1379,8 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-flower',
     preview: { bg: '#FDF2F4', accent: '#5B8C51' },
     build: () => ({
-      title: s('Hoa Nhà Mint', 'Hoa Nhà Mint'),
-      bio: s('Fresh bouquets for birthdays, openings and just because. Same-day delivery in Hanoi.', 'Hoa tươi cho sinh nhật, khai trương và những ngày bình thường. Giao trong ngày nội thành Hà Nội.'),
+      title: s('Mint Flower House', 'Hoa Nhà Mint'),
+      bio: s('Fresh bouquets for birthdays, openings and just because. Same-day delivery across the city.', 'Hoa tươi cho sinh nhật, khai trương và những ngày bình thường. Giao trong ngày nội thành Hà Nội.'),
       avatarUrl: photo('florist-avatar'),
       themeConfig: look({
         bg: '#FDF2F4', text: '#3F1D2B', accent: '#5B8C51', onAccent: '#FFFFFF', surface: '#FFFFFF', border: '#F3C6D2', radius: 18,
@@ -1394,14 +1394,14 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
           product(s('Peony box', 'Hộp hoa mẫu đơn'), 890000, 'event-2', { description: s('Imported peonies, in season until December', 'Mẫu đơn nhập, chỉ có đến tháng 12'), tag: s('Seasonal', 'Theo mùa'), stock: 2 }),
           product(s('Opening flower stand', 'Kệ hoa khai trương'), 1500000, 'florist-3', { description: s('1.6 m stand with a ribbon and your message', 'Kệ cao 1,6 m kèm băng rôn lời chúc'), tag: s('Order a day ahead', 'Đặt trước một ngày') }),
         ] } },
-        { name: 'form', data: { title: s('Something special in mind?', 'Muốn một bó hoa riêng?'), description: s('Tell us the date, budget and who they are for; we send a sketch on Zalo.', 'Cho tiệm biết ngày nhận, ngân sách và người nhận, tiệm gửi mẫu qua Zalo.'), kind: 'booking', fields: { phone: true, email: false, date: true, time: true, guests: false, message: true }, submitLabel: s('Send order', 'Gửi đơn') } },
+        { name: 'form', data: { title: s('Something special in mind?', 'Muốn một bó hoa riêng?'), description: s('Tell us the date, budget and who they are for; we send a sketch on WhatsApp.', 'Cho tiệm biết ngày nhận, ngân sách và người nhận, tiệm gửi mẫu qua Zalo.'), kind: 'booking', fields: { phone: true, email: false, date: true, time: true, guests: false, message: true }, submitLabel: s('Send order', 'Gửi đơn') } },
         faq(s('Delivery & care', 'Giao hoa & giữ hoa'), s('🚚 Same-day delivery in the inner city for orders before 15:00 (30,000).\n💌 A handwritten card is free; write your message in the order note.\n📸 We send a photo before the flowers leave the shop.\n💧 Trim the stems and change the water every two days.', '🚚 Giao trong ngày nội thành cho đơn trước 15 giờ (30.000).\n💌 Tặng thiệp viết tay, ghi lời nhắn ở phần ghi chú.\n📸 Tiệm gửi ảnh hoa trước khi giao.\n💧 Cắt gốc và thay nước hai ngày một lần để hoa tươi lâu.')),
         { name: 'testimonials', data: { title: s('Kind words', 'Khách gửi lời'), items: reviews(
-          [s('Ordered at noon, my mum had them by 4 pm. So pretty.', 'Đặt lúc trưa, 4 giờ chiều mẹ đã nhận được. Đẹp lắm.'), 'Ngọc H.', s('Sample review', 'Đánh giá mẫu')],
-          [s('They sent a photo first, exactly as I hoped.', 'Tiệm gửi ảnh trước, đúng y như mình mong.'), 'Bảo T.'],
+          [s('Ordered at noon, my mum had them by 4 pm. So pretty.', 'Đặt lúc trưa, 4 giờ chiều mẹ đã nhận được. Đẹp lắm.'), s('Nora H.', 'Ngọc H.'), s('Sample review', 'Đánh giá mẫu')],
+          [s('They sent a photo first, exactly as I hoped.', 'Tiệm gửi ảnh trước, đúng y như mình mong.'), s('Ben T.', 'Bảo T.')],
         ) } },
         { name: 'hours', data: { title: s('Opening hours', 'Giờ mở cửa'), days: hours('07:00', '21:00') } },
-        { name: 'contact', data: { address: s('19 Hang Chuoi, Hai Ba Trung, Hanoi', '19 Hàng Chuối, Hai Bà Trưng, Hà Nội'), phone: SAMPLE_PHONE, quickBar: true } },
+        { name: 'contact', data: { address: s('19 Garden Row, Eastside', '19 Hàng Chuối, Hai Bà Trưng, Hà Nội'), phone: SAMPLE_PHONE, quickBar: true } },
         { name: 'social', data: { links: social('facebook', 'instagram', 'zalo', 'shopee') } },
       ] as Blocks),
       room: shopRoom('#fbe4ea', '#d8b49a', '#5b8c51', s('Order flowers', 'Đặt hoa'), [
@@ -1419,7 +1419,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
     preview: { bg: '#FAFAFA', accent: '#0A0A0A' },
     build: () => ({
       title: s('SOFT DAYS', 'SOFT DAYS'),
-      bio: s('Everyday clothes in soft colours, sewn in Saigon. New drops every Friday, COD nationwide.', 'Quần áo hằng ngày tông màu dịu, may tại Sài Gòn. Hàng mới mỗi thứ Sáu, ship COD toàn quốc.'),
+      bio: s('Everyday clothes in soft colours, sewn in our own studio. New drops every Friday, COD nationwide.', 'Quần áo hằng ngày tông màu dịu, may tại Sài Gòn. Hàng mới mỗi thứ Sáu, ship COD toàn quốc.'),
       avatarUrl: photo('shop-avatar'),
       themeConfig: look({
         bg: '#FAFAFA', text: '#0A0A0A', accent: '#0A0A0A', onAccent: '#FFFFFF', surface: '#FFFFFF', border: '#E5E5E5', radius: 0,
@@ -1432,12 +1432,12 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
           product(s('Wide-leg trousers', 'Quần ống rộng'), 380000, 'shop-2', { description: s('High waist, soft drape', 'Cạp cao, vải rủ mềm'), tag: s('New', 'Mới'), options: [opt(s('Size', 'Size'), 'S', 'M', 'L'), opt(s('Colour', 'Màu'), [s('Black', 'Đen'), '#1c1c1c'], [s('Cream', 'Kem'), '#efe6d6'])] }),
           product(s('Knit cardigan', 'Áo khoác len'), 450000, 'shop-3', { description: s('Chunky knit, pearl buttons', 'Len dày, cúc ngọc trai'), options: [opt(s('Size', 'Size'), 'Free size')], stock: 4, comparePrice: 520000 }),
         ] } },
-        { name: 'text', data: { title: s('Size guide', 'Bảng size'), content: s('S · 42–48 kg · height up to 1m58\nM · 48–55 kg · 1m55–1m63\nL · 55–62 kg · 1m60–1m68\nXL · 62–70 kg · 1m65–1m72\nNot sure? Send us your height and weight on Zalo.', 'S · 42–48 kg · cao đến 1m58\nM · 48–55 kg · 1m55–1m63\nL · 55–62 kg · 1m60–1m68\nXL · 62–70 kg · 1m65–1m72\nPhân vân? Nhắn chiều cao, cân nặng qua Zalo để shop tư vấn.'), align: 'left', style: 'card' } },
+        { name: 'text', data: { title: s('Size guide', 'Bảng size'), content: s('S · 42–48 kg · height up to 1m58\nM · 48–55 kg · 1m55–1m63\nL · 55–62 kg · 1m60–1m68\nXL · 62–70 kg · 1m65–1m72\nNot sure? Send us your height and weight on WhatsApp.', 'S · 42–48 kg · cao đến 1m58\nM · 48–55 kg · 1m55–1m63\nL · 55–62 kg · 1m60–1m68\nXL · 62–70 kg · 1m65–1m72\nPhân vân? Nhắn chiều cao, cân nặng qua Zalo để shop tư vấn.'), align: 'left', style: 'card' } },
         faq(s('Shipping & returns', 'Giao hàng & đổi trả'), s('🚚 COD nationwide, 2–4 days; free shipping over 500,000.\n🔁 Exchange size or colour within 7 days, tags on.\n📦 Check the parcel before paying.', '🚚 Ship COD toàn quốc 2–4 ngày, miễn phí ship đơn từ 500.000.\n🔁 Đổi size, đổi màu trong 7 ngày, còn tag.\n📦 Được kiểm tra hàng trước khi thanh toán.')),
         { name: 'image-album', data: { title: s('Lookbook', 'Lookbook'), images: album('blog-fashion-1', 'blog-fashion-2', 'blog-fashion-3'), layout: 'masonry' } },
         { name: 'testimonials', data: { title: s('Customer reviews', 'Khách đã mua'), items: reviews(
-          [s('The linen shirt is even softer than the photos. Ordering a second colour.', 'Áo linen mềm hơn cả trong ảnh, đặt thêm màu thứ hai.'), 'Trâm L.', s('Bought on Shopee', 'Mua trên Shopee')],
-          [s('Exchanged a size in two days, no fuss.', 'Đổi size trong hai ngày, rất nhanh gọn.'), 'Quỳnh A.'],
+          [s('The linen shirt is even softer than the photos. Ordering a second colour.', 'Áo linen mềm hơn cả trong ảnh, đặt thêm màu thứ hai.'), s('Tamsin L.', 'Trâm L.'), s('Bought on Amazon', 'Mua trên Shopee')],
+          [s('Exchanged a size in two days, no fuss.', 'Đổi size trong hai ngày, rất nhanh gọn.'), s('Quincy A.', 'Quỳnh A.')],
         ) } },
         { name: 'contact', data: { title: s('Questions?', 'Cần tư vấn?'), phone: SAMPLE_PHONE } },
         { name: 'social', data: { links: social('instagram', 'tiktok', 'facebook', 'zalo', 'shopee', 'tiktokshop', 'lazada') } },
@@ -1455,8 +1455,8 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-house',
     preview: { bg: '#F5F1E8', accent: '#1B2A41' },
     build: () => ({
-      title: s('Trần Minh · Real Estate', 'Trần Minh · Bất động sản'),
-      bio: s('Apartments and townhouses in Thu Duc and District 7. Honest advice, viewings within 24 hours.', 'Căn hộ và nhà phố Thủ Đức, Quận 7. Tư vấn thật, xem nhà trong 24 giờ.'),
+      title: s('Mark Turner · Real Estate', 'Trần Minh · Bất động sản'),
+      bio: s('Apartments and townhouses in Riverside and Southgate. Honest advice, viewings within 24 hours.', 'Căn hộ và nhà phố Thủ Đức, Quận 7. Tư vấn thật, xem nhà trong 24 giờ.'),
       avatarUrl: photo('realestate-avatar'),
       themeConfig: look({
         bg: '#F5F1E8', text: '#1B2A41', accent: '#1B2A41', onAccent: '#F5F1E8', surface: '#FFFFFF', radius: 6,
@@ -1466,11 +1466,11 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
       blocks: withIndex([
         { name: 'menu', data: { title: s('Featured listings', 'Căn nổi bật'), currency: '', layout: 'cards', sections: withPhotos(menu([
           { name: s('For sale', 'Đang bán'), items: [
-            [s('2-bed apartment, river view', 'Căn hộ 2 phòng ngủ, view sông'), s('4.2 billion ₫', '4,2 tỷ'), s('75 m², pink book, Thao Dien', '75 m², sổ hồng, Thảo Điền'), s('New', 'Mới')],
+            [s('2-bed apartment, river view', 'Căn hộ 2 phòng ngủ, view sông'), s('4.2 billion ₫', '4,2 tỷ'), s('75 m², clear title, Riverside', '75 m², sổ hồng, Thảo Điền'), s('New', 'Mới')],
             [s('Townhouse with garden', 'Nhà phố có sân vườn'), s('9.8 billion ₫', '9,8 tỷ'), s('4 floors, 5 bedrooms, 6 m road', '4 tầng, 5 phòng ngủ, đường 6 m')],
           ] },
           { name: s('For rent', 'Cho thuê'), items: [
-            [s('Studio for rent', 'Studio cho thuê'), s('8 million ₫ / month', '8 triệu/tháng'), s('Furnished, 10 minutes to District 1', 'Đầy đủ nội thất, 10 phút vào Quận 1')],
+            [s('Studio for rent', 'Studio cho thuê'), s('8 million ₫ / month', '8 triệu/tháng'), s('Furnished, 10 minutes to downtown', 'Đầy đủ nội thất, 10 phút vào Quận 1')],
           ] },
         ]), 'realestate-1', 'realestate-2', 'realestate-3') } },
         { name: 'form', data: { title: s('Request a viewing', 'Đặt lịch xem nhà'), description: s('Pick the home and a time; I confirm within the hour.', 'Chọn căn và giờ xem, tôi xác nhận trong vòng một giờ.'), kind: 'booking', fields: booking(true, true) } },
@@ -1478,15 +1478,15 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
           step('01', s('A 20-minute call', 'Gọi trao đổi 20 phút'), s('Budget, area, must-haves', 'Ngân sách, khu vực, điều bắt buộc')),
           step('02', s('A shortlist in 48 hours', 'Danh sách căn phù hợp trong 48 giờ'), s('Only homes I have seen myself', 'Chỉ những căn tôi đã tận mắt xem')),
           step('03', s('Viewings', 'Đi xem nhà')),
-          step('04', s('Legal check & handover', 'Kiểm tra pháp lý & bàn giao'), s('Pink book, contract and notary, start to finish', 'Sổ hồng, hợp đồng, công chứng, từ đầu đến cuối')),
+          step('04', s('Legal check & handover', 'Kiểm tra pháp lý & bàn giao'), s('Title deed, contract and notary, start to finish', 'Sổ hồng, hợp đồng, công chứng, từ đầu đến cuối')),
         ] } },
         { name: 'image-album', data: { title: s('Inside the river-view flat', 'Bên trong căn view sông'), images: album('interior-1', 'interior-3', 'interior-2'), layout: 'carousel' } },
         faq(s('Buyers often ask', 'Khách mua thường hỏi'), s('💼 Buyers pay no fee; sellers pay 1% on success.\n📄 Every listing has its legal papers checked before I show it.\n🏦 I can introduce you to banks for a home loan up to 70%.', '💼 Người mua không mất phí, người bán trả 1% khi giao dịch thành công.\n📄 Mọi căn đều được kiểm tra pháp lý trước khi giới thiệu.\n🏦 Hỗ trợ kết nối ngân hàng vay đến 70% giá trị nhà.')),
         { name: 'testimonials', data: { title: s('Clients say', 'Khách hàng nói gì'), items: reviews(
-          [s('Found our flat in two weeks. Very patient.', 'Tìm được căn hộ chỉ sau hai tuần. Rất kiên nhẫn.'), s('Phuc’s family', 'Gia đình anh Phúc'), s('Bought in Thao Dien', 'Mua căn hộ Thảo Điền')],
-          [s('Sold our townhouse above asking, and handled all the paperwork.', 'Bán được nhà phố cao hơn giá kỳ vọng, lo trọn giấy tờ.'), s('Ms Lan', 'Cô Lan'), s('Seller', 'Người bán')],
+          [s('Found our flat in two weeks. Very patient.', 'Tìm được căn hộ chỉ sau hai tuần. Rất kiên nhẫn.'), s('The Parker family', 'Gia đình anh Phúc'), s('Bought in Riverside', 'Mua căn hộ Thảo Điền')],
+          [s('Sold our townhouse above asking, and handled all the paperwork.', 'Bán được nhà phố cao hơn giá kỳ vọng, lo trọn giấy tờ.'), s('Mrs Lane', 'Cô Lan'), s('Seller', 'Người bán')],
         ) } },
-        { name: 'contact', data: { phone: SAMPLE_PHONE, email: 'minh.tran@example.vn', quickBar: true } },
+        { name: 'contact', data: { phone: SAMPLE_PHONE, email: s('mark.turner@example.com', 'minh.tran@example.vn'), quickBar: true } },
         { name: 'social', data: { links: social('facebook', 'zalo', 'youtube') } },
       ] as Blocks),
       room: loungeRoom('#ece6da', '#a98a6a', '#1b2a41', s('See listings', 'Xem nhà')),
@@ -1503,7 +1503,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
     preview: { bg: '#FBF8F2', accent: '#2C2620' },
     build: () => ({
       title: s('Lumière Wedding Studio', 'Lumière Wedding Studio'),
-      bio: s('Wedding and pre-wedding photos with a natural, film-like feel. Saigon, Da Lat and anywhere you love.', 'Ảnh cưới và pre-wedding phong cách tự nhiên, màu phim. Sài Gòn, Đà Lạt và bất cứ nơi nào bạn yêu.'),
+      bio: s('Wedding and pre-wedding photos with a natural, film-like feel. In the city, in the mountains and anywhere you love.', 'Ảnh cưới và pre-wedding phong cách tự nhiên, màu phim. Sài Gòn, Đà Lạt và bất cứ nơi nào bạn yêu.'),
       avatarUrl: photo('photo-avatar'),
       themeConfig: look({
         bg: '#FBF8F2', text: '#2C2620', accent: '#2C2620', onAccent: '#FBF8F2', surface: '#FBF8F2', border: '#D9CFC1', radius: 2,
@@ -1517,7 +1517,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
             [s('Pre-wedding', 'Pre-wedding'), '8,000,000', s('One location, 60 edited photos', 'Một địa điểm, 60 ảnh chỉnh sửa')],
             [s('Wedding day', 'Ngày cưới'), '12,000,000', s('Ceremony and party, full gallery', 'Lễ và tiệc, trọn bộ ảnh'), s('Most booked', 'Được chọn nhiều')],
             [s('Album add-on', 'Album in'), '3,000,000', s('30 × 30 cm, 40 pages', '30 × 30 cm, 40 trang')],
-            [s('Da Lat pre-wedding trip', 'Pre-wedding Đà Lạt'), '15,000,000', s('Two days, three locations, travel included', 'Hai ngày, ba địa điểm, đã gồm chi phí di chuyển'), s('Limited dates', 'Ít lịch trống')],
+            [s('Mountain pre-wedding trip', 'Pre-wedding Đà Lạt'), '15,000,000', s('Two days, three locations, travel included', 'Hai ngày, ba địa điểm, đã gồm chi phí di chuyển'), s('Limited dates', 'Ít lịch trống')],
           ] },
         ]) } },
         { name: 'timeline', data: { title: s('From hello to album', 'Từ lúc nhắn tin đến khi nhận album'), items: [
@@ -1528,7 +1528,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
         ] } },
         { name: 'testimonials', data: { title: s('Kind words', 'Lời cảm ơn'), items: reviews(
           [s('We cried looking at the photos. Thank you!', 'Hai đứa đã khóc khi xem ảnh. Cảm ơn bạn rất nhiều!'), 'Lily & Ben'],
-          [s('They made my shy husband laugh all day. The photos show it.', 'Ông xã nhà mình vốn ngại ống kính mà cười suốt buổi. Ảnh nói lên tất cả.'), 'Thu & Nam', s('Pre-wedding in Da Lat', 'Pre-wedding Đà Lạt')],
+          [s('They made my shy husband laugh all day. The photos show it.', 'Ông xã nhà mình vốn ngại ống kính mà cười suốt buổi. Ảnh nói lên tất cả.'), s('Tess & Nathan', 'Thu & Nam'), s('Pre-wedding in the mountains', 'Pre-wedding Đà Lạt')],
         ) } },
         { name: 'form', data: { title: s('Check your date', 'Hỏi lịch trống'), description: s('Wedding season fills up fast; ask early and we hold your date for 3 days.', 'Mùa cưới kín lịch rất nhanh, hỏi sớm để được giữ ngày 3 hôm.'), kind: 'booking', fields: { phone: true, email: true, date: true, time: false, guests: false, message: true, service: true }, submitLabel: s('Ask about my date', 'Gửi câu hỏi') } },
         faq(s('Couples often ask', 'Các cặp đôi thường hỏi'), s('💍 A 30% deposit holds your date; the rest on the shoot day.\n🚗 Travel outside the city is quoted per trip.\n🖼️ You get every edited photo in full resolution, no watermarks.\n☔ Rain? We move the shoot for free.', '💍 Cọc 30% để giữ ngày, phần còn lại thanh toán vào ngày chụp.\n🚗 Chụp ngoài thành phố báo giá theo chuyến.\n🖼️ Nhận toàn bộ ảnh đã chỉnh, độ phân giải gốc, không đóng dấu.\n☔ Trời mưa? Dời lịch miễn phí.')),
@@ -1547,7 +1547,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
     preview: { bg: '#12002B', accent: '#F472B6' },
     build: () => ({
       title: s('DJ KAI', 'DJ KAI'),
-      bio: s('DJ and producer from Saigon. House, disco and late-night sets for clubs, brands and weddings.', 'DJ và nhà sản xuất âm nhạc từ Sài Gòn. House, disco và những set nhạc đêm cho club, thương hiệu và tiệc cưới.'),
+      bio: s('DJ and producer from Berlin. House, disco and late-night sets for clubs, brands and weddings.', 'DJ và nhà sản xuất âm nhạc từ Sài Gòn. House, disco và những set nhạc đêm cho club, thương hiệu và tiệc cưới.'),
       avatarUrl: photo('dj-avatar'),
       themeConfig: look({
         bg: '#12002B', text: '#FDF4FF', accent: '#F472B6', onAccent: '#12002B', surface: '#12002B', border: '#F472B6', radius: 14,
@@ -1557,8 +1557,8 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
       blocks: withIndex([
         { name: 'social', data: { links: social('spotify', 'youtube', 'instagram', 'tiktok') } },
         { name: 'video', data: { title: s('Latest set', 'Set nhạc mới nhất'), url: '' } },
-        { name: 'event', data: { name: s('Saturday night · Rooftop Club', 'Đêm thứ Bảy · Rooftop Club'), date: '2026-11-14', startTime: '22:00', endTime: '03:00', venue: 'Rooftop Club', address: s('76 Le Lai, District 1, HCMC', '76 Lê Lai, Quận 1, TP.HCM'), note: s('Guest list until 23:00, message me on Instagram.', 'Có guest list đến 23 giờ, nhắn mình qua Instagram.') } },
-        { name: 'event', data: { name: s('Beach Festival · sunset set', 'Lễ hội biển · set hoàng hôn'), date: '2026-11-20', startTime: '17:30', endTime: '19:00', venue: s('My Khe Beach', 'Bãi biển Mỹ Khê'), address: s('Vo Nguyen Giap, Son Tra, Da Nang', 'Võ Nguyên Giáp, Sơn Trà, Đà Nẵng') } },
+        { name: 'event', data: { name: s('Saturday night · Rooftop Club', 'Đêm thứ Bảy · Rooftop Club'), date: '2026-11-14', startTime: '22:00', endTime: '03:00', venue: 'Rooftop Club', address: s('76 Club Street, Downtown', '76 Lê Lai, Quận 1, TP.HCM'), note: s('Guest list until 23:00, message me on Instagram.', 'Có guest list đến 23 giờ, nhắn mình qua Instagram.') } },
+        { name: 'event', data: { name: s('Beach Festival · sunset set', 'Lễ hội biển · set hoàng hôn'), date: '2026-11-20', startTime: '17:30', endTime: '19:00', venue: s('Sunset Beach', 'Bãi biển Mỹ Khê'), address: s('Ocean Drive, Seaside', 'Võ Nguyên Giáp, Sơn Trà, Đà Nẵng') } },
         { name: 'image-album', data: { images: album('dj-1', 'dj-2', 'dj-3'), layout: 'grid' } },
         { name: 'menu', data: { title: s('Book a set', 'Gói biểu diễn'), currency: '₫', layout: 'list', sections: menu([
           { name: '', items: [
@@ -1570,7 +1570,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
         { name: 'form', data: { title: s('Book me', 'Mời biểu diễn'), description: s('Tell me the date, the crowd and the vibe; I reply within a day.', 'Cho mình biết ngày, khách mời và không khí mong muốn, mình trả lời trong một ngày.'), kind: 'booking', fields: { phone: true, email: true, date: true, time: false, guests: true, message: true, service: true } } },
         { name: 'testimonials', data: { title: s('Promoters say', 'Đối tác nói gì'), items: reviews(
           [s('Packed the dance floor until closing, two weekends in a row.', 'Sàn nhảy kín người đến giờ đóng cửa, hai cuối tuần liền.'), 'Rooftop Club', s('Venue', 'Địa điểm')],
-          [s('Read the room perfectly at our launch party.', 'Bắt nhịp khách mời rất chuẩn ở tiệc ra mắt sản phẩm.'), s('Brand team, Sài Gòn', 'Đội thương hiệu, Sài Gòn')],
+          [s('Read the room perfectly at our launch party.', 'Bắt nhịp khách mời rất chuẩn ở tiệc ra mắt sản phẩm.'), s('Brand team, Berlin', 'Đội thương hiệu, Sài Gòn')],
         ) } },
       ] as Blocks),
       room: nightRoom('#1a0638', '#f472b6', s('Latest set', 'Set nhạc mới nhất')),
@@ -1600,7 +1600,7 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
       blocks: withIndex([
         { name: 'letter', data: { to: s('my favourite people', 'hội bạn thân yêu'), body: s('Thirty! I’d like to spend the night with the people who made the last ten years so good.\nThere will be tacos, a ridiculous cake and a playlist you’re allowed to add to.', 'Ba mươi rồi! Mình muốn đón tuổi mới cùng những người làm mười năm qua thật vui.\nSẽ có đồ ăn ngon, một chiếc bánh siêu “lố” và playlist ai cũng được thêm bài.'), from: s('Mia', 'Mia'), sealed: true, paper: 'blush', personal: true } },
         { name: 'birthday-countdown', data: { birthDate: '2027-03-15', theme: 'party', showAge: false, label: s('Party starts in', 'Còn bao lâu nữa'), mode: 'until', repeat: false } },
-        { name: 'event', data: { name: s('Mia’s 30th', 'Sinh nhật 30 của Mia'), date: '2027-03-15', startTime: '18:00', endTime: '23:00', venue: s('Sky Garden rooftop', 'Sân thượng Sky Garden'), address: s('9 Thai Van Lung, District 1, HCMC', '9 Thái Văn Lung, Quận 1, TP.HCM'), dressCode: s('Anything with sparkle', 'Có chút lấp lánh là được') } },
+        { name: 'event', data: { name: s('Mia’s 30th', 'Sinh nhật 30 của Mia'), date: '2027-03-15', startTime: '18:00', endTime: '23:00', venue: s('Sky Garden rooftop', 'Sân thượng Sky Garden'), address: s('9 High Street, City Centre', '9 Thái Văn Lung, Quận 1, TP.HCM'), dressCode: s('Anything with sparkle', 'Có chút lấp lánh là được') } },
         { name: 'timeline', data: { title: s('The plan', 'Lịch trình'), items: [
           { id: nanoid(6), date: '18:00', title: s('Welcome drinks', 'Đón khách') },
           { id: nanoid(6), date: '19:00', title: s('Dinner', 'Ăn tối'), text: s('Tacos, grilled seafood and a vegetarian table.', 'Tacos, hải sản nướng và một bàn món chay.') },
@@ -1629,17 +1629,17 @@ export const MORE_PAGE_TEMPLATES: PageTemplate[] = [
         header: 'banner-circle', banner: photo('charity-cover'), link: 'centered', social: 'soft',
       }),
       blocks: withIndex([
-        { name: 'text', data: { title: s('Our goal', 'Mục tiêu'), content: s('500 coats and 300 school bags for children in Ha Giang before December.\nSo far: 312 coats and 180 bags. Every gift is photographed and reported back.', '500 áo ấm và 300 cặp sách cho các em ở Hà Giang trước tháng Mười Hai.\nĐến nay: 312 áo và 180 cặp. Mọi phần quà đều được chụp ảnh và báo cáo lại.'), align: 'center', style: 'card' } },
-        { name: 'birthday-countdown', data: { birthDate: '2026-12-12', theme: 'card', showAge: false, label: s('Until the trip to Ha Giang', 'Còn bao lâu đến chuyến đi Hà Giang'), mode: 'until', repeat: false } },
+        { name: 'text', data: { title: s('Our goal', 'Mục tiêu'), content: s('500 coats and 300 school bags for children in the northern mountains before December.\nSo far: 312 coats and 180 bags. Every gift is photographed and reported back.', '500 áo ấm và 300 cặp sách cho các em ở Hà Giang trước tháng Mười Hai.\nĐến nay: 312 áo và 180 cặp. Mọi phần quà đều được chụp ảnh và báo cáo lại.'), align: 'center', style: 'card' } },
+        { name: 'birthday-countdown', data: { birthDate: '2026-12-12', theme: 'card', showAge: false, label: s('Until the trip to the mountains', 'Còn bao lâu đến chuyến đi Hà Giang'), mode: 'until', repeat: false } },
         { name: 'menu', data: { title: s('What your gift buys', 'Số tiền bạn góp'), currency: '₫', layout: 'list', sections: menu([
           { name: '', items: [[s('One warm coat', 'Một chiếc áo ấm'), '150,000', s('Lined, waterproof, sized for ages 6–12', 'Có lót, chống nước, cỡ cho bé 6–12 tuổi')], [s('A school bag with books', 'Một cặp sách kèm vở'), '200,000'], [s('A winter kit', 'Một bộ quà mùa đông'), '500,000', s('Coat, boots, blanket and a bag', 'Áo, ủng, chăn và cặp sách'), s('Most chosen', 'Nhiều người chọn')]] },
         ]) } },
         { name: 'vietqr', data: {} },
-        faq(s('Where the money goes', 'Tiền ủng hộ đi đâu'), s('🧾 A separate account, statement posted on our fanpage every month.\n📸 Every gift is handed over with a photo and the child’s first name.\n📮 Want to send clothes instead? Drop them at our office from 9:00 to 17:00.', '🧾 Tài khoản riêng, sao kê đăng trên fanpage hằng tháng.\n📸 Mỗi phần quà trao tận tay đều có ảnh và tên bé.\n📮 Muốn gửi quần áo? Mang đến văn phòng từ 9 giờ đến 17 giờ.')),
+        faq(s('Where the money goes', 'Tiền ủng hộ đi đâu'), s('🧾 A separate account, statement posted on our Facebook page every month.\n📸 Every gift is handed over with a photo and the child’s first name.\n📮 Want to send clothes instead? Drop them at our office from 9:00 to 17:00.', '🧾 Tài khoản riêng, sao kê đăng trên fanpage hằng tháng.\n📸 Mỗi phần quà trao tận tay đều có ảnh và tên bé.\n📮 Muốn gửi quần áo? Mang đến văn phòng từ 9 giờ đến 17 giờ.')),
         { name: 'timeline', data: { title: s('Updates', 'Cập nhật'), items: [
           step(s('October', 'Tháng 10'), s('Fund opens', 'Mở quỹ'), s('Goal: 500 coats, 300 bags', 'Mục tiêu: 500 áo, 300 cặp')),
-          step(s('November', 'Tháng 11'), s('312 coats bought from a factory in Ha Dong', 'Đã mua 312 áo từ xưởng ở Hà Đông')),
-          step(s('12 December', '12 tháng 12'), s('Trip to Meo Vac', 'Chuyến đi Mèo Vạc'), s('Volunteers welcome, three days', 'Chào đón tình nguyện viên, ba ngày')),
+          step(s('November', 'Tháng 11'), s('312 coats bought from a local factory', 'Đã mua 312 áo từ xưởng ở Hà Đông')),
+          step(s('12 December', '12 tháng 12'), s('Trip to the mountain villages', 'Chuyến đi Mèo Vạc'), s('Volunteers welcome, three days', 'Chào đón tình nguyện viên, ba ngày')),
         ] } },
         { name: 'image-album', data: { title: s('Last trip', 'Chuyến đi trước'), images: album('charity-1', 'charity-2', 'volunteer-2'), layout: 'grid' } },
         { name: 'form', data: { title: s('Join the trip', 'Đi cùng chuyến này'), description: s('We need drivers, a nurse and people who love kids.', 'Cần tài xế, một bạn y tá và những người yêu trẻ con.'), kind: 'rsvp', fields: { ...RSVP_FIELDS, guests: false }, submitLabel: s('Count me in', 'Mình tham gia') } },

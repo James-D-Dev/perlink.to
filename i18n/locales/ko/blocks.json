@@ -163,7 +163,7 @@
       "bookingButtonPlaceholder": "테이블 예약",
       "bookingLink": "예약 링크",
       "quickBar": "빠른 연락 버튼",
-      "quickBarHelp": "페이지 하단에 고정되는 전화, 길찾기, 채팅 버튼이에요. 채팅은 소셜 아이콘 블록의 Zalo, WhatsApp 또는 Telegram을 사용해요."
+      "quickBarHelp": "페이지 하단에 고정되는 전화, 길찾기, 채팅 버튼이에요. 채팅은 소셜 아이콘 블록의 WhatsApp, Telegram 또는 Zalo을 사용해요."
     },
     "birthday": {
       "title": "카운트다운",
@@ -230,7 +230,7 @@
         },
         "social": {
           "label": "소셜 아이콘",
-          "description": "Instagram, TikTok, Zalo 등의 아이콘 한 줄."
+          "description": "Instagram, TikTok, WhatsApp 등의 아이콘 한 줄."
         },
         "text": {
           "label": "텍스트",
@@ -274,7 +274,7 @@
         },
         "products": {
           "label": "상품",
-          "description": "판매하기: 페이지에서 주문을 받거나 Shopee, TikTok Shop 등으로 연결."
+          "description": "판매하기: 페이지에서 주문을 받거나 Etsy, Amazon, TikTok Shop 등으로 연결."
         },
         "blog": {
           "label": "최신 게시물",
@@ -420,7 +420,7 @@
       "price": "가격",
       "comparePrice": "정가 (할인 중인 경우)",
       "descriptionPlaceholder": "짧은 설명 (선택 사항)",
-      "urlPlaceholder": "Shopee, TikTok Shop, Lazada 등 링크 (선택 사항)",
+      "urlPlaceholder": "Etsy, Amazon, TikTok Shop 등 링크 (선택 사항)",
       "urlHelp": "스토어 링크를 붙여 넣으면 고객이 그곳에서 구매해요.",
       "urlHelpOrder": "비워 두면 페이지에서 주문을 받고, 스토어 링크를 붙여 넣으면 고객이 그곳에서 구매해요.",
       "urlHelpStore": "고객이 “구매”를 누르면 {store}(으)로 이동해요.",

@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { BioRepository } from '../../../repositories/bioRepository'
 import { hashIP } from '../../../services/analytics'
-import { getAccessHash, setUnlockCookie, verifyPassword } from '../../../utils/siteAccess'
+import { getAccessHash, passwordLapse, setUnlockCookie, verifyPassword } from '../../../utils/siteAccess'
 
 // A visitor enters a private site's password; right, they get a cookie that
 // keeps it open in this browser for 30 days
@@ -18,6 +18,7 @@ export default defineEventHandler(async (event) => {
   if (!site?.isPublished) throw createError({ statusCode: 404, statusMessage: 'Site not found' })
   const accessHash = await getAccessHash(event, site.id)
   if (!accessHash) return { success: true }
+  if ((await passwordLapse(event, site.userId))?.paused) throw createError({ statusCode: 403, statusMessage: 'This site is paused' })
 
   // Slow down guessing: a few wrong tries per address per 10 minutes (per isolate)
   const ip = getRequestHeader(event, 'cf-connecting-ip') || '0.0.0.0'

@@ -37,7 +37,7 @@ export interface PlanLimits {
 }
 
 export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
-  free: { sites: 1, customDomain: false, domains: 0, proThemes: false, removeBranding: false, analyticsDays: 30, posts: 50, tracking: false, protect: false, orders: false, cleanVideo: false, guestTracking: false },
+  free: { sites: 1, customDomain: false, domains: 0, proThemes: false, removeBranding: false, analyticsDays: 30, posts: 15, tracking: false, protect: false, orders: false, cleanVideo: false, guestTracking: false },
   starter: { sites: 3, customDomain: false, domains: 0, proThemes: true, removeBranding: false, analyticsDays: 90, posts: 100, tracking: true, protect: true, orders: true, cleanVideo: true, guestTracking: true },
   plus: { sites: 10, customDomain: true, domains: 3, proThemes: true, removeBranding: true, analyticsDays: 365, posts: Infinity, tracking: true, protect: true, orders: true, cleanVideo: true, guestTracking: true },
   // Max: room for agencies and chains, every 3D room pack and priority
@@ -46,11 +46,11 @@ export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
 }
 
 /**
- * Every site shows the "Made with Perlink" badge (and room videos the
- * watermark), whatever the plan, until buying plans and paying work end to
- * end. Set to false to let Plus remove it again (removeBranding).
+ * true: every site shows the "Made with Perlink" badge whatever the plan
+ * (as while buying plans didn't work end to end yet). false: Plus and Max
+ * remove it (removeBranding)
  */
-export const BRANDING_FOR_ALL = true
+export const BRANDING_FOR_ALL = false
 
 /**
  * Whether custom domains can be connected yet (docs/custom-domains.md). Until
@@ -84,21 +84,35 @@ export const PLAN_PRICES_USD: Record<PaidPlanId, Record<BillingPeriod, number>> 
 export const formatUsd = (amount: number) => `$${amount.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 })}`
 
 /**
- * The Wedding pass: one payment, no subscription. A year of Starter (Pro
- * themes, a password or opening time, clean room videos, which guests opened
- * the invitation) and the Wedding room pack to keep. Couples need a site for
- * a few months, not a monthly plan; wedding invitation sites in Vietnam sell
- * for 119k-400k once (2026).
+ * Passes: one payment, no subscription, for a site made for one occasion.
+ * Months of Starter (Pro themes, a password or opening time, clean room
+ * videos, which guests opened the link) and the occasion's room pack to keep.
+ * People need these sites for weeks or months, not a monthly plan.
  */
-export const WEDDING_PASS = {
-  plan: 'starter' as PaidPlanId,
-  period: 'annual' as BillingPeriod,
-  months: 12,
-  price: 199_000,
-  priceUsd: 8,
-  pack: 'wedding' as const,
+export interface Pass {
+  plan: PaidPlanId
+  /** How the payment is recorded (its plan and period); the pass gives `months` */
+  period: BillingPeriod
+  months: number
+  /** VND (bank transfer) and USD (card, crypto) */
+  price: number
+  priceUsd: number
+  /** The room pack that comes with it, kept after the months */
+  pack: 'wedding' | 'birthday'
 }
-export type Product = 'wedding'
+
+export const PASSES = {
+  // Wedding invitation sites in Vietnam sell for 119k-400k once (2026)
+  wedding: { plan: 'starter', period: 'annual', months: 12, price: 199_000, priceUsd: 8, pack: 'wedding' },
+  // A birthday site is needed for a few weeks around the day: three months of
+  // Starter and the Birthday pack ($5 on its own) for about one month's price
+  birthday: { plan: 'starter', period: 'monthly', months: 3, price: 129_000, priceUsd: 6, pack: 'birthday' },
+} as const satisfies Record<string, Pass>
+
+export type Product = keyof typeof PASSES
+export const PRODUCTS = Object.keys(PASSES) as Product[]
+export const isProduct = (value: unknown): value is Product => typeof value === 'string' && value in PASSES
+export const WEDDING_PASS = PASSES.wedding
 
 export const PERIOD_MONTHS: Record<BillingPeriod, number> = { monthly: 1, annual: 12 }
 

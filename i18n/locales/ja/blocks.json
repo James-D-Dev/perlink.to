@@ -274,7 +274,7 @@
         },
         "products": {
           "label": "商品",
-          "description": "販売：ページで注文を受けるか、Shopee、TikTok Shopなどにリンクします。"
+          "description": "販売：ページで注文を受けるか、Etsy、Amazon、TikTok Shopなどにリンクします。"
         },
         "blog": {
           "label": "最新の投稿",
@@ -420,7 +420,7 @@
       "price": "価格",
       "comparePrice": "通常価格（セール中の場合）",
       "descriptionPlaceholder": "短い説明（任意）",
-      "urlPlaceholder": "Shopee、TikTok Shop、Lazadaなどのリンク（任意）",
+      "urlPlaceholder": "Etsy、Amazon、TikTok Shopなどのリンク（任意）",
       "urlHelp": "ストアのリンクを貼り付けると、お客様はそこで購入します。",
       "urlHelpOrder": "空欄にするとページで注文を受け付けます。ストアのリンクを貼り付けると、お客様はそこで購入します。",
       "urlHelpStore": "お客様が「購入」をタップすると{store}へ移動します。",

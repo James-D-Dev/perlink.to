@@ -49,7 +49,7 @@ const pack = isRoomPackId(id) ? ROOM_PACK_BY_ID[id] : null
 if (!pack) throw createError({ statusCode: 404, statusMessage: 'Not found' })
 
 // Always in English: these go on the Creem store
-const name = computed(() => (pack!.id === 'tet' ? 'Tết' : t(`room.packs.${pack!.id}.name`, {}, { locale: 'en' })))
+const name = computed(() => t(`room.packs.${pack!.id}.name`, {}, { locale: 'en' }))
 const itemName = (type: string) => (te(`room.objects.${type}`, 'en') ? t(`room.objects.${type}`, {}, { locale: 'en' }) : type)
 // Rendered big so the picture stays sharp
 const thumbnails = useRoomThumbnails(pack.items, 512)

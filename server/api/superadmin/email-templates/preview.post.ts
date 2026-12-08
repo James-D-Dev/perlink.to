@@ -17,5 +17,7 @@ export default defineEventHandler(async (event) => {
     rows: def.sampleRows,
     words,
     layout: layout ?? await getLayout(event),
+    // Reminders carry an unsubscribe link, so the preview shows it too
+    unsubscribeUrl: id.startsWith('nudge_') ? 'https://perlink.to/api/email/unsubscribe' : undefined,
   })
 })

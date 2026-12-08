@@ -50,29 +50,48 @@ export function markMomentSeen(key: string) {
 }
 
 /**
- * "You're live!": shown once, after the account's first site goes live
- * (SitePublishedSheet in the dashboard layout and the room editor)
+ * After the account's first site goes live, once: SitePublishedSheet (in the
+ * dashboard layout and the room editor). Where the share sheet opens on
+ * publishing, this waits for it to close and only shows on the free plan
+ * (what's next); elsewhere it's the "You're live!" card itself.
  */
 export function useFirstPublish() {
   const username = useState<string | null>('first-publish', () => null)
+  /** Shown after the share sheet: the link is already there, only what's next */
+  const afterShare = useState('first-publish-after-share', () => false)
+  const pending = useState<string | null>('first-publish-pending', () => null)
 
   /**
    * Call after a site that wasn't live is published. Returns true when the
-   * sheet opens, so the caller can skip its own toast.
+   * card opens now, so the caller can skip its own toast.
    */
-  async function offer(site: string) {
+  async function offer(site: string, options: { afterShare?: boolean } = {}) {
     if (momentSeen('first-publish')) return false
     const info = await useBilling().refresh()
+    if (!info) return false
+    markMomentSeen('first-publish')
     // Only the first live site: older accounts publishing another one don't see it
-    if (!info || (info.liveSites ?? info.sites) > 1) {
-      markMomentSeen('first-publish')
+    if ((info.liveSites ?? info.sites) > 1) return false
+    if (options.afterShare) {
+      // Paid plans have it all: the share sheet is enough
+      if (info.plan !== 'free') return false
+      pending.value = site
       return false
     }
-    markMomentSeen('first-publish')
+    afterShare.value = false
     username.value = site
     useAnalytics().track('upgrade_moment', { moment: 'first_publish', plan: info.plan })
     return true
   }
 
-  return { username, offer, close: () => { username.value = null } }
+  /** The share sheet closed: show the card that was waiting for it */
+  function release() {
+    if (!pending.value) return
+    afterShare.value = true
+    username.value = pending.value
+    pending.value = null
+    useAnalytics().track('upgrade_moment', { moment: 'first_publish', plan: 'free', after: 'share' })
+  }
+
+  return { username, afterShare, offer, release, close: () => { username.value = null } }
 }

@@ -49,7 +49,7 @@ export function useCreateSite() {
     const tempAddress = !options.username
     const personal = options.title !== undefined
 
-    const created = await $fetch<{ bioPage?: { id: string } }>('/api/bio', { method: 'POST', body: { username } })
+    const created = await $fetch<{ bioPage?: { id: string } }>('/api/bio', { method: 'POST', body: { username, sourceTemplate: template?.id } })
 
     // Their photo goes up once the site exists (uploads are kept per site);
     // without one the page shows their initial, not a stranger's sample photo

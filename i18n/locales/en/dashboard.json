@@ -105,6 +105,11 @@
         "header": "Header",
         "blog": "Blog"
       },
+      "roomFirst": {
+        "title": "Your site opens in 3D room first",
+        "text": "Visitors land in your 3D room and can switch to this page with one tap.",
+        "switch": "Show the 3D room first"
+      },
       "room": {
         "heading": "Your 3D room",
         "objects": "{n} objects. Furnish it and pick the scenery around it.",
@@ -230,7 +235,7 @@
       "title": {
         "christmas": "Christmas sale",
         "newyear": "New Year sale",
-        "tet": "Tết sale",
+        "tet": "Lunar New Year sale",
         "valentine": "Valentine's sale",
         "sale": "Sale"
       },
@@ -525,7 +530,7 @@
         "description": "Light and modern in sage green: ceremony and reception, your story, dress code, RSVP and photos."
       },
       "wedding-song-hy": {
-        "name": "Song Hỷ wedding invitation",
+        "name": "Double Happiness wedding invitation",
         "description": "Traditional red and gold with the double-happiness sign: both families, the lunar date, ceremony, party, RSVP and a gift QR."
       },
       "wedding-dragon-phoenix": {
@@ -545,7 +550,7 @@
         "description": "Sepia paper and a wax-sealed letter: the invitation, the date, the venue and a reply card."
       },
       "wedding-ao-dai": {
-        "name": "Áo dài wedding invitation",
+        "name": "Traditional dress wedding invitation",
         "description": "Modern Vietnamese in ivory and rose: áo dài photos, family ceremony, party, lunar date and RSVP."
       },
       "wedding-lotus": {
@@ -718,7 +723,7 @@
     },
     "seo": {
       "heading": "Search & sharing",
-      "text": "How your site appears on Google and when the link is shared on Zalo, Messenger or Facebook.",
+      "text": "How your site appears on Google and when the link is shared on WhatsApp, Messenger or Facebook.",
       "titleLabel": "Title",
       "descriptionLabel": "Description",
       "imageLabel": "Share image",
@@ -846,7 +851,7 @@
         },
         "share": {
           "title": "Share your link",
-          "text": "Put it in your bio, on Zalo or print a QR code for your tables."
+          "text": "Put it in your bio, send it on WhatsApp or print a QR code for your tables."
         }
       },
       "cardTitle": "Finish setup",
@@ -959,7 +964,7 @@
       "startFree": "Start free",
       "contact": "Contact us to upgrade",
       "contactNote": "Online checkout is coming soon. Until then, contact us and we will upgrade your account.",
-      "payNote": "Monthly or yearly subscription, cancel any time. Your plan turns on as soon as the payment goes through. Every account can also try Plus free once for 7 days, no card needed.",
+      "payNote": "Monthly or yearly subscription, cancel any time. Your plan turns on as soon as the payment goes through. New accounts can also try Plus free for 7 days: add a card, nothing is charged today, and cancel any time before the trial ends.",
       "status": {
         "free": "You're on the Free plan",
         "paid": "You're on {plan}",
@@ -1134,7 +1139,46 @@
         "done": "Your plan is cancelled. You can keep using {plan} until {date}.",
         "doneTrial": "Your trial is cancelled and you won't be charged. {plan} stays on until {date}.",
         "close": "Close",
-        "failed": "Couldn't cancel"
+        "failed": "Couldn't cancel",
+        "continue": "Continue",
+        "anyway": "Cancel anyway",
+        "back": "Back",
+        "perMonthPrice": "{price}/month",
+        "perYear": "{price}/year",
+        "switchFailed": "Couldn't switch your plan",
+        "offers": {
+          "starter": {
+            "title": "Switch to Starter instead?",
+            "text": "Starter is {price} instead of {current} for {plan}, and keeps what most people use:",
+            "note": "Nothing is charged today. Your subscription moves to Starter now, and Creem adjusts your next bill for the change.",
+            "trialNote": "Nothing is charged today. When your trial ends you pay the Starter price instead.",
+            "accept": "Switch to Starter · {price}"
+          },
+          "free": {
+            "title": "Your sites stay",
+            "text": "After {date} your account moves to the free plan. Your account and your sites stay, and you can keep editing them for free. Come back to a paid plan whenever you need it.",
+            "confirm": "Cancel and keep the free plan"
+          },
+          "feature": {
+            "title": "Tell us what’s missing",
+            "text": "Your message goes straight to our team. We read every one and reply in the support chat.",
+            "placeholder": "What do you need Perlink to do?",
+            "accept": "Send and keep {plan}"
+          },
+          "help": {
+            "title": "Let us help first",
+            "text": "Tell us what got in the way. A real person answers in the support chat, usually within a day.",
+            "accept": "Chat with support"
+          }
+        },
+        "switched": {
+          "title": "You’re moving to Starter",
+          "text": "Your plan changes in a few seconds. From now on it’s {price}. Thanks for staying with us!"
+        },
+        "kept": {
+          "title": "Thanks for staying!",
+          "text": "We got your message and will reply in the support chat."
+        }
       },
       "usdNoteBank": "Prices in US dollars; taxes may apply at checkout. In Vietnam you can also pay by bank transfer (VietQR) in VND.",
       "switch": {
@@ -1142,6 +1186,22 @@
         "text": "Your subscription changes from {from} to {to} right away. The price difference for the rest of this period is charged now.",
         "confirm": "Switch plan",
         "done": "You’re now on {plan}"
+      },
+      "birthdayPass": {
+        "name": "Birthday pass",
+        "badge": "Pay once",
+        "title": "Birthday pass",
+        "text": "Everything for a birthday site, paid once. No subscription, nothing renews.",
+        "price": "{price} once",
+        "perks": [
+          "3 months of Starter: Pro themes, a password or an opening time for the surprise, room videos without the watermark",
+          "See who opened the site, and a message when they do",
+          "The Birthday 3D room pack (cake with candles, balloons, gift tower…), yours to keep",
+          "After 3 months your site stays online on the free plan"
+        ],
+        "buy": "Get the Birthday pass",
+        "included": "Your plan already includes everything in the Birthday pass.",
+        "history": "Birthday pass"
       },
       "weddingPass": {
         "name": "Wedding pass",
@@ -1160,6 +1220,34 @@
         "once": "once",
         "noRenew": "One payment. Nothing renews.",
         "history": "Wedding pass"
+      },
+      "entry": "Best way to start",
+      "saveYearly": "save {amount}",
+      "saveWithYearly": "Pay yearly and save {amount}",
+      "trialCta": "Start {n}-day free trial",
+      "trialFine": "Nothing charged today · then {price}/mo · cancel anytime",
+      "payNow": "or subscribe now",
+      "trust": {
+        "secure": "Secure card payment through Creem (Visa, Mastercard, Apple Pay, Google Pay)",
+        "secureShort": "Secure card payment through Creem",
+        "cancel": "Cancel anytime from your dashboard",
+        "refund": "7-day money-back guarantee",
+        "refundLink": "Refund policy"
+      },
+      "compare": {
+        "title": "Compare plans",
+        "liveSites": "Live sites",
+        "proThemes": "Pro themes",
+        "password": "Password or opening time on a site",
+        "customDomain": "Custom domains",
+        "badge": "Remove the “Made with Perlink” badge",
+        "tracking": "Facebook & TikTok pixels, Google Analytics",
+        "analytics": "Analytics history",
+        "soon": "Soon",
+        "yes": "Included",
+        "no": "Not included",
+        "days": "{n} days",
+        "years": "{n} year | {n} years"
       },
       "nudge": {
         "tryFree": "Try free"
@@ -1295,7 +1383,12 @@
       "opensLabel": "Opens at",
       "clear": "Clear",
       "opensHelp": "Until then visitors see a countdown. Goes live when you publish.",
-      "opensSet": "Visitors see a countdown until {date}. Goes live when you publish."
+      "opensSet": "Visitors see a countdown until {date}. Goes live when you publish.",
+      "lapseGraceTitle": "Your plan has ended",
+      "lapseGraceText": "The password on this site still works until {date}. After that the site is hidden until you remove the password or upgrade.",
+      "lapsePausedTitle": "This site is hidden",
+      "lapsePausedText": "A password needs a paid plan. Remove the password or upgrade, and visitors can see the site again.",
+      "lapseRemove": "Remove password"
     },
     "earn": {
       "title": "Earn with Perlink",
@@ -1333,7 +1426,7 @@
       "intro": "Add your guests and send each one their own link: the envelope greets them by name, and you see who has opened it.",
       "addTitle": "Add guests",
       "addHelp": "One name per line, the way it should read on the envelope (e.g. “Uncle Minh and family”).",
-      "addPlaceholder": "Uncle Minh and family\nAnh Tuấn\nChị Lan",
+      "addPlaceholder": "Uncle John and family\nMichael\nAunt Sarah",
       "side": "Family",
       "sideNone": "Both",
       "sideGroom": "Groom’s side",
@@ -1367,8 +1460,30 @@
       "lockedTitle": "See who opened their invitation",
       "lockedText": "{opened} of {total} guests have opened it. The Wedding pass (or any paid plan) shows who, when, and sends you a message the moment a guest opens it.",
       "lockedButton": "See the Wedding pass",
+      "lockedButtonBirthday": "See the Birthday pass",
       "telegramHint": "Get a message on Telegram when a guest opens the invitation.",
       "failed": "Couldn’t update the guest list"
+    },
+    "shareSheet": {
+      "titleLive": "Your site is live!",
+      "title": "Share your site",
+      "lead": "Sites that get shared get visitors. Put your link where people already find you.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "native": "Share…",
+      "qrTitle": "QR code",
+      "qrText": "For print, your counter, packaging or a slide.",
+      "qrDownload": "Download PNG",
+      "instagram": "Instagram bio",
+      "instagramTitle": "Add it to your Instagram bio",
+      "instagramStep1": "Your link is copied.",
+      "instagramStep2": "In Instagram, open your profile and tap Edit profile.",
+      "instagramStep3": "Tap Links, then Add external link.",
+      "instagramStep4": "Paste the link and tap Done. It shows under your bio.",
+      "openInstagram": "Open Instagram",
+      "pasteIn": "Link copied. Paste it in a {app} chat.",
+      "back": "Back",
+      "done": "Done"
     },
     "published": {
       "title": "You’re live!",
@@ -1377,6 +1492,8 @@
       "copied": "Copied",
       "open": "Open site",
       "nextTitle": "What people add next",
+      "nextHeading": "Next: make it yours",
+      "nextText": "Your site is live. Here’s what people usually add next.",
       "later": "Maybe later",
       "done": "Done",
       "items": {
@@ -1396,9 +1513,13 @@
           "title": "A year of analytics",
           "text": "Who visits, where they come from, what they tap"
         },
-        "pixels": {
-          "title": "Ad pixels and Google Analytics",
-          "text": "Measure your Facebook and TikTok ads"
+        "sites": {
+          "title": "Up to 10 live sites",
+          "text": "One for your shop, your portfolio, your next event"
+        },
+        "protect": {
+          "title": "Password or opening time",
+          "text": "Keep a page private, or have it open at a set time"
         }
       }
     },

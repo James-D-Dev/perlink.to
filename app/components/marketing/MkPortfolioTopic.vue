@@ -122,6 +122,9 @@
         <li>
           <NuxtLink :to="pillar" class="inline-flex rounded-full bg-ink px-4 py-2 text-sm text-paper transition-opacity hover:opacity-85">{{ more.pillarLink }}</NuxtLink>
         </li>
+        <li>
+          <NuxtLink :to="lang === 'vi' ? '/vi/trang-ca-nhan-3d' : '/3d-profile'" class="inline-flex rounded-full bg-sand px-4 py-2 text-sm text-ink transition-colors hover:bg-line">{{ more.profile3d }}</NuxtLink>
+        </li>
         <li v-for="other in others" :key="other.id">
           <NuxtLink :to="topicPath(other, lang)" class="inline-flex rounded-full bg-sand px-4 py-2 text-sm text-ink transition-colors hover:bg-line">{{ other[lang].eyebrow }}</NuxtLink>
         </li>
@@ -166,6 +169,7 @@ const MORE = {
     examplesText: 'Well-known 3D portfolios from around the web, then portfolios you can make on Perlink today, each with its room live.',
     faqTitle: 'Questions',
     related: 'More on 3D portfolios',
+    profile3d: '3D profile page',
   },
   vi: {
     breadcrumb: 'Đường dẫn',
@@ -182,6 +186,7 @@ const MORE = {
     examplesText: 'Những portfolio 3D nổi tiếng trên mạng, rồi những portfolio bạn có thể làm ngay trên Perlink, kèm phòng 3D chạy trực tiếp.',
     faqTitle: 'Câu hỏi',
     related: 'Đọc thêm về portfolio 3D',
+    profile3d: 'Trang cá nhân 3D',
   },
 }
 const more = computed(() => MORE[lang.value])

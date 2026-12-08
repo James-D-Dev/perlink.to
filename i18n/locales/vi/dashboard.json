@@ -105,6 +105,11 @@
         "header": "Đầu trang",
         "blog": "Blog"
       },
+      "roomFirst": {
+        "title": "Trang của bạn đang ở chế độ 3D room trước",
+        "text": "Khi truy cập, khách sẽ thấy phòng 3D đầu tiên và có thể chạm một lần để chuyển sang trang này.",
+        "switch": "Hiện phòng 3D trước"
+      },
       "room": {
         "heading": "Phòng 3D của bạn",
         "objects": "{n} đồ vật. Bày biện phòng và chọn khung cảnh xung quanh theo ý bạn.",
@@ -959,7 +964,7 @@
       "startFree": "Bắt đầu miễn phí",
       "contact": "Liên hệ nâng cấp",
       "contactNote": "Thanh toán online sắp mở. Trong lúc chờ, hãy liên hệ để được nâng cấp.",
-      "payNote": "Thuê bao theo tháng hoặc năm, huỷ bất cứ lúc nào. Gói bật ngay khi thanh toán thành công. Mỗi tài khoản được dùng thử Plus miễn phí một lần trong 7 ngày, không cần thẻ.",
+      "payNote": "Thuê bao theo tháng hoặc năm, huỷ bất cứ lúc nào. Gói bật ngay khi thanh toán thành công. Tài khoản mới còn được dùng thử Plus miễn phí 7 ngày: thêm thẻ, hôm nay không trừ tiền, huỷ bất cứ lúc nào trước khi hết thời gian dùng thử.",
       "status": {
         "free": "Bạn đang dùng gói Miễn phí",
         "paid": "Bạn đang dùng gói {plan}",
@@ -1134,7 +1139,46 @@
         "done": "Đã huỷ gói. Bạn vẫn dùng được {plan} đến {date}.",
         "doneTrial": "Đã huỷ dùng thử, bạn sẽ không bị trừ tiền. {plan} vẫn bật đến {date}.",
         "close": "Đóng",
-        "failed": "Không huỷ được"
+        "failed": "Không huỷ được",
+        "continue": "Tiếp tục",
+        "anyway": "Vẫn huỷ",
+        "back": "Quay lại",
+        "perMonthPrice": "{price}/tháng",
+        "perYear": "{price}/năm",
+        "switchFailed": "Không đổi được gói",
+        "offers": {
+          "starter": {
+            "title": "Chuyển sang Starter thay vì huỷ?",
+            "text": "Starter chỉ {price} (gói {plan} là {current}) mà vẫn giữ những gì đa số mọi người dùng:",
+            "note": "Hôm nay không trừ tiền. Thuê bao chuyển sang Starter ngay, phần chênh lệch được Creem tính vào hoá đơn kỳ sau.",
+            "trialNote": "Hôm nay không trừ tiền. Hết thời gian dùng thử, bạn trả theo giá Starter.",
+            "accept": "Chuyển sang Starter · {price}"
+          },
+          "free": {
+            "title": "Các trang của bạn vẫn còn",
+            "text": "Sau {date}, tài khoản chuyển về gói miễn phí. Tài khoản và các trang vẫn còn nguyên, bạn vẫn sửa được miễn phí. Khi cần, quay lại gói trả phí bất cứ lúc nào.",
+            "confirm": "Huỷ và dùng gói miễn phí"
+          },
+          "feature": {
+            "title": "Cho chúng mình biết còn thiếu gì",
+            "text": "Tin nhắn gửi thẳng tới đội ngũ Perlink. Chúng mình đọc hết và trả lời bạn trong khung chat hỗ trợ.",
+            "placeholder": "Bạn cần Perlink làm được gì?",
+            "accept": "Gửi và giữ gói {plan}"
+          },
+          "help": {
+            "title": "Để chúng mình giúp trước nhé",
+            "text": "Kể cho chúng mình điều gì làm bạn vướng. Người thật sẽ trả lời trong khung chat hỗ trợ, thường trong vòng một ngày.",
+            "accept": "Chat với hỗ trợ"
+          }
+        },
+        "switched": {
+          "title": "Đang chuyển bạn sang Starter",
+          "text": "Vài giây nữa gói sẽ đổi, từ giờ là {price}. Cảm ơn bạn đã ở lại!"
+        },
+        "kept": {
+          "title": "Cảm ơn bạn đã ở lại!",
+          "text": "Chúng mình đã nhận tin nhắn và sẽ trả lời trong khung chat hỗ trợ."
+        }
       },
       "usdNoteBank": "Giá theo đô la Mỹ, có thể cộng thuế khi thanh toán. Tại Việt Nam bạn cũng có thể chuyển khoản (VietQR) bằng VND.",
       "switch": {
@@ -1142,6 +1186,22 @@
         "text": "Gói của bạn đổi từ {from} sang {to} ngay bây giờ. Phần chênh lệch cho thời gian còn lại của kỳ này được tính ngay.",
         "confirm": "Đổi gói",
         "done": "Bạn đã chuyển sang gói {plan}"
+      },
+      "birthdayPass": {
+        "name": "Gói Sinh nhật",
+        "badge": "Trả một lần",
+        "title": "Gói Sinh nhật",
+        "text": "Đủ mọi thứ cho trang mừng sinh nhật, trả một lần. Không gia hạn, không trừ tiền hằng tháng.",
+        "price": "{price} một lần",
+        "perks": [
+          "3 tháng gói Starter: giao diện Pro, đặt mật khẩu hoặc giờ mở trang để tạo bất ngờ, video phòng 3D không logo",
+          "Biết ai đã mở trang, và nhận tin báo ngay khi họ mở",
+          "Bộ phòng Sinh nhật 3D (bánh kem có nến, bóng bay, tháp quà…), dùng mãi mãi",
+          "Hết 3 tháng, trang vẫn online ở gói miễn phí"
+        ],
+        "buy": "Mua Gói Sinh nhật",
+        "included": "Gói hiện tại của bạn đã có đủ mọi thứ trong Gói Sinh nhật.",
+        "history": "Gói Sinh nhật"
       },
       "weddingPass": {
         "name": "Gói Đám cưới",
@@ -1160,6 +1220,34 @@
         "once": "một lần",
         "noRenew": "Trả một lần, không tự gia hạn.",
         "history": "Gói Đám cưới"
+      },
+      "entry": "Khởi đầu tiết kiệm",
+      "saveYearly": "tiết kiệm {amount}",
+      "saveWithYearly": "Trả theo năm, tiết kiệm {amount}",
+      "trialCta": "Dùng thử miễn phí {n} ngày",
+      "trialFine": "Hôm nay không trừ tiền · sau đó {price}/tháng · huỷ bất cứ lúc nào",
+      "payNow": "hoặc đăng ký luôn",
+      "trust": {
+        "secure": "Thanh toán thẻ an toàn qua Creem (Visa, Mastercard, Apple Pay, Google Pay)",
+        "secureShort": "Thanh toán thẻ an toàn qua Creem",
+        "cancel": "Huỷ bất cứ lúc nào ngay trong trang quản lý",
+        "refund": "Hoàn tiền trong 7 ngày",
+        "refundLink": "Chính sách hoàn tiền"
+      },
+      "compare": {
+        "title": "So sánh các gói",
+        "liveSites": "Số trang đang bật",
+        "proThemes": "Theme Pro",
+        "password": "Đặt mật khẩu hoặc hẹn giờ mở trang",
+        "customDomain": "Tên miền riêng",
+        "badge": "Gỡ dòng “Tạo bằng Perlink”",
+        "tracking": "Facebook & TikTok Pixel, Google Analytics",
+        "analytics": "Lưu thống kê",
+        "soon": "Sắp có",
+        "yes": "Có",
+        "no": "Không có",
+        "days": "{n} ngày",
+        "years": "{n} năm"
       },
       "nudge": {
         "tryFree": "Dùng thử miễn phí"
@@ -1295,7 +1383,12 @@
       "opensLabel": "Mở lúc",
       "clear": "Xoá",
       "opensHelp": "Trước giờ đó, khách thấy đồng hồ đếm ngược. Có hiệu lực khi bạn xuất bản.",
-      "opensSet": "Khách thấy đồng hồ đếm ngược tới {date}. Có hiệu lực khi bạn xuất bản."
+      "opensSet": "Khách thấy đồng hồ đếm ngược tới {date}. Có hiệu lực khi bạn xuất bản.",
+      "lapseGraceTitle": "Gói của bạn đã hết hạn",
+      "lapseGraceText": "Mật khẩu của trang này còn dùng được đến {date}. Sau đó trang sẽ bị ẩn cho đến khi bạn gỡ mật khẩu hoặc nâng cấp.",
+      "lapsePausedTitle": "Trang này đang bị ẩn",
+      "lapsePausedText": "Mật khẩu cần gói trả phí. Gỡ mật khẩu hoặc nâng cấp để khách xem lại được trang.",
+      "lapseRemove": "Gỡ mật khẩu"
     },
     "earn": {
       "title": "Kiếm tiền cùng Perlink",
@@ -1367,8 +1460,30 @@
       "lockedTitle": "Xem ai đã mở thiệp",
       "lockedText": "{opened}/{total} khách đã mở thiệp. Gói Đám cưới (hoặc gói trả phí bất kỳ) cho bạn biết là ai, mở lúc nào, và báo ngay khi có khách mở.",
       "lockedButton": "Xem Gói Đám cưới",
+      "lockedButtonBirthday": "Xem Gói Sinh nhật",
       "telegramHint": "Nhận tin Telegram khi khách mở thiệp.",
       "failed": "Không cập nhật được danh sách khách"
+    },
+    "shareSheet": {
+      "titleLive": "Trang của bạn đã lên sóng!",
+      "title": "Chia sẻ trang của bạn",
+      "lead": "Trang được chia sẻ mới có người xem. Đặt link ở nơi mọi người vẫn tìm thấy bạn.",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép",
+      "native": "Chia sẻ…",
+      "qrTitle": "Mã QR",
+      "qrText": "Để in ấn, đặt ở quầy, trên bao bì hay trong slide.",
+      "qrDownload": "Tải PNG",
+      "instagram": "Bio Instagram",
+      "instagramTitle": "Thêm vào bio Instagram",
+      "instagramStep1": "Đã sao chép link của bạn.",
+      "instagramStep2": "Trong Instagram, mở trang cá nhân và chạm Chỉnh sửa trang cá nhân.",
+      "instagramStep3": "Chạm Liên kết, rồi Thêm liên kết ngoài.",
+      "instagramStep4": "Dán link và chạm Xong. Link sẽ hiện dưới bio của bạn.",
+      "openInstagram": "Mở Instagram",
+      "pasteIn": "Đã sao chép link. Dán vào một cuộc trò chuyện {app}.",
+      "back": "Quay lại",
+      "done": "Xong"
     },
     "published": {
       "title": "Trang đã lên sóng!",
@@ -1377,6 +1492,8 @@
       "copied": "Đã sao chép",
       "open": "Mở trang",
       "nextTitle": "Mọi người thường thêm tiếp",
+      "nextHeading": "Tiếp theo: biến trang thành của riêng bạn",
+      "nextText": "Trang đã lên sóng. Đây là những gì mọi người thường thêm tiếp.",
       "later": "Để sau",
       "done": "Xong",
       "items": {
@@ -1396,9 +1513,13 @@
           "title": "Thống kê cả năm",
           "text": "Ai ghé thăm, đến từ đâu, bấm vào gì"
         },
-        "pixels": {
-          "title": "Pixel quảng cáo và Google Analytics",
-          "text": "Đo hiệu quả quảng cáo Facebook và TikTok"
+        "sites": {
+          "title": "Tối đa 10 trang đang chạy",
+          "text": "Một trang cho cửa hàng, hồ sơ, sự kiện sắp tới"
+        },
+        "protect": {
+          "title": "Mật khẩu hoặc giờ mở trang",
+          "text": "Giữ trang riêng tư, hoặc để trang tự mở đúng giờ"
         }
       }
     },

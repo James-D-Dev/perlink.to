@@ -102,35 +102,170 @@ export const EMAIL_TEMPLATES: TemplateDef[] = [
         heading: 'Ready when you are, {{name}}',
         body: 'You signed up for Perlink but haven’t made your site yet. It’s quicker than it looks: pick a theme, add your links, and it’s live.\n\nA few ideas to start from:\n\n- **Link in bio** for Instagram or TikTok\n- **Personal page** with your photos and contact buttons\n- **3D room** that visitors can walk around\n- **Birthday, wedding or Valentine** page for someone special\n\n{{button}}\n\nSee you inside,\n**The Perlink team**',
         button: 'Make my site',
-        note: 'This is the only reminder we’ll send. Stuck on something? Reply and tell us.',
+        note: 'We won’t remind you about this again. Stuck on something? Reply and tell us.',
       },
       vi: {
         subject: 'Trang Perlink của bạn chỉ cách 2 phút',
         heading: 'Sẵn sàng khi bạn sẵn sàng, {{name}}',
         body: 'Bạn đã đăng ký Perlink nhưng chưa tạo trang. Nhanh hơn bạn nghĩ: chọn một theme, thêm link, vậy là trang đã lên sóng.\n\nVài ý tưởng để bắt đầu:\n\n- **Link in bio** cho Instagram hoặc TikTok\n- **Trang cá nhân** với ảnh và nút liên hệ\n- **Phòng 3D** để khách dạo quanh\n- **Trang sinh nhật, cưới hoặc Valentine** tặng người đặc biệt\n\n{{button}}\n\nHẹn gặp bạn bên trong,\n**Đội ngũ Perlink**',
         button: 'Tạo trang của tôi',
-        note: 'Đây là lời nhắc duy nhất chúng tôi gửi. Đang vướng chỗ nào? Trả lời email này để kể cho chúng tôi.',
+        note: 'Chúng tôi sẽ không nhắc lại việc này. Đang vướng chỗ nào? Trả lời email này để kể cho chúng tôi.',
       },
       zh: {
         subject: '只需 2 分钟，你的 Perlink 网站就能上线',
         heading: '{{name}}，随时等你开始',
         body: '你已经注册了 Perlink，但还没有创建网站。其实比想象中更快：选一个主题，加上你的链接，网站就上线了。\n\n几个灵感供你参考：\n\n- **Link in bio**，放在 Instagram、TikTok 或小红书的简介里\n- **个人主页**，展示你的照片和联系按钮\n- **3D 房间**，访客可以在里面四处走走\n- **生日、婚礼或情人节**页面，送给特别的人\n\n{{button}}\n\n我们等你，\n**Perlink 团队**',
         button: '创建我的网站',
-        note: '这是我们唯一一次提醒。遇到问题了？回复这封邮件告诉我们。',
+        note: '这件事我们只提醒这一次。遇到问题了？回复这封邮件告诉我们。',
       },
       ja: {
         subject: 'Perlink のサイトは 2 分で作れます',
         heading: '{{name}}さん、準備ができたらいつでもどうぞ',
         body: 'Perlink にご登録いただきましたが、まだサイトが作成されていないようです。思っているより簡単です。テーマを選んでリンクを追加すれば、すぐに公開できます。\n\nこんなサイトから始めてみませんか。\n\n- Instagram や TikTok 用の **リンクまとめ（Link in bio）**\n- 写真や連絡先ボタンを載せた **個人ページ**\n- 訪れた人が歩き回れる **3D ルーム**\n- 大切な人に贈る **誕生日・結婚式・バレンタイン** のページ\n\n{{button}}\n\nお待ちしています。\n**Perlink チーム**',
         button: 'サイトを作成する',
-        note: 'リマインドはこの一通だけです。お困りのことがあれば、このメールに返信してお知らせください。',
+        note: 'このリマインドはこの一通だけです。お困りのことがあれば、このメールに返信してお知らせください。',
       },
       ko: {
         subject: 'Perlink 사이트, 2분이면 만들 수 있어요',
         heading: '{{name}}님, 준비되면 언제든 시작하세요',
         body: 'Perlink에 가입하셨지만 아직 사이트를 만들지 않으셨어요. 생각보다 빨라요. 테마를 고르고 링크를 추가하면 바로 공개돼요.\n\n이런 아이디어로 시작해 보세요.\n\n- Instagram이나 TikTok용 **링크 인 바이오**\n- 사진과 연락 버튼을 담은 **개인 페이지**\n- 방문자가 둘러볼 수 있는 **3D 룸**\n- 특별한 사람을 위한 **생일, 결혼식, 발렌타인** 페이지\n\n{{button}}\n\n곧 만나요,\n**Perlink 팀**',
         button: '내 사이트 만들기',
-        note: '이 알림은 한 번만 보내드려요. 막히는 부분이 있나요? 이 메일에 답장으로 알려 주세요.',
+        note: '이 일로는 한 번만 알려 드려요. 막히는 부분이 있나요? 이 메일에 답장으로 알려 주세요.',
+      },
+    },
+  },
+  {
+    id: 'nudge_draft',
+    name: 'Draft not published',
+    description: 'Sent once to people whose first site was made 2 to 30 days ago and who have nothing live yet. From the founder; the button opens their editor.',
+    audience: 'user',
+    variables: { name: 'Linh', site: 'Linh’s studio', link: 'perlink.to/linh' },
+    sampleUrl: 'https://perlink.to/dashboard/site/linh',
+    defaults: {
+      en: {
+        subject: 'Your Perlink site is still a draft',
+        heading: '',
+        body: 'Hi {{name}}, it’s Duc, I make Perlink.\n\nYou started **{{site}}** a few days ago, but it’s still a draft, so nobody can see it yet. Once you publish, it lives at **{{link}}** and you can put it in your bio or send it to anyone.\n\nIt doesn’t have to be perfect. You can keep editing after it’s live, and every change shows up straight away.\n\n{{button}}\n\nIf something got in the way (a bug, a missing feature, something confusing), just reply. I read every email.\n\nDuc\nFounder, Perlink',
+        button: 'Finish and publish',
+        note: 'Just this one email about it.',
+      },
+      vi: {
+        subject: 'Trang Perlink của bạn vẫn đang là bản nháp',
+        heading: '',
+        body: 'Chào {{name}}, mình là Đức, người làm ra Perlink.\n\nVài hôm trước bạn đã bắt đầu làm **{{site}}**, nhưng trang vẫn đang là bản nháp nên chưa ai xem được. Khi bạn đăng, trang sẽ có địa chỉ **{{link}}** để gắn vào bio hoặc gửi cho bất kỳ ai.\n\nKhông cần hoàn hảo đâu. Đăng rồi bạn vẫn sửa tiếp được, sửa đến đâu trang cập nhật đến đó.\n\n{{button}}\n\nNếu có gì làm bạn khựng lại (lỗi, thiếu tính năng, chỗ nào khó hiểu), bạn cứ trả lời email này. Mình đọc hết từng thư.\n\nĐức\nNhà sáng lập Perlink',
+        button: 'Hoàn thiện và đăng trang',
+        note: 'Chỉ một email về chuyện này thôi.',
+      },
+      zh: {
+        subject: '你的 Perlink 网站还是草稿',
+        heading: '',
+        body: '{{name}}，你好，我是 Duc，Perlink 的创始人。\n\n几天前你开始制作 **{{site}}**，但它还是草稿，别人暂时看不到。发布之后，它的地址就是 **{{link}}**，可以放进个人简介，或发给任何人。\n\n不必做到完美。发布后也能继续编辑，改动会立即生效。\n\n{{button}}\n\n如果遇到了什么阻碍（bug、缺少的功能、看不懂的地方），直接回复这封邮件就好，每一封我都会看。\n\nDuc\nPerlink 创始人',
+        button: '完成并发布',
+        note: '关于这件事，只有这一封邮件。',
+      },
+      ja: {
+        subject: 'Perlink のサイトがまだ下書きのままです',
+        heading: '',
+        body: '{{name}}さん、こんにちは。Perlink を作っている Duc です。\n\n数日前に **{{site}}** を作り始めていただきましたが、まだ下書きのため、ほかの人からは見えない状態です。公開すると **{{link}}** でアクセスできるようになり、プロフィールに載せたり、誰にでも送ったりできます。\n\n完璧でなくても大丈夫です。公開後も編集を続けられ、変更はすぐに反映されます。\n\n{{button}}\n\nもし何かで手が止まっていたら（不具合、足りない機能、わかりにくいところなど）、このメールに返信してください。すべて私が目を通しています。\n\nDuc\nPerlink 創業者',
+        button: '仕上げて公開する',
+        note: 'このご案内は一度だけです。',
+      },
+      ko: {
+        subject: 'Perlink 사이트가 아직 임시 저장 상태예요',
+        heading: '',
+        body: '{{name}}님, 안녕하세요. Perlink를 만들고 있는 Duc입니다.\n\n며칠 전 **{{site}}** 사이트를 만들기 시작하셨는데, 아직 임시 저장 상태라 다른 사람은 볼 수 없어요. 공개하면 **{{link}}** 주소가 생기고, 프로필에 넣거나 누구에게나 보낼 수 있어요.\n\n완벽하지 않아도 괜찮아요. 공개한 뒤에도 계속 수정할 수 있고, 바뀐 내용은 바로 반영돼요.\n\n{{button}}\n\n혹시 막히는 부분이 있었다면(오류, 없는 기능, 헷갈리는 부분 등) 이 메일에 답장해 주세요. 모든 답장을 제가 직접 읽어요.\n\nDuc\nPerlink 창업자',
+        button: '마무리하고 공개하기',
+        note: '이 안내는 한 번만 보내드려요.',
+      },
+    },
+  },
+  {
+    id: 'nudge_live_trial',
+    name: 'Live site: try Plus',
+    description: 'Sent once to people on the free plan who haven’t had a trial, when a live site has 10+ views (or 2+ views and has been up 3+ days). Offers the free card trial.',
+    audience: 'user',
+    variables: { name: 'Linh', site: 'Linh’s studio', link: 'perlink.to/linh', views: '42', plan: 'Plus', days: '7' },
+    sampleUrl: 'https://perlink.to/dashboard/upgrade?plan=plus',
+    defaults: {
+      en: {
+        subject: 'Your site has been opened {{views}} times',
+        heading: '',
+        body: 'Hi {{name}},\n\n**{{link}}** has been opened **{{views}} times** so far. That’s real people looking at something you made, so it’s a good moment to see what more it can do.\n\nYou can try **{{plan}}** free for {{days}} days:\n\n- Your own domain (like yourname.com)\n- Up to 10 live sites\n- Pro themes, a password or an opening time\n- A full year of visitor stats\n\nYou add a card to start, nothing is charged for {{days}} days, and you can cancel from your dashboard any time before then. If it’s not for you, you simply go back to the free plan.\n\n{{button}}\n\nAny questions, just reply. It comes straight to me.\n\nDuc\nFounder, Perlink',
+        button: 'Try {{plan}} free for {{days}} days',
+        note: '',
+      },
+      vi: {
+        subject: 'Trang của bạn đã được mở {{views}} lần',
+        heading: '',
+        body: 'Chào {{name}},\n\n**{{link}}** đã được mở **{{views}} lần** rồi. Đó là những người thật đang xem thứ bạn làm ra, nên đây là lúc hay để thử xem trang còn làm được gì nữa.\n\nBạn có thể dùng thử gói **{{plan}}** miễn phí {{days}} ngày:\n\n- Tên miền riêng (kiểu tenban.com)\n- Tối đa 10 trang đang đăng\n- Theme Pro, đặt mật khẩu hoặc giờ mở trang\n- Thống kê lượt xem cả năm\n\nBạn thêm thẻ để bắt đầu, {{days}} ngày đầu không bị trừ tiền, và có thể huỷ ngay trong trang quản lý bất cứ lúc nào trước khi hết hạn. Nếu thấy không hợp, bạn chỉ đơn giản quay về gói miễn phí.\n\n{{button}}\n\nCó gì thắc mắc, bạn cứ trả lời email này, thư sẽ đến thẳng chỗ mình.\n\nĐức\nNhà sáng lập Perlink',
+        button: 'Dùng thử {{plan}} miễn phí {{days}} ngày',
+        note: '',
+      },
+      zh: {
+        subject: '你的网站已被打开 {{views}} 次',
+        heading: '',
+        body: '{{name}}，你好：\n\n**{{link}}** 到目前为止已被打开 **{{views}} 次**。这些都是真实的人在看你做的东西，现在正是看看它还能做什么的好时机。\n\n你可以免费试用 **{{plan}}** {{days}} 天：\n\n- 绑定自己的域名（比如 yourname.com）\n- 最多 10 个上线的网站\n- Pro 主题、访问密码或定时开放\n- 一整年的访问统计\n\n开始时需要添加一张卡，{{days}} 天内不会扣任何费用，到期前随时可以在控制台取消。如果觉得不合适，回到免费版就好。\n\n{{button}}\n\n有任何问题，直接回复这封邮件，它会直接到我这里。\n\nDuc\nPerlink 创始人',
+        button: '免费试用 {{plan}} {{days}} 天',
+        note: '',
+      },
+      ja: {
+        subject: 'あなたのサイトが {{views}} 回ひらかれました',
+        heading: '',
+        body: '{{name}}さん、こんにちは。\n\n**{{link}}** はこれまでに **{{views}} 回** ひらかれています。あなたが作ったものを、実際に人が見てくれているということです。サイトでできることを少し広げてみるのに、ちょうどいいタイミングかもしれません。\n\n**{{plan}}** プランを {{days}} 日間無料でお試しいただけます。\n\n- 独自ドメイン（yourname.com など）\n- 公開できるサイトは最大 10 件\n- Pro テーマ、パスワードや公開時間の設定\n- 1 年分のアクセス解析\n\n開始時にカードの登録が必要ですが、{{days}} 日間は一切請求されません。期間中はダッシュボードからいつでも解約できます。合わなければ、無料プランに戻るだけです。\n\n{{button}}\n\nご質問があれば、このメールに返信してください。私に直接届きます。\n\nDuc\nPerlink 創業者',
+        button: '{{plan}} を {{days}} 日間無料で試す',
+        note: '',
+      },
+      ko: {
+        subject: '내 사이트가 {{views}}번 열렸어요',
+        heading: '',
+        body: '{{name}}님, 안녕하세요.\n\n**{{link}}** 페이지가 지금까지 **{{views}}번** 열렸어요. 직접 만든 사이트를 실제로 사람들이 보고 있다는 뜻이에요. 사이트로 할 수 있는 걸 더 넓혀 보기 좋은 때예요.\n\n**{{plan}}** 플랜을 {{days}}일 동안 무료로 써 보실 수 있어요.\n\n- 나만의 도메인 연결 (예: yourname.com)\n- 최대 10개 사이트 공개\n- Pro 테마, 비밀번호나 공개 시간 설정\n- 1년치 방문 통계\n\n시작할 때 카드를 등록하지만 {{days}}일 동안은 결제되지 않고, 그 전에 대시보드에서 언제든 해지할 수 있어요. 맞지 않으면 그냥 무료 플랜으로 돌아가요.\n\n{{button}}\n\n궁금한 점은 이 메일에 답장해 주세요. 저에게 바로 와요.\n\nDuc\nPerlink 창업자',
+        button: '{{plan}} {{days}}일 무료로 써 보기',
+        note: '',
+      },
+    },
+  },
+  {
+    id: 'nudge_trial_ended',
+    name: 'Trial ended: what was missing?',
+    description: 'Sent once, 1 to 21 days after a card trial ended without a payment, unless they already wrote why when cancelling. Asks why (replies land in Superadmin → Emails) and mentions Starter.',
+    audience: 'user',
+    variables: { name: 'Linh', plan: 'Plus', price: '$6' },
+    sampleUrl: 'https://perlink.to/dashboard/upgrade?plan=starter',
+    defaults: {
+      en: {
+        subject: 'Can I ask you one thing?',
+        heading: '',
+        body: 'Hi {{name}},\n\nYour {{plan}} trial ended and you decided not to keep it. That’s completely fine, and you weren’t charged anything.\n\nI’d really like to know why, though. Was something missing, confusing, or just too expensive? A line or two in reply is plenty. I read every answer myself, and they decide what I build next.\n\nIf {{plan}} was more than you need, **Starter** is {{price}} a month: Pro themes, up to 3 live sites, a password or an opening time, and a shop.\n\n{{button}}\n\nThanks for giving it a try,\nDuc\nFounder, Perlink',
+        button: 'See Starter',
+        note: '',
+      },
+      vi: {
+        subject: 'Cho mình hỏi bạn một câu nhé?',
+        heading: '',
+        body: 'Chào {{name}},\n\nGói dùng thử {{plan}} của bạn đã kết thúc và bạn quyết định không tiếp tục. Hoàn toàn không sao cả, và bạn không bị trừ đồng nào.\n\nNhưng mình rất muốn biết lý do. Thiếu tính năng gì, có chỗ nào khó dùng, hay đơn giản là giá cao quá? Bạn trả lời email này vài dòng là đủ. Mình tự đọc từng thư, và chính những câu trả lời này quyết định mình làm gì tiếp theo.\n\nNếu {{plan}} nhiều hơn mức bạn cần, gói **Starter** chỉ {{price}} một tháng: theme Pro, tối đa 3 trang đang đăng, đặt mật khẩu hoặc giờ mở trang, và cửa hàng.\n\n{{button}}\n\nCảm ơn bạn đã dùng thử,\nĐức\nNhà sáng lập Perlink',
+        button: 'Xem gói Starter',
+        note: '',
+      },
+      zh: {
+        subject: '可以问你一个问题吗？',
+        heading: '',
+        body: '{{name}}，你好：\n\n你的 {{plan}} 试用已经结束，你决定不继续使用。这完全没关系，你也没有被扣任何费用。\n\n不过我很想知道原因。是缺了什么功能、有地方不好用，还是价格太高？回复一两句就好。每一封回复我都会亲自看，它们决定了我接下来做什么。\n\n如果 {{plan}} 超出了你的需要，**Starter** 每月只要 {{price}}：Pro 主题、最多 3 个上线的网站、访问密码或定时开放，还有商店功能。\n\n{{button}}\n\n谢谢你愿意试一试，\nDuc\nPerlink 创始人',
+        button: '看看 Starter',
+        note: '',
+      },
+      ja: {
+        subject: 'ひとつだけ、お聞きしてもいいですか？',
+        heading: '',
+        body: '{{name}}さん、こんにちは。\n\n{{plan}} の無料お試しが終了し、継続はされませんでした。まったく問題ありませんし、料金も一切発生していません。\n\nただ、理由をぜひ教えていただけないでしょうか。足りない機能があったのか、使いにくいところがあったのか、それとも価格が高すぎたのか。このメールに一言二言返信いただくだけで十分です。返信はすべて私自身が読んでいて、次に何を作るかを決める手がかりにしています。\n\n{{plan}} では多すぎるようでしたら、**Starter** は月 {{price}} です。Pro テーマ、最大 3 件のサイト公開、パスワードや公開時間の設定、ショップ機能が使えます。\n\n{{button}}\n\nお試しいただき、ありがとうございました。\nDuc\nPerlink 創業者',
+        button: 'Starter を見る',
+        note: '',
+      },
+      ko: {
+        subject: '한 가지만 여쭤봐도 될까요?',
+        heading: '',
+        body: '{{name}}님, 안녕하세요.\n\n{{plan}} 무료 체험이 끝났고, 계속 이용하지 않기로 하셨네요. 전혀 괜찮아요. 결제된 금액도 없어요.\n\n다만 이유가 정말 궁금해요. 부족한 기능이 있었는지, 쓰기 불편한 부분이 있었는지, 아니면 가격이 부담됐는지요. 이 메일에 한두 줄만 답장해 주셔도 충분해요. 모든 답장을 제가 직접 읽고, 다음에 무엇을 만들지 정하는 데 반영해요.\n\n{{plan}} 플랜이 필요 이상이었다면, **Starter**는 월 {{price}}예요. Pro 테마, 최대 3개 사이트 공개, 비밀번호나 공개 시간 설정, 상점 기능을 쓸 수 있어요.\n\n{{button}}\n\n써 봐 주셔서 고마워요,\nDuc\nPerlink 창업자',
+        button: 'Starter 보기',
+        note: '',
       },
     },
   },
@@ -430,6 +565,15 @@ export const DEFAULT_LAYOUT: EmailLayout = {
   },
 }
 
+/** The way out, under tips and offers (utils/nudges): a lead-in and the link's words */
+export const UNSUBSCRIBE_WORDS: Record<AppLanguage, { lead: string; link: string }> = {
+  en: { lead: 'Don’t want tips and offers from Perlink?', link: 'Unsubscribe' },
+  vi: { lead: 'Không muốn nhận gợi ý và ưu đãi từ Perlink?', link: 'Huỷ đăng ký' },
+  zh: { lead: '不想再收到 Perlink 的建议和优惠？', link: '退订' },
+  ja: { lead: 'Perlink からのヒントやご案内が不要な場合は', link: '配信停止' },
+  ko: { lead: 'Perlink의 팁과 혜택 메일을 그만 받고 싶으신가요?', link: '수신 거부' },
+}
+
 const templateKey = (id: string) => `email_template:${id}`
 const LAYOUT_KEY = 'email_layout'
 
@@ -543,8 +687,13 @@ export function renderLayout(opts: {
   bodyHtml: string
   button?: { label: string; url: string }
   note?: string
+  /** A link to stop tips and offers, shown in the footer */
+  unsubscribeUrl?: string
 }) {
   const { layout, lang } = opts
+  const unsubscribe = opts.unsubscribeUrl
+    ? `<br>${escapeHtml(UNSUBSCRIBE_WORDS[lang].lead)} <a href="${escapeHtml(opts.unsubscribeUrl)}" style="color:#9b948c;text-decoration:underline">${escapeHtml(UNSUBSCRIBE_WORDS[lang].link)}</a>`
+    : ''
   const accent = layout.accent
   const button = opts.button?.label && opts.button.url
     ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 24px"><tr><td style="border-radius:999px;background:${accent}">
@@ -577,7 +726,7 @@ ${opts.note ? `<p style="margin:8px 0 0;padding-top:18px;border-top:1px solid #e
 </td></tr>
 <tr><td style="padding:22px 8px 0;text-align:center;font-family:${FONT};font-size:12px;line-height:1.6;color:#9b948c">
 ${escapeHtml(layout.footer[lang] ?? DEFAULT_LAYOUT.footer[lang])}<br>
-<a href="https://perlink.to" style="color:#9b948c;text-decoration:underline">perlink.to</a> · <a href="mailto:support@perlink.to" style="color:#9b948c;text-decoration:underline">support@perlink.to</a>
+<a href="https://perlink.to" style="color:#9b948c;text-decoration:underline">perlink.to</a> · <a href="mailto:support@perlink.to" style="color:#9b948c;text-decoration:underline">support@perlink.to</a>${unsubscribe}
 </td></tr>
 </table>
 </td></tr></table>
@@ -592,6 +741,8 @@ export async function renderTemplate(event: H3Event, id: string, lang: AppLangua
   /** Words to use instead of the saved ones (the editor's preview) */
   words?: Partial<TemplateWords>
   layout?: EmailLayout
+  /** Tips and offers carry a way out (utils/unsubscribe) */
+  unsubscribeUrl?: string
 }) {
   const words = { ...(await getTemplateWords(event, id, lang)), ...(opts.words ?? {}) }
   const layout = opts.layout ?? await getLayout(event)
@@ -612,6 +763,7 @@ export async function renderTemplate(event: H3Event, id: string, lang: AppLangua
     bodyHtml: textToHtml(body, { accent: layout.accent }) + detailsTable(rows),
     button: opts.buttonUrl && buttonLabel ? { label: buttonLabel, url: opts.buttonUrl } : undefined,
     note: note || undefined,
+    unsubscribeUrl: opts.unsubscribeUrl,
   })
   const text = [
     heading,
@@ -619,6 +771,7 @@ export async function renderTemplate(event: H3Event, id: string, lang: AppLangua
     rows.map(([label, value]) => `${label}: ${value}`).join('\n'),
     opts.buttonUrl && buttonLabel ? `${buttonLabel}: ${opts.buttonUrl}` : '',
     note,
+    opts.unsubscribeUrl ? `${UNSUBSCRIBE_WORDS[lang].lead} ${UNSUBSCRIBE_WORDS[lang].link}: ${opts.unsubscribeUrl}` : '',
   ].filter(Boolean).join('\n\n')
   return { subject, html, text }
 }

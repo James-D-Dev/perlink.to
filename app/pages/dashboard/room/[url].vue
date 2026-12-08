@@ -33,6 +33,16 @@
     <!-- The room editor has its own layout: the plan and pack prompts live here too -->
     <BillingUpgradeDialog />
     <BillingPackDialog />
+    <!-- A site that just went live: share it -->
+    <SiteShareSheet
+      v-if="bioPage"
+      v-model:open="shareOpen"
+      live
+      :username="bioPage.username"
+      :title="bioPage.title || undefined"
+      :language="bioPage.themeConfig.language"
+    />
+    <!-- Then, for the account's first live site on the free plan: what's next -->
     <SitePublishedSheet />
   </div>
 </template>
@@ -121,23 +131,31 @@ async function saveRoomPicture() {
   }
 }
 
+// Opened when a site goes live for the first time
+const shareOpen = ref(false)
+const firstPublish = useFirstPublish()
+watch(shareOpen, (isOpen) => {
+  if (!isOpen) firstPublish.release()
+})
+
 async function publish(): Promise<boolean> {
+  const firstTime = !bioPage.value?.isPublished
   publishing.value = true
   try {
     // Publishing saves first; only the publish result gets a toast
     if (!(await save({ silent: true }))) return false
-    const wasLive = !!bioPage.value?.isPublished
     await $fetch(`/api/admin/bio/${username.value}/publish`, { method: 'POST' as const })
     if (bioPage.value) bioPage.value = { ...bioPage.value, isPublished: true, hasDraft: false }
     useAnalytics().track('publish_site', { from: 'room' })
-    // The account's first live site gets its own moment instead of a toast
-    if (!wasLive && await useFirstPublish().offer(username.value)) return true
+    // The account's first live site: what's next, once the share sheet closes
+    if (firstTime) await firstPublish.offer(username.value, { afterShare: true })
     toast.add({
       title: t('room.toast.published'),
       description: t('room.toast.publishedText', { name: username.value }),
       color: 'success',
       actions: [{ label: t('room.toast.view'), onClick: () => { window.open(`/${username.value}`, '_blank') } }],
     })
+    if (firstTime) shareOpen.value = true
     return true
   } catch (error: any) {
     if (useUpgradePrompt().fromError(error)) return false

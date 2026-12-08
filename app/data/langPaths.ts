@@ -3,6 +3,7 @@ import { USE_CASE_PAIRS } from './useCases'
 import { ABOUT_PAIR, GUIDE_PAIRS } from './guides'
 import { PORTFOLIO_PAIRS } from './portfolio3d/paths'
 import { WEDDING_PAIRS } from './weddingGuides/paths'
+import { COMPARE_PAIRS } from './compare'
 
 // Addresses of Perlink's marketing pages in each language. English is at the
 // root, Vietnamese under /vi with its own slugs, Chinese, Japanese and Korean
@@ -38,6 +39,7 @@ export const LANG_SETS: LangPaths[] = [
   everyLanguage(ABOUT_PAIR),
   ...PORTFOLIO_PAIRS.map(enVi),
   ...WEDDING_PAIRS.map(enVi),
+  ...COMPARE_PAIRS.map(enVi),
 ]
 
 const clean = (path: string) => {

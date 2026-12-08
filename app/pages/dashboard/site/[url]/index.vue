@@ -129,6 +129,9 @@
       </template>
 
       <!-- Bio Editor (Step 2) -->
+      <!-- A password the plan no longer covers (the site is hidden after the grace days) -->
+      <SitePasswordLapse v-if="step === 'edit' && existingBio?.username" :username="existingBio.username" />
+
       <!-- Made from a template in one click: still on its temporary address.
            Phones: icon and text, the button full width underneath -->
       <div
@@ -218,6 +221,23 @@
             <div class="rounded-3xl bg-paper p-4 ring-1 ring-line sm:p-6 lg:col-span-7">
               <h2 class="mb-5 hidden text-xl font-semibold text-ink lg:block">{{ editorTabs.find((tab) => tab.value === pane)?.label }}</h2>
               <template v-if="pane === 'content'">
+                <!-- The page isn't what visitors see first: say so, and let it be switched -->
+                <div v-if="pageMode === '3d'" class="mb-4 flex items-start gap-3 rounded-2xl bg-violet-50 p-3 ring-1 ring-violet-200 sm:p-4 dark:bg-violet-400/10 dark:ring-violet-300/25">
+                  <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-300">
+                    <UIcon name="i-lucide-box" class="size-5" />
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-sm font-medium text-violet-950 dark:text-violet-100">{{ t('dashboard.editor.roomFirst.title') }}</p>
+                    <p class="mt-0.5 text-sm text-violet-900/75 dark:text-violet-100/75">{{ t('dashboard.editor.roomFirst.text') }}</p>
+                  </div>
+                  <USwitch
+                    :model-value="true"
+                    class="mt-1.5 shrink-0"
+                    :aria-label="t('dashboard.editor.roomFirst.switch')"
+                    @update:model-value="setPageMode($event ? '3d' : '2d')"
+                  />
+                </div>
+
                 <!-- Phones: the page itself (tap a part to change it) or the
                      list of sections (to reorder, hide, add) -->
                 <div v-if="swipeable && !isEmptyPage" class="mb-4 grid grid-cols-2 gap-1 rounded-full bg-sand p-1 ring-1 ring-line lg:hidden" role="tablist">
@@ -699,6 +719,17 @@
           :title="bioData.title"
           :theme-config="bioData.themeConfig"
           :blocks="bioData.blocks"
+        />
+
+        <!-- Share: opens by itself when the site first goes live -->
+        <SiteShareSheet
+          v-if="existingBio?.username"
+          v-model:open="shareOpen"
+          :live="shareLive"
+          :username="existingBio.username"
+          :title="bioData.title"
+          :language="bioData.themeConfig.language"
+          @shared="markShared"
         />
 
         <!-- Phones, page view: the part tapped on the page, edited in a sheet
@@ -1189,25 +1220,32 @@ const onOnboardingAction = (step: string) => {
   }
 };
 
-const sharePage = async () => {
-  markShared();
-  useAnalytics().track("share_site", { from: "site_editor", method: "share" in navigator ? "native" : "copy" });
-  const url = `https://perlink.to/${username.value}`;
-  try {
-    await navigator.share({
-      title: bioData.title || t("dashboard.editor.shareFallbackTitle"),
-      url: url,
-    });
-  } catch (err) {
-    // Fallback: copy to clipboard
-    await navigator.clipboard.writeText(url);
-    toast.add({
-      title: t("dashboard.toast.copied"),
-      description: t("dashboard.toast.urlCopied"),
-      color: "success",
-    });
-  }
+// The share sheet (components/site/SiteShareSheet): from the Share menu and
+// the checklist, and by itself when a site first goes live
+const shareOpen = ref(false);
+const shareLive = ref(false);
+const sharePage = () => {
+  shareLive.value = false;
+  shareOpen.value = true;
 };
+function openShareLive() {
+  shareLive.value = true;
+  shareOpen.value = true;
+}
+// After the first share sheet: the "what's next" card, if one is waiting
+const firstPublish = useFirstPublish();
+watch(shareOpen, (isOpen) => {
+  if (!isOpen) firstPublish.release();
+});
+// Publishing from the address dialog moves to the new address (a fresh
+// editor), so the sheet is asked for across that move
+const shareAfterMove = useState<string | null>("share-live-site", () => null);
+watch(() => existingBio.value?.username, (name) => {
+  if (name && shareAfterMove.value === name) {
+    shareAfterMove.value = null;
+    openShareLive();
+  }
+}, { immediate: true });
 
 const checkUsername = async () => {
   if (username.value.length < 3) {
@@ -1339,10 +1377,10 @@ async function onRenamed(username: string) {
     try {
       await $fetch(`/api/admin/bio/${username}/publish`, { method: "POST" as const });
       useAnalytics().track("publish_site", publishParams());
-      // The account's first live site gets its own moment instead of a toast
-      if (wasLive || !(await useFirstPublish().offer(username))) {
-        toast.add({ title: t("dashboard.toast.published"), description: t("dashboard.editor.publishedText", { username }), color: "success" });
-      }
+      shareAfterMove.value = username;
+      // The account's first live site: what's next, once the share sheet closes
+      if (!wasLive) await useFirstPublish().offer(username, { afterShare: true });
+      toast.add({ title: t("dashboard.toast.published"), description: t("dashboard.editor.publishedText", { username }), color: "success" });
     } catch (error: any) {
       // The address change went through either way, so carry on to it
       if (!upgradePrompt.fromError(error)) {
@@ -1423,7 +1461,7 @@ const publishNow = async () => {
     return;
   }
 
-  const wasLive = !!existingBio.value.isPublished;
+  const firstTime = !existingBio.value.isPublished;
   publishing.value = true;
   try {
     // Save the edits, then publishing applies them to the live site
@@ -1443,13 +1481,17 @@ const publishNow = async () => {
     if (snapshotTimer) clearTimeout(snapshotTimer);
     nextTick(takeSnapshot);
 
-    // The account's first live site gets its own moment instead of a toast
-    if (!wasLive && (await useFirstPublish().offer(response.bioPage.username))) return;
     toast.add({
       title: t("dashboard.toast.published"),
       description: t("dashboard.editor.publishedText", { username: existingBio.value.username }),
       color: "success",
     });
+    // Live for the first time: the moment to share it (and, for the
+    // account's first live site, what's next once the sheet closes)
+    if (firstTime) {
+      await useFirstPublish().offer(response.bioPage.username, { afterShare: true });
+      openShareLive();
+    }
   } catch (error: any) {
     useAnalytics().track("publish_failed", { status: error?.statusCode ?? 0, reason: String(error?.data?.statusMessage || error?.message || "").slice(0, 90) });
     if (upgradePrompt.fromError(error)) return;

@@ -1,15 +1,15 @@
 import { z } from 'zod'
 import { getDB } from '../../utils/db'
 import { cryptoWallet, newPaymentCode, paymentMethods, transferDetails } from '../../utils/billing'
-import { PAID_PLANS, PLAN_PRICES, PLAN_PRICES_USD, WEDDING_PASS, type PaidPlanId } from '#shared/plans'
-import { setPaymentProduct, weddingPassBlocked } from '../../utils/weddingPass'
+import { PAID_PLANS, PASSES, PLAN_PRICES, PLAN_PRICES_USD, PRODUCTS, type PaidPlanId } from '#shared/plans'
+import { passBlocked, setPaymentProduct } from '../../utils/weddingPass'
 import { CRYPTO_NETWORKS } from '#shared/crypto'
 
 const bodySchema = z.object({
   plan: z.enum(PAID_PLANS as [string, ...string[]]).optional(),
   period: z.enum(['monthly', 'annual']).optional(),
-  /** The Wedding pass instead of a plan: its plan, period and price are fixed */
-  product: z.enum(['wedding']).optional(),
+  /** A pass instead of a plan (Wedding, Birthday): its plan, period and price are fixed */
+  product: z.enum(PRODUCTS as [string, ...string[]]).optional(),
   method: z.enum(['bank', 'crypto']).default('bank'),
 }).refine(body => body.product || (body.plan && body.period))
 
@@ -23,15 +23,16 @@ export default defineEventHandler(async (event) => {
   const body = bodySchema.safeParse(await readBody(event))
   if (!body.success) throw createError({ statusCode: 400, statusMessage: 'Choose a plan' })
   const { method } = body.data
-  const product = body.data.product ?? null
-  const plan = product ? WEDDING_PASS.plan : body.data.plan as PaidPlanId
-  const period = product ? WEDDING_PASS.period : body.data.period!
+  const product = (body.data.product ?? null) as keyof typeof PASSES | null
+  const pass = product ? PASSES[product] : null
+  const plan = pass ? pass.plan : body.data.plan as PaidPlanId
+  const period = pass ? pass.period : body.data.period!
   if (!(await paymentMethods(event))[method]) throw createError({ statusCode: 503, statusMessage: 'This way of paying is not available yet' })
-  if (product && await weddingPassBlocked(event, user.id)) {
-    throw createError({ statusCode: 409, statusMessage: 'Your plan already includes everything in the Wedding pass' })
+  if (product && await passBlocked(event, user.id, product)) {
+    throw createError({ statusCode: 409, statusMessage: 'Your plan already includes everything in this pass' })
   }
-  const amount = product ? WEDDING_PASS.price : PLAN_PRICES[plan][period]
-  const amountUsd = product ? WEDDING_PASS.priceUsd : PLAN_PRICES_USD[plan][period]
+  const amount = pass ? pass.price : PLAN_PRICES[plan][period]
+  const amountUsd = pass ? pass.priceUsd : PLAN_PRICES_USD[plan][period]
 
   const db = getDB(event)
   let payment = await db
