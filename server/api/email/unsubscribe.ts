@@ -85,7 +85,7 @@ export default defineEventHandler(async (event) => {
 <form method="post" action="${escapeHtml(action)}" style="margin:0"><button type="submit" style="padding:13px 26px;border:0;border-radius:999px;background:#0c0b0a;color:#ffffff;font-size:15px;font-weight:600;cursor:pointer">${escapeHtml(words.button)}</button></form>`)
   }
 
-  // Keeps the first time they turned it off; fails until migration 0044 is applied
+  // Keeps the first time they turned it off; fails until migration 0045 is applied
   const saved = await db.prepare('UPDATE profiles SET marketing_opt_out_at = COALESCE(marketing_opt_out_at, datetime(\'now\')) WHERE id = ?')
     .bind(userId).run().then(() => true, (error) => {
       console.error('[unsubscribe] could not save', error?.message)

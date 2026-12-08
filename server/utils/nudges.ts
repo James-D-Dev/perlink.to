@@ -45,7 +45,7 @@ const starterPrice = (lang: AppLanguage) =>
 
 /**
  * Who may get reminder `kind` at all. Binds ?1 = superadmin email, ?2 = kind.
- * optOut: the column exists (migration 0044), so the unsubscribed are left out.
+ * optOut: the column exists (migration 0045), so the unsubscribed are left out.
  */
 const reachable = (optOut: boolean) => `
   p.email IS NOT NULL AND p.email != '' AND lower(p.email) != lower(?1)
@@ -66,7 +66,7 @@ const PERSON = 'p.id, p.email, p.name, p.language, p.country'
 
 export async function runNudges(event: H3Event) {
   const optOut = await hasOptOutColumn(event)
-  if (!optOut) console.warn('[nudges] profiles.marketing_opt_out_at missing (migration 0044): sending without unsubscribe links')
+  if (!optOut) console.warn('[nudges] profiles.marketing_opt_out_at missing (migration 0045): sending without unsubscribe links')
   const results = {
     trial_ended_feedback: await nudgeTrialEnded(event, optOut).catch(failed('trial_ended_feedback')),
     live_trial: await nudgeLiveTrial(event, optOut).catch(failed('live_trial')),

@@ -4,7 +4,7 @@ import { getDB } from './db'
 // The way out of Perlink's tips and offers (utils/nudges). Each of those
 // emails carries a link with the account id and a signature, so the link
 // works without signing in and nobody can turn off someone else's emails.
-// It sets profiles.marketing_opt_out_at (migration 0044); until that column
+// It sets profiles.marketing_opt_out_at (migration 0045); until that column
 // exists, nudges go out without the link, as they did before.
 
 const enc = new TextEncoder()
@@ -36,7 +36,7 @@ export async function verifyUnsubscribe(event: H3Event, userId: string, token: s
   return diff === 0
 }
 
-/** Whether profiles has the opt-out column yet (migration 0044 applied) */
+/** Whether profiles has the opt-out column yet (migration 0045 applied) */
 export async function hasOptOutColumn(event: H3Event) {
   return getDB(event).prepare('SELECT marketing_opt_out_at FROM profiles LIMIT 1').first().then(() => true, () => false)
 }
