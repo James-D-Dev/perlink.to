@@ -1303,7 +1303,12 @@
       "opensLabel": "Opens at",
       "clear": "Clear",
       "opensHelp": "Until then visitors see a countdown. Goes live when you publish.",
-      "opensSet": "Visitors see a countdown until {date}. Goes live when you publish."
+      "opensSet": "Visitors see a countdown until {date}. Goes live when you publish.",
+      "lapseGraceTitle": "Your plan has ended",
+      "lapseGraceText": "The password on this site still works until {date}. After that the site is hidden until you remove the password or upgrade.",
+      "lapsePausedTitle": "This site is hidden",
+      "lapsePausedText": "A password needs a paid plan. Remove the password or upgrade, and visitors can see the site again.",
+      "lapseRemove": "Remove password"
     },
     "earn": {
       "title": "Earn with Perlink",

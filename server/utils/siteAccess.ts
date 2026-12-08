@@ -66,12 +66,28 @@ async function isUnlocked(event: H3Event, siteId: string, accessHash: string) {
   return !!cookie && cookie === await unlockToken(siteId, accessHash)
 }
 
-export type SiteGate = { kind: 'password' } | { kind: 'schedule'; opensAt: string }
+export type SiteGate = { kind: 'password' } | { kind: 'schedule'; opensAt: string } | { kind: 'paused' }
+
+/** Days a password keeps working after the owner's plan ends */
+export const PASSWORD_GRACE_DAYS = 7
+
+/**
+ * A password on a plan that no longer has it: during the grace days it still
+ * works (gracedUntil), after them the site is paused for everyone until the
+ * owner removes the password or upgrades. A private page never turns public
+ * on its own, and a trial can't keep a password for free.
+ */
+export async function passwordLapse(event: H3Event, userId: string): Promise<{ paused: boolean; gracedUntil: string | null } | null> {
+  const { plan, expiresAt } = await getAccountPlan(event, userId)
+  if (PLAN_LIMITS[plan].protect) return null
+  const until = expiresAt ? Date.parse(expiresAt) + PASSWORD_GRACE_DAYS * 86400000 : 0
+  return until > Date.now() ? { paused: false, gracedUntil: new Date(until).toISOString() } : { paused: true, gracedUntil: null }
+}
 
 /**
  * What stands between a visitor and the site right now, or null when it's
- * open. A password is kept even after the owner's plan ends, so a private
- * page never turns public on its own; only setting one needs the plan.
+ * open: an opening time, a password, or a pause (a password the plan no
+ * longer covers, past its grace days; see passwordLapse).
  */
 export async function siteGate(event: H3Event, site: { id: string; userId: string; themeConfig?: unknown }): Promise<SiteGate | null> {
   // An opening time counts while the plan has it (a site opening early hides nothing)
@@ -81,7 +97,9 @@ export async function siteGate(event: H3Event, site: { id: string; userId: strin
     if (PLAN_LIMITS[plan].protect) return { kind: 'schedule', opensAt }
   }
   const accessHash = await getAccessHash(event, site.id)
-  if (accessHash && !(await isUnlocked(event, site.id, accessHash))) return { kind: 'password' }
+  if (!accessHash) return null
+  if ((await passwordLapse(event, site.userId))?.paused) return { kind: 'paused' }
+  if (!(await isUnlocked(event, site.id, accessHash))) return { kind: 'password' }
   return null
 }
 

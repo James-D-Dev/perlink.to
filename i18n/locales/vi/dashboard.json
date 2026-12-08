@@ -1303,7 +1303,12 @@
       "opensLabel": "Mở lúc",
       "clear": "Xoá",
       "opensHelp": "Trước giờ đó, khách thấy đồng hồ đếm ngược. Có hiệu lực khi bạn xuất bản.",
-      "opensSet": "Khách thấy đồng hồ đếm ngược tới {date}. Có hiệu lực khi bạn xuất bản."
+      "opensSet": "Khách thấy đồng hồ đếm ngược tới {date}. Có hiệu lực khi bạn xuất bản.",
+      "lapseGraceTitle": "Gói của bạn đã hết hạn",
+      "lapseGraceText": "Mật khẩu của trang này còn dùng được đến {date}. Sau đó trang sẽ bị ẩn cho đến khi bạn gỡ mật khẩu hoặc nâng cấp.",
+      "lapsePausedTitle": "Trang này đang bị ẩn",
+      "lapsePausedText": "Mật khẩu cần gói trả phí. Gỡ mật khẩu hoặc nâng cấp để khách xem lại được trang.",
+      "lapseRemove": "Gỡ mật khẩu"
     },
     "earn": {
       "title": "Kiếm tiền cùng Perlink",

@@ -1303,7 +1303,12 @@
       "opensLabel": "开放时间",
       "clear": "清除",
       "opensHelp": "在此之前访客会看到倒计时。发布后生效。",
-      "opensSet": "访客将看到倒计时，直到 {date}。发布后生效。"
+      "opensSet": "访客将看到倒计时，直到 {date}。发布后生效。",
+      "lapseGraceTitle": "你的方案已到期",
+      "lapseGraceText": "此网站的密码在 {date} 前仍然有效。之后网站将被隐藏，直到你移除密码或升级。",
+      "lapsePausedTitle": "此网站已被隐藏",
+      "lapsePausedText": "密码功能需要付费方案。移除密码或升级后，访客即可再次查看网站。",
+      "lapseRemove": "移除密码"
     },
     "earn": {
       "title": "通过 Perlink 赚取收益",

@@ -63,9 +63,15 @@ const api = computed(() => `/api/admin/bio/${props.username}/access`)
 
 // Password
 const hasPassword = ref(false)
+/** Tells the editor's banner (SitePasswordLapse) to look again */
+const passwordChanged = useState('site-password-changed', () => 0)
 const password = ref('')
 const saving = ref(false)
 const removing = ref(false)
+// Removed from the editor's banner: look again
+watch(passwordChanged, async () => {
+  hasPassword.value = (await $fetch<{ hasPassword: boolean }>(api.value).catch(() => ({ hasPassword: hasPassword.value }))).hasPassword
+})
 onMounted(async () => {
   ensure()
   try {
@@ -80,6 +86,7 @@ async function savePassword() {
   try {
     await $fetch(api.value, { method: 'PUT', body: { password: password.value } })
     hasPassword.value = true
+    passwordChanged.value++
     password.value = ''
     toast.add({ title: t('dashboard.privacy.saved'), color: 'success' })
   } catch (error: any) {
@@ -94,6 +101,7 @@ async function removePassword() {
   try {
     await $fetch(api.value, { method: 'PUT', body: { password: null } })
     hasPassword.value = false
+    passwordChanged.value++
     toast.add({ title: t('dashboard.privacy.removed') })
   } finally {
     removing.value = false

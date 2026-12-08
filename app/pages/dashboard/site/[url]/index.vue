@@ -129,6 +129,9 @@
       </template>
 
       <!-- Bio Editor (Step 2) -->
+      <!-- A password the plan no longer covers (the site is hidden after the grace days) -->
+      <SitePasswordLapse v-if="step === 'edit' && existingBio?.username" :username="existingBio.username" />
+
       <!-- Made from a template in one click: still on its temporary address.
            Phones: icon and text, the button full width underneath -->
       <div

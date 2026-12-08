@@ -1,10 +1,10 @@
 <template>
-  <!-- A private site: its name and photo, then a password or a countdown -->
+  <!-- A private site: its name and photo, then a password, a countdown or a pause -->
   <div class="flex min-h-dvh items-center justify-center px-5 py-16" :style="{ background: bg, color: fg }">
     <div class="w-full max-w-sm text-center">
       <img v-if="avatarUrl" :src="avatarUrl" alt="" class="mx-auto mb-5 size-20 rounded-full object-cover shadow-lg ring-4 ring-white/20">
       <div v-else class="mx-auto mb-5 flex size-20 items-center justify-center rounded-full bg-white/10">
-        <UIcon :name="gate.kind === 'password' ? 'i-lucide-lock' : 'i-lucide-hourglass'" class="size-8" />
+        <UIcon :name="gate.kind === 'password' ? 'i-lucide-lock' : gate.kind === 'paused' ? 'i-lucide-pause' : 'i-lucide-hourglass'" class="size-8" />
       </div>
       <p class="text-sm opacity-70">{{ title }}</p>
 
@@ -35,6 +35,12 @@
         <p v-if="error" class="mt-3 text-sm text-red-300" role="alert">{{ error }}</p>
       </template>
 
+      <!-- Paused: a password the owner's plan no longer covers -->
+      <template v-else-if="gate.kind === 'paused'">
+        <h1 class="mt-1 text-2xl font-semibold">{{ siteT(lang, 'gatePaused') }}</h1>
+        <p class="mt-2 text-sm opacity-70">{{ siteT(lang, 'gatePausedText') }}</p>
+      </template>
+
       <!-- Opening time -->
       <template v-else>
         <h1 class="mt-1 text-2xl font-semibold">{{ siteT(lang, 'gateSoon') }}</h1>
@@ -60,7 +66,7 @@ const props = defineProps<{
   title: string
   avatarUrl?: string | null
   lang: SiteLanguage
-  gate: { kind: 'password' } | { kind: 'schedule'; opensAt: string }
+  gate: { kind: 'password' } | { kind: 'schedule'; opensAt: string } | { kind: 'paused' }
   colors?: { primary?: string; secondary?: string; third?: string }
 }>()
 
