@@ -115,11 +115,7 @@ function getSocialIcon(provider: string): string {
 }
 
 function getSocialUrl(social: SocialLink): string {
-  const provider = SOCIAL_PROVIDERS.find(p => p.key === social.provider)
-  if (provider?.prefix && !social.url.startsWith('http')) {
-    return provider.prefix + social.url
-  }
-  return social.url
+  return socialHref(social)
 }
 
 function applyHoverAnimation(el: HTMLElement, classes: string[]) {

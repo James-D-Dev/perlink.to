@@ -96,7 +96,6 @@
 
 <script setup lang="ts">
 import type { BioLink, SocialLink } from "~/types/bio";
-import { SOCIAL_PROVIDERS } from "~/types/bio";
 
 const props = defineProps<{
   bioPageId: string;
@@ -158,13 +157,7 @@ const getSocialClickCount = (socialId: string) =>
   socialClickCounts.value[socialId] ?? 0;
 
 
-const getSocialUrl = (social: SocialLink): string => {
-  const provider = SOCIAL_PROVIDERS.find(p => p.key === social.provider);
-  if (provider?.prefix && !social.url.startsWith('http')) {
-    return provider.prefix + social.url;
-  }
-  return social.url;
-};
+const getSocialUrl = (social: SocialLink): string => socialHref(social);
 
 const fetchClickCounts = async () => {
   if (!props.username) return;
