@@ -144,6 +144,9 @@ const actionTiles = computed(() => {
     { key: 'zalo', icon: 'i-lucide-message-circle' },
     { key: 'whatsapp', icon: 'i-simple-icons-whatsapp' },
     { key: 'telegram', icon: 'i-simple-icons-telegram' },
+    { key: 'line', icon: 'i-simple-icons-line' },
+    { key: 'kakaotalk', icon: 'i-ri-kakao-talk-fill' },
+    { key: 'messenger', icon: 'i-simple-icons-messenger' },
     { key: 'email', icon: 'i-lucide-mail' },
   ]
   return all

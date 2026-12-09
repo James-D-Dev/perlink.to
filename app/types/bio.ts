@@ -38,7 +38,12 @@ export type SocialProvider =
   | "reddit"
   | "zalo"
   | "messenger"
+  | "line"
+  | "kakaotalk"
   | "behance"
+  | "kofi"
+  | "paypal"
+  | "vgen"
   | "shopee"
   | "lazada"
   | "tiktokshop"
@@ -919,6 +924,22 @@ export const SOCIAL_PROVIDERS: SocialProviderInfo[] = [
     placeholder: "username",
     prefix: "https://m.me/",
   },
+  // LINE and KakaoTalk IDs become links that open the chat in the app
+  // (utils/socialHref.ts)
+  {
+    key: "line",
+    label: "LINE",
+    icon: "i-thesvg-color-line",
+    color: "#06C755",
+    placeholder: "@lineid",
+  },
+  {
+    key: "kakaotalk",
+    label: "KakaoTalk",
+    icon: "i-thesvg-color-kakaotalk",
+    color: "#FFCD00",
+    placeholder: "https://pf.kakao.com/_channel",
+  },
   {
     key: "behance",
     label: "Behance",
@@ -926,6 +947,31 @@ export const SOCIAL_PROVIDERS: SocialProviderInfo[] = [
     color: "#1769FF",
     placeholder: "username",
     prefix: "https://www.behance.net/",
+  },
+  // Where artists take tips and commissions
+  {
+    key: "kofi",
+    label: "Ko-fi",
+    icon: "i-thesvg-color-ko-fi",
+    color: "#FF5E5B",
+    placeholder: "username",
+    prefix: "https://ko-fi.com/",
+  },
+  {
+    key: "paypal",
+    label: "PayPal",
+    icon: "i-logos-paypal",
+    color: "#003087",
+    placeholder: "username",
+    prefix: "https://paypal.me/",
+  },
+  {
+    key: "vgen",
+    label: "VGen",
+    icon: "i-thesvg-vgen",
+    color: "#B8FF26",
+    placeholder: "username",
+    prefix: "https://vgen.co/",
   },
   // Where people buy, order food or find the place: shown as buttons
   {

@@ -539,7 +539,6 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref, watch, onMounted, onBeforeUnmount } from "vue";
 import type { BioData, BioLink, SocialLink, ThemeConfig, BioBlock, BlockSide } from "~/types/bio";
-import { SOCIAL_PROVIDERS } from "~/types/bio";
 import { useBioTheme } from "~/composables/useBioTheme";
 import { getEffectBgClass } from "~/utils/effectUtils";
 import { googleFontsUrlFor } from "~/composables/useGoogleFonts";
@@ -813,12 +812,14 @@ const quickActions = computed(() => {
     { provider: "zalo", label: "Zalo", icon: "i-lucide-message-circle" },
     { provider: "whatsapp", label: "WhatsApp", icon: "i-simple-icons-whatsapp" },
     { provider: "telegram", label: "Telegram", icon: "i-simple-icons-telegram" },
+    { provider: "line", label: "LINE", icon: "i-simple-icons-line" },
+    { provider: "kakaotalk", label: "KakaoTalk", icon: "i-ri-kakao-talk-fill" },
+    { provider: "messenger", label: "Messenger", icon: "i-simple-icons-messenger" },
   ];
   for (const chat of chats) {
     const social = socials.find((s) => s.provider === chat.provider && s.url?.trim());
     if (!social) continue;
-    const prefix = SOCIAL_PROVIDERS.find((p) => p.key === chat.provider)?.prefix;
-    const href = prefix && !/^https?:/i.test(social.url) ? prefix + social.url : safeWebUrl(social.url);
+    const href = socialHref(social);
     actions.push({ key: chat.provider, label: chat.label, icon: chat.icon, href, external: true });
   }
   if (data.bookingUrl) {
