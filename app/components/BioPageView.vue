@@ -498,7 +498,7 @@
            toolbar and the home bar catch taps right at the bottom) -->
       <div
         v-if="mode !== 'preview' && mode !== 'thumbnail' && mode !== 'template'"
-        class="mt-14 flex flex-col items-center gap-1 px-4"
+        class="mt-24 flex flex-col items-center gap-1 px-4 sm:mt-28"
         :class="quickActions.length ? '' : footerSpace ? 'pb-[calc(6rem+env(safe-area-inset-bottom))]' : 'pb-[calc(2.5rem+env(safe-area-inset-bottom))]'"
       >
         <SiteMadeWith v-if="bioData?.showBranding !== false" :username="username" :lang="siteLang" :template="bioData?.sourceTemplate" />

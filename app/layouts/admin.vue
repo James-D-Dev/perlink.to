@@ -18,7 +18,8 @@
         // Collapsed: room for the 44 px create button, centred, no sideways scroll
         body: collapsed ? 'px-3 overflow-x-hidden' : undefined,
         footer: 'border-t border-line',
-        content: 'flex-col',
+        // Phone menu: one width on every page (it was as wide as its content)
+        content: 'flex-col w-[min(20rem,calc(100%-2rem))]',
       }"
     >
       <template #header="{ collapsed }">

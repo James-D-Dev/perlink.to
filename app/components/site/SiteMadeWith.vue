@@ -19,10 +19,12 @@
       </span>
       <span class="mt-0.5 block text-xs leading-snug text-black/55">{{ siteT(lang, 'madeWithCta') }}</span>
     </span>
-    <!-- The invitation, said plainly: a small dark button -->
-    <span class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[#0c0b0a] px-3 py-1.5 text-xs font-semibold text-white transition group-hover:bg-black">
-      {{ siteT(lang, 'makeYoursFree') }}
-      <UIcon name="i-lucide-arrow-up-right" class="size-3.5 transition group-hover:-translate-y-px group-hover:translate-x-px" />
+    <!-- The invitation: a small dark arrow (the words are in the line above) -->
+    <span
+      class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0c0b0a] text-white transition group-hover:bg-black"
+      :aria-label="siteT(lang, 'makeYoursFree')"
+    >
+      <UIcon name="i-lucide-arrow-up-right" class="size-4 transition group-hover:-translate-y-px group-hover:translate-x-px" />
     </span>
   </a>
 
