@@ -12,8 +12,9 @@
       square
       class="pv-share fixed right-4 top-[calc(1rem+env(safe-area-inset-top))] z-50 text-[#1c1a17] shadow-[inset_0_1px_0_rgb(255_255_255/0.85),0_10px_30px_-8px_rgb(0_0_0/0.3)]"
       :aria-label="siteT(siteLang, 'sharePage')"
-      @click="sharePage"
+      @click="shareOpen = true"
     />
+    <SiteShareDialog v-if="theme.showShare" v-model:open="shareOpen" :title="bioData.title" :lang="siteLang" />
 
     <!-- Background music, on the live site only -->
     <BioPageMusic v-if="mode === 'view' && theme.music?.trackId" :track-id="theme.music.trackId" />
@@ -888,31 +889,8 @@ const sortedBlocks = computed(() =>
 );
 
 // Share page function
-async function sharePage() {
-  const url = `${window.location.origin}/${props.username}`;
-  const title = props.bioData.title || `${props.username}'s Bio Page`;
-
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        title,
-        url,
-      });
-    } catch (err) {
-      // User cancelled or share failed
-      console.log("Share cancelled:", err);
-    }
-  } else {
-    // Fallback: copy to clipboard
-    try {
-      await navigator.clipboard.writeText(url);
-      // Could add toast notification here
-      useToast().add({ title: siteT(siteLang.value, "linkCopied") });
-    } catch (err) {
-      console.error("Failed to copy:", err);
-    }
-  }
-}
+// The share button opens the share dialog (SiteShareDialog)
+const shareOpen = ref(false);
 
 // Only the fonts this page uses, in the server-rendered head so text
 // doesn't jump once they arrive
