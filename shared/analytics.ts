@@ -16,3 +16,16 @@ export const SIGNUP_COOKIE = 'pl_signup'
 
 /** Where a brand-new account lands: the create flow, with a hello (the dashboard would be empty) */
 export const FIRST_SITE_PATH = '/dashboard/new?welcome=1'
+
+/**
+ * Taps on the home page's claim boxes (perlink.to/name) and its sign-up
+ * buttons: one event for all of them, so the share of home visitors who tap
+ * one can be compared before and after a redesign (event count over the
+ * home page's page_views). `place` says which one, `result` whether the box
+ * let them through ('ok', 'empty', 'invalid'; 'button' for the buttons),
+ * `home` which version of the page it was: bump HOME_VERSION with each
+ * redesign of the home page.
+ */
+export const HOME_CLAIM_EVENT = 'home_claim'
+export const HOME_VERSION = 'v1-landscape'
+export type HomeClaimPlace = 'hero' | 'templates' | 'worlds' | 'features' | 'cta'

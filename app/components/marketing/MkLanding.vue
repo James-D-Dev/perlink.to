@@ -24,7 +24,7 @@
           </div>
         </div>
         <div class="mk-rise mt-10 flex flex-col gap-4 sm:flex-row sm:items-center" style="--rise-delay: 300ms">
-          <MarketingMkClaimForm />
+          <MarketingMkClaimForm place="hero" />
           <MarketingMkButton to="#3d" variant="outline" size="lg" class="sm:ml-1">{{ c.hero.explore }}</MarketingMkButton>
         </div>
         <p class="mk-rise mt-4 text-sm text-ink-muted" style="--rise-delay: 380ms">{{ c.hero.note }}</p>
@@ -139,7 +139,7 @@
         </article>
       </div>
       <div class="mt-10">
-        <MarketingMkButton to="/login" trailing-icon="i-lucide-arrow-right">{{ c.templates.cta }}</MarketingMkButton>
+        <MarketingMkButton to="/login" trailing-icon="i-lucide-arrow-right" @click="claimClick('templates')">{{ c.templates.cta }}</MarketingMkButton>
       </div>
     </MarketingMkSection>
 
@@ -153,7 +153,7 @@
             {{ c.worlds.text }}
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <MarketingMkButton to="/login" trailing-icon="i-lucide-arrow-right">{{ c.worlds.cta }}</MarketingMkButton>
+            <MarketingMkButton to="/login" trailing-icon="i-lucide-arrow-right" @click="claimClick('worlds')">{{ c.worlds.cta }}</MarketingMkButton>
             <NuxtLink :to="local('/3d-portfolio')" class="text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink">{{ c.worlds.portfolioLink }}</NuxtLink>
           </div>
         </div>
@@ -215,7 +215,7 @@
           <h2 class="mk-display mx-auto max-w-2xl text-4xl sm:text-5xl">{{ c.cta.title }}</h2>
           <p class="mx-auto mt-4 max-w-md text-ink-muted">{{ c.cta.text }}</p>
           <div class="mt-8 flex justify-center">
-            <MarketingMkClaimForm />
+            <MarketingMkClaimForm place="cta" />
           </div>
         </div>
       </div>
@@ -225,12 +225,17 @@
 
 <script setup lang="ts">
 import { LANGUAGE_INFO } from '#shared/language'
+import { HOME_CLAIM_EVENT, HOME_VERSION, type HomeClaimPlace } from '#shared/analytics'
 import { alternateLinks } from '~/data/langPaths'
 import { PAGE_TEMPLATES } from '~/data/pageTemplates'
 import { TRENDS } from '~/data/trends'
 
 // The landing page, in the language of its URL ("/" English, "/vi" Vietnamese)
 const { lang, copy: c, local } = useMarketingLang()
+
+// Sign-up buttons count with the claim boxes (shared/analytics, home_claim)
+const claimClick = (place: HomeClaimPlace) =>
+  useAnalytics().track(HOME_CLAIM_EVENT, { place, result: 'button', lang: lang.value, home: HOME_VERSION })
 
 // The hero's second line around its highlighted words ("3D world")
 const heroLine2 = computed(() => {

@@ -24,13 +24,17 @@
 </template>
 
 <script setup lang="ts">
+import { HOME_CLAIM_EVENT, HOME_VERSION, type HomeClaimPlace } from '#shared/analytics'
+
 // "perlink.to/yourname" claim box. Signed-in users go straight to setup;
 // others sign in first and continue there.
 const props = withDefaults(defineProps<{
   dark?: boolean
   /** The page's topic, for example addresses that fit it (useTypingPlaceholder) */
   topic?: string
-}>(), { dark: false, topic: undefined })
+  /** On the home page: which of its claim boxes this is (the home_claim event) */
+  place?: HomeClaimPlace
+}>(), { dark: false, topic: undefined, place: undefined })
 
 const { loggedIn } = useUserSession()
 const { copy, lang } = useMarketingLang()
@@ -41,11 +45,16 @@ const error = ref('')
 
 function claim() {
   const slug = name.value.trim().toLowerCase()
+  const valid = /^[a-z0-9][a-z0-9_-]{1,38}$/.test(slug)
+  // Every tap counts, an empty box too: the tap rate, then how many get through
+  if (props.place) {
+    useAnalytics().track(HOME_CLAIM_EVENT, { place: props.place, result: !slug ? 'empty' : valid ? 'ok' : 'invalid', lang: lang.value, home: HOME_VERSION })
+  }
   if (!slug) {
     error.value = copy.value.claim.empty
     return
   }
-  if (!/^[a-z0-9][a-z0-9_-]{1,38}$/.test(slug)) {
+  if (!valid) {
     error.value = copy.value.claim.invalid
     return
   }
