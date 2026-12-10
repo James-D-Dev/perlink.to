@@ -25,11 +25,17 @@ export interface UseCaseText {
   faq: { q: string; a: string }[]
 }
 
+export type UseCaseLang = 'en' | 'vi' | 'zh' | 'ja' | 'ko'
+
 export interface UseCase {
   id: string
   path: { en: string; vi: string }
   /** Templates shown, the first one in the hero */
   templates: string[]
+  /** Another order for a language, when its people come for another template first */
+  templatesByLang?: Partial<Record<UseCaseLang, string[]>>
+  /** Its own picture for link previews (1200×630), per language; Perlink's own otherwise */
+  ogImage?: Partial<Record<UseCaseLang, string>>
   en: UseCaseText
   vi: UseCaseText
   zh: UseCaseText
@@ -227,6 +233,7 @@ export const USE_CASES: UseCase[] = [
     id: 'valentine',
     path: { en: '/valentine-website', vi: '/vi/web-tang-nguoi-yeu' },
     templates: ['love-valentine', 'gift-love', 'love-open-when', 'love-sorry'],
+    ogImage: { en: '/images/og/valentine-en.jpg', vi: '/images/og/valentine-vi.jpg', zh: '/images/og/valentine-zh.jpg', ja: '/images/og/valentine-ja.jpg', ko: '/images/og/valentine-ko.jpg' },
     en: {
       label: 'Website for your partner',
       metaTitle: 'Make a Love Website for Your Partner, Free | Perlink',
@@ -257,6 +264,7 @@ export const USE_CASES: UseCase[] = [
       cta: 'Make a love website',
       faq: [
         { q: 'Is it free?', a: 'Yes. The free plan includes one site with the letter, days-together counter, story, photos and 3D room.' },
+        { q: 'Can it open at midnight on Valentine’s Day?', a: 'Yes, on Starter and Plus: set an opening time, like 00:00 on Sunday, 14 February 2027, and until then visitors see a countdown. You can also lock the page with a password.' },
         { q: 'Can only my partner see it?', a: 'The page is public to anyone with the link, so pick an address that’s hard to guess and share it only with them.' },
         { q: 'Can I count the days since we met?', a: 'Yes. The counter has a “since” mode that counts up from any date and shows years, months and days.' },
         { q: 'Can I change it later?', a: 'Yes. Edit it any time, for your next anniversary, and the link stays the same.' },
@@ -293,6 +301,7 @@ export const USE_CASES: UseCase[] = [
       cta: 'Tạo web tặng người yêu',
       faq: [
         { q: 'Có miễn phí không?', a: 'Có. Gói miễn phí gồm một trang với thư tình, bộ đếm ngày yêu, chuyện tình, album ảnh và phòng 3D.' },
+        { q: 'Hẹn giờ cho trang mở đúng 0 giờ ngày Valentine được không?', a: 'Được, với gói Starter và Plus: đặt giờ mở, ví dụ 0 giờ Chủ nhật 14/2/2027 (mùng 9 Tết), trước giờ đó người xem chỉ thấy đồng hồ đếm ngược. Bạn cũng có thể khóa trang bằng mật khẩu.' },
         { q: 'Chỉ người yêu tôi xem được thôi phải không?', a: 'Ai có link đều xem được, nên hãy chọn địa chỉ khó đoán và chỉ gửi cho người ấy.' },
         { q: 'Có đếm số ngày từ khi quen nhau được không?', a: 'Được. Bộ đếm có chế độ “từ ngày”, đếm lên từ bất kỳ ngày nào và hiện số năm, tháng, ngày.' },
         { q: 'Sau này sửa lại được không?', a: 'Được. Sửa bất cứ lúc nào, cho lần kỷ niệm tiếp theo, link vẫn giữ nguyên.' },
@@ -329,6 +338,7 @@ export const USE_CASES: UseCase[] = [
       cta: '制作表白网页',
       faq: [
         { q: '免费吗？', a: '免费。免费版包含一个网站，带情书、恋爱天数计数器、故事、相册和3D房间。' },
+        { q: '能在情人节零点准时打开吗？', a: '可以，Starter 和 Plus 套餐支持：设定开放时间，比如 2027 年 2 月 14 日（星期日）00:00，在那之前访客只会看到倒计时。也可以给页面加密码。' },
         { q: '只有恋人能看到吗？', a: '任何拿到链接的人都能打开页面，所以请选一个难猜的网址，只发给TA一个人。' },
         { q: '可以计算我们认识了多少天吗？', a: '可以。计数器有“从某天起”模式，可从任意日期开始正计时，并显示年、月、天。' },
         { q: '以后还能修改吗？', a: '可以。随时都能编辑，下一个纪念日再更新，链接保持不变。' },
@@ -365,6 +375,7 @@ export const USE_CASES: UseCase[] = [
       cta: '恋人へのページを作る',
       faq: [
         { q: '無料ですか？', a: 'はい。無料プランで、ラブレター、日数カウンター、物語、写真、3Dルームを備えたサイトを1つ作れます。' },
+        { q: 'バレンタインの0時ちょうどに公開できますか？', a: 'はい、StarterとPlusで可能です。2027年2月14日（日）0:00のように公開時刻を設定すると、それまで訪問者にはカウントダウンが表示されます。パスワードでロックすることもできます。' },
         { q: '恋人だけが見られますか？', a: 'リンクを知っている人なら誰でも見られます。推測されにくいアドレスを選んで、相手にだけ送ってください。' },
         { q: '出会ってからの日数を数えられますか？', a: 'はい。カウンターの「から」モードで、好きな日付から数え上げ、年・月・日で表示できます。' },
         { q: 'あとから変更できますか？', a: 'はい。次の記念日に合わせていつでも編集でき、リンクは変わりません。' },
@@ -401,10 +412,198 @@ export const USE_CASES: UseCase[] = [
       cta: '고백 페이지 만들기',
       faq: [
         { q: '무료인가요?', a: '네. 무료 플랜으로 러브레터, 디데이 카운터, 이야기, 사진, 3D 방이 있는 사이트 1개를 만들 수 있어요.' },
+        { q: '발렌타인데이 자정에 맞춰 열리게 할 수 있나요?', a: '네, Starter와 Plus 플랜에서 가능해요. 2027년 2월 14일(일) 0시처럼 공개 시간을 정하면, 그전까지 방문자에게는 카운트다운만 보여요. 비밀번호로 잠글 수도 있어요.' },
         { q: '연인만 볼 수 있나요?', a: '링크가 있는 사람은 누구나 볼 수 있어요. 추측하기 어려운 주소를 골라 그 사람에게만 보내세요.' },
         { q: '처음 만난 날부터 며칠째인지 셀 수 있나요?', a: '네. 카운터의 ‘부터’ 모드로 원하는 날짜부터 세고, 년·개월·일로 보여 줘요.' },
         { q: '나중에 수정할 수 있나요?', a: '네. 다음 기념일에 맞춰 언제든 수정할 수 있고, 링크는 그대로예요.' },
         { q: '휴대폰에서도 잘 보이나요?', a: '네. 휴대폰을 먼저 생각해 만들었고, 3D 방도 기기에 맞게 조정돼요.' },
+      ],
+    },
+  },
+  {
+    id: 'lunar-new-year',
+    path: { en: '/lunar-new-year-website', vi: '/vi/thiep-chuc-tet-online' },
+    templates: ['lunar-new-year', 'tet-family', 'tet-year-end', 'invite-year-end-party'],
+    templatesByLang: { vi: ['tet-family', 'tet-year-end', 'lunar-new-year', 'invite-year-end-party'] },
+    ogImage: { en: '/images/og/lunar-new-year-en.jpg', vi: '/images/og/lunar-new-year-vi.jpg', zh: '/images/og/lunar-new-year-zh.jpg', ja: '/images/og/lunar-new-year-ja.jpg', ko: '/images/og/lunar-new-year-ko.jpg' },
+    en: {
+      label: 'Lunar New Year website',
+      metaTitle: 'Make a Lunar New Year Greeting Website, Free | Perlink',
+      metaDescription: 'Send your family a Lunar New Year page for 2027: a letter that greets each guest by name, a countdown, your year in photos and a 3D room. Free, no code.',
+      eyebrow: 'Lunar New Year 2027',
+      title: 'A New Year greeting your whole family can open',
+      intro: 'Instead of the same forwarded picture, send one link: a letter in an envelope that greets each relative by name, a countdown to the New Year, your year in photos and a little 3D room in red and gold. Lunar New Year 2027 falls on Saturday, 6 February.',
+      note: 'Free to start · No code · Works on any phone',
+      heroAlt: 'A Lunar New Year greeting page made with Perlink',
+      featuresTitle: 'What goes on the page',
+      featuresText: 'Start from a New Year template and change the words and photos. Keep the blocks you like.',
+      features: [
+        { icon: 'i-lucide-mail-open', title: 'A letter for each guest', text: 'Add ?to=Auntie to the link and the envelope greets her by name. One page, a personal link for everyone.' },
+        { icon: 'i-lucide-timer', title: 'New Year countdown', text: 'Days, hours and minutes to the New Year, on the page.' },
+        { icon: 'i-lucide-images', title: 'Your year in photos', text: 'The trips, the new baby, the new home: an album that opens full screen.' },
+        { icon: 'i-lucide-qr-code', title: 'Lucky money by VietQR', text: 'For Vietnamese families: a VietQR code so relatives far away can send lì xì from their banking app.' },
+        { icon: 'i-lucide-message-circle-heart', title: 'Wishes back to you', text: 'A form for guests to send their New Year wishes, straight to your inbox.' },
+        { icon: 'i-lucide-box', title: 'A room in red and gold', text: 'A 3D room with your photos on the walls and music, where guests can sign the guestbook.' },
+      ],
+      templatesTitle: 'New Year templates',
+      templatesText: 'A greeting for Chinese and Korean families, a Vietnamese Tết card with lucky money, and invitations for the company’s year-end party.',
+      stepsTitle: 'In three steps',
+      steps: [
+        { title: 'Pick a New Year template', text: 'Choose an address like perlink.to/the-chen-family.' },
+        { title: 'Write your greeting', text: 'Your letter, your photos from the year, the names of the family.' },
+        { title: 'Send it to everyone', text: 'Share the link in the family chat, or a personal link to each relative.' },
+      ],
+      cta: 'Make a New Year page',
+      faq: [
+        { q: 'Is it free?', a: 'Yes. The free plan includes one site with the letter, countdown, photo album, wishes form and 3D room.' },
+        { q: 'When is Lunar New Year 2027?', a: 'Saturday, 6 February 2027 in China and Vietnam (Tết). In Korea, Seollal is a day later, on Sunday, 7 February. The countdown counts to the day you set.' },
+        { q: 'Can the letter greet each relative by name?', a: 'Yes. With the letter’s “Guest name from the link” on (it is by default), add ?to= and a name to the link you send, like perlink.to/the-chen-family?to=Grandma. The editor makes these links for you.' },
+        { q: 'Can relatives send lucky money?', a: 'For Vietnamese bank accounts, yes: add your account to the VietQR block and relatives scan it with their banking app. The money goes straight to your bank; Perlink never touches it.' },
+        { q: 'Can I change it next year?', a: 'Yes. Edit it any time; the link stays the same, so next year’s greeting can live at the same address.' },
+      ],
+    },
+    vi: {
+      label: 'Thiệp chúc Tết online',
+      metaTitle: 'Tạo thiệp chúc Tết online 2027 miễn phí, có lì xì VietQR | Perlink',
+      metaDescription: 'Làm thiệp chúc Tết Đinh Mùi 2027 gửi cả nhà: thư chúc gọi đúng tên từng người, đếm ngược đến Tết, album ảnh một năm, lì xì online bằng VietQR. Miễn phí.',
+      eyebrow: 'Thiệp chúc Tết 2027',
+      title: 'Thiệp chúc Tết gửi cả họ, chỉ bằng một đường link',
+      intro: 'Thay vì gửi một tấm ảnh chúc Tết giống ai, hãy gửi một trang của riêng nhà mình: lá thư trong phong bì gọi đúng tên từng người, đếm ngược đến Tết, album ảnh một năm qua và mã VietQR để lì xì online. Tết Đinh Mùi rơi vào thứ Bảy, 6/2/2027.',
+      note: 'Miễn phí để bắt đầu · Không cần code · Xem tốt trên mọi điện thoại',
+      heroAlt: 'Một trang chúc Tết làm bằng Perlink',
+      featuresTitle: 'Trên trang có gì',
+      featuresText: 'Bắt đầu từ mẫu Tết rồi thay chữ, thay ảnh. Khối nào thích thì giữ.',
+      features: [
+        { icon: 'i-lucide-mail-open', title: 'Thư chúc gọi đúng tên', text: 'Thêm ?to=Bác Hai vào cuối link, phong bì sẽ ghi “Gửi Bác Hai”. Một trang, mỗi người một link riêng.' },
+        { icon: 'i-lucide-timer', title: 'Đếm ngược đến Tết', text: 'Còn bao nhiêu ngày, giờ, phút nữa là đến Giao thừa, ngay trên trang.' },
+        { icon: 'i-lucide-images', title: 'Một năm nhìn lại', text: 'Chuyến đi, em bé mới chào đời, nhà mới: album ảnh bấm vào là xem toàn màn hình.' },
+        { icon: 'i-lucide-qr-code', title: 'Lì xì online bằng VietQR', text: 'Họ hàng ở xa mở app ngân hàng, quét mã là lì xì được cho các bé. Tiền vào thẳng tài khoản của bạn.' },
+        { icon: 'i-lucide-message-circle-heart', title: 'Nhận lời chúc', text: 'Một ô để mọi người gửi lời chúc năm mới, về thẳng hộp thư của bạn.' },
+        { icon: 'i-lucide-box', title: 'Căn phòng đỏ vàng', text: 'Phòng 3D treo ảnh gia đình, có nhạc, khách ghé có thể ký sổ lưu bút.' },
+      ],
+      templatesTitle: 'Mẫu cho dịp Tết',
+      templatesText: 'Thiệp chúc Tết gia đình có lì xì, thiệp mời tất niên công ty, và thiệp năm mới cho bạn bè người Hoa, người Hàn.',
+      stepsTitle: 'Chỉ ba bước',
+      steps: [
+        { title: 'Chọn mẫu Tết', text: 'Chọn địa chỉ như perlink.to/nha-nguyen.' },
+        { title: 'Viết lời chúc', text: 'Lá thư, ảnh một năm qua, số tài khoản để nhận lì xì.' },
+        { title: 'Gửi cho cả nhà', text: 'Gửi link vào nhóm Zalo gia đình, hoặc gửi mỗi người một link có tên riêng.' },
+      ],
+      cta: 'Tạo thiệp chúc Tết',
+      faq: [
+        { q: 'Có miễn phí không?', a: 'Có. Gói miễn phí gồm một trang với thư chúc, đếm ngược, album ảnh, khối VietQR, ô nhận lời chúc và phòng 3D.' },
+        { q: 'Tết 2027 là ngày nào?', a: 'Mùng 1 Tết Đinh Mùi là thứ Bảy, 6/2/2027. Bộ đếm ngược trên mẫu đã đặt sẵn ngày này; bạn đổi được nếu muốn đếm đến Giao thừa hay ngày khác.' },
+        { q: 'Thư chúc gọi đúng tên từng người thế nào?', a: 'Khối thư có sẵn tùy chọn “Tên khách theo link” (bật mặc định). Bạn thêm ?to= và tên vào link gửi đi, ví dụ perlink.to/nha-nguyen?to=Bác Hai; trình chỉnh sửa tạo sẵn link này cho bạn.' },
+        { q: 'Lì xì online hoạt động ra sao?', a: 'Bạn nhập ngân hàng và số tài khoản vào khối VietQR. Người thân mở app ngân hàng, quét mã và chuyển khoản. Tiền vào thẳng tài khoản của bạn, Perlink không giữ đồng nào.' },
+        { q: 'Năm sau dùng lại được không?', a: 'Được. Sửa trang bất cứ lúc nào, link giữ nguyên, năm sau chỉ cần thay lời chúc và ảnh.' },
+      ],
+    },
+    zh: {
+      label: '新年贺卡网页',
+      metaTitle: '免费制作农历新年贺卡网页，2027 羊年 | Perlink',
+      metaDescription: '给家人发一张 2027 农历新年网页贺卡：按名字问候每位亲友的信、新年倒计时、这一年的照片和3D房间。免费，无需代码。',
+      eyebrow: '2027 农历新年',
+      title: '一张全家都能打开的新年贺卡',
+      intro: '不再转发千篇一律的拜年图，只发一个链接：一封按名字问候每位亲友的信、新年倒计时、这一年的照片，还有一个红金配色的小小3D房间。2027 年春节是 2 月 6 日，星期六。',
+      note: '免费开始 · 无需代码 · 手机上就能看',
+      heroAlt: '用 Perlink 制作的农历新年贺卡网页',
+      featuresTitle: '页面上有什么',
+      featuresText: '从新年模板开始，换上你的文字和照片，喜欢的模块都留着。',
+      features: [
+        { icon: 'i-lucide-mail-open', title: '给每个人的信', text: '在链接后加上 ?to=姑姑，信封就会写着她的名字。一个页面，每人一个专属链接。' },
+        { icon: 'i-lucide-timer', title: '新年倒计时', text: '距离新年还有几天几小时几分钟，就在页面上。' },
+        { icon: 'i-lucide-images', title: '这一年的照片', text: '旅行、新生宝宝、新家：一本可以全屏浏览的相册。' },
+        { icon: 'i-lucide-qr-code', title: '越南家庭的 VietQR 红包', text: '越南家庭可以放上 VietQR 收款码，远方的亲戚用银行 App 扫码就能发红包。' },
+        { icon: 'i-lucide-message-circle-heart', title: '收到大家的祝福', text: '一个留言表单，亲友的新年祝福直接送到你的收件箱。' },
+        { icon: 'i-lucide-box', title: '红金色的房间', text: '墙上挂着全家照片、放着音乐的3D房间，来访的人可以在留言簿上签名。' },
+      ],
+      templatesTitle: '新年模板',
+      templatesText: '给华人家庭和韩国家庭的新年贺卡、带红包的越南春节贺卡，以及公司年会邀请函。',
+      stepsTitle: '只需三步',
+      steps: [
+        { title: '选择新年模板', text: '选一个网址，比如 perlink.to/chen-family。' },
+        { title: '写下祝福', text: '你的信、这一年的照片、家人的名字。' },
+        { title: '发给所有人', text: '把链接发到家族群，或者给每位亲戚发一个带名字的专属链接。' },
+      ],
+      cta: '制作新年贺卡',
+      faq: [
+        { q: '免费吗？', a: '免费。免费版包含一个网站，带信件、倒计时、相册、祝福表单和3D房间。' },
+        { q: '2027 年春节是哪天？', a: '2027 年 2 月 6 日，星期六（丁未羊年）。倒计时会数到你设定的日期，也可以改成除夕。' },
+        { q: '信可以按名字问候每位亲友吗？', a: '可以。信件模块的“从链接获取宾客姓名”默认开启，在发出的链接后加上 ?to= 和名字即可，比如 perlink.to/chen-family?to=奶奶。编辑器会帮你生成这些链接。' },
+        { q: '亲戚可以发红包吗？', a: '目前只支持越南银行账户：在 VietQR 模块填入账户，亲戚用银行 App 扫码转账，钱直接进你的银行账户，Perlink 不经手。' },
+        { q: '明年还能改吗？', a: '可以。随时都能编辑，链接保持不变，明年的贺卡可以继续用同一个网址。' },
+      ],
+    },
+    ja: {
+      label: '旧正月のグリーティングページ',
+      metaTitle: '旧正月（春節・ソルラル）のグリーティングページを無料で作成 | Perlink',
+      metaDescription: '2027年の旧正月に、家族や友人へWebページのグリーティングを。ゲストの名前で始まる手紙、カウントダウン、一年の写真、3Dルーム。無料、コード不要。',
+      eyebrow: '2027年 旧正月',
+      title: '家族みんなで開ける、新年のグリーティング',
+      intro: '同じ画像を転送するかわりに、リンクをひとつ。親戚ひとりひとりの名前で始まる封筒の手紙、新年までのカウントダウン、一年の写真、赤と金の小さな3Dルーム。2027年の春節は2月6日（土）、韓国のソルラルは2月7日（日）です。',
+      note: '無料で始められます · コード不要 · スマホでそのまま見られます',
+      heroAlt: 'Perlinkで作った旧正月のグリーティングページ',
+      featuresTitle: 'ページに入るもの',
+      featuresText: '新年のテンプレートから始めて、言葉と写真を差し替えるだけ。気に入ったブロックはそのまま使えます。',
+      features: [
+        { icon: 'i-lucide-mail-open', title: 'ゲストごとの手紙', text: 'リンクに ?to=おばさん を付けると、封筒にその名前が表示されます。ページはひとつ、リンクは一人ずつ。' },
+        { icon: 'i-lucide-timer', title: '新年カウントダウン', text: '新年まであと何日何時間何分かを、ページに表示します。' },
+        { icon: 'i-lucide-images', title: '一年の写真', text: '旅行、生まれた赤ちゃん、新しい家。全画面で見られるアルバムに。' },
+        { icon: 'i-lucide-qr-code', title: 'ベトナムのご家族にはVietQR', text: 'ベトナムの銀行口座ならVietQRを載せて、遠くの親戚が銀行アプリからお年玉（リーシー）を送れます。' },
+        { icon: 'i-lucide-message-circle-heart', title: 'お祝いのメッセージ', text: 'ゲストからの新年のメッセージが、そのまま受信箱に届くフォーム。' },
+        { icon: 'i-lucide-box', title: '赤と金の部屋', text: '家族の写真を飾り、音楽が流れる3Dルーム。訪れた人はゲストブックに記帳できます。' },
+      ],
+      templatesTitle: '新年のテンプレート',
+      templatesText: '中華圏・韓国のご家族向けの新年カード、お年玉付きのベトナムのテト（旧正月）カード、会社の忘年会の招待状。',
+      stepsTitle: '3ステップで完成',
+      steps: [
+        { title: '新年のテンプレートを選ぶ', text: 'perlink.to/chen-family のようなアドレスを選びます。' },
+        { title: 'あいさつを書く', text: '手紙、一年の写真、家族の名前を入れます。' },
+        { title: 'みんなに送る', text: '家族のグループチャットにリンクを送るか、親戚一人ずつに名前入りのリンクを。' },
+      ],
+      cta: '新年のページを作る',
+      faq: [
+        { q: '無料ですか？', a: 'はい。無料プランで、手紙、カウントダウン、アルバム、メッセージフォーム、3Dルームを備えたサイトを1つ作れます。' },
+        { q: '2027年の旧正月はいつですか？', a: '中国とベトナムでは2027年2月6日（土）。韓国のソルラルは1日遅れて2月7日（日）です。カウントダウンは設定した日付まで数えます。' },
+        { q: '手紙を親戚一人ひとりの名前で始められますか？', a: 'はい。手紙ブロックの「リンクからゲスト名を表示」は最初からオンです。送るリンクに ?to= と名前を付けるだけ（例：perlink.to/chen-family?to=おばあちゃん）。リンクはエディターで作れます。' },
+        { q: 'お年玉を送ってもらえますか？', a: 'ベトナムの銀行口座なら可能です。VietQRブロックに口座を入れると、親戚が銀行アプリで読み取って送金できます。お金は直接あなたの口座に入り、Perlinkは経由しません。' },
+        { q: '来年も使えますか？', a: 'はい。いつでも編集でき、リンクは変わりません。来年のあいさつも同じアドレスで。' },
+      ],
+    },
+    ko: {
+      label: '설날 인사 페이지',
+      metaTitle: '설날 새해 인사 웹페이지 무료 만들기, 2027 | Perlink',
+      metaDescription: '2027 설날, 가족에게 웹페이지로 새해 인사를 보내세요. 손님 이름으로 시작하는 편지, 설날 카운트다운, 한 해의 사진, 3D 방까지. 무료, 코딩 필요 없음.',
+      eyebrow: '2027 설날',
+      title: '온 가족이 열어 보는 새해 인사',
+      intro: '똑같은 이미지를 돌려 보내는 대신, 링크 하나를 보내세요. 친척 한 분 한 분의 이름으로 시작하는 봉투 속 편지, 설날까지의 카운트다운, 한 해의 사진, 빨강과 금색의 작은 3D 방. 2027년 설날은 2월 7일 일요일이에요.',
+      note: '무료로 시작 · 코딩 필요 없음 · 휴대폰에서 바로 열려요',
+      heroAlt: 'Perlink로 만든 설날 인사 페이지',
+      featuresTitle: '페이지에 담기는 것',
+      featuresText: '새해 템플릿에서 시작해 글과 사진만 바꾸세요. 마음에 드는 블록은 그대로 두면 돼요.',
+      features: [
+        { icon: 'i-lucide-mail-open', title: '한 분 한 분을 위한 편지', text: '링크 끝에 ?to=이모 를 붙이면 봉투에 그 이름이 적혀요. 페이지는 하나, 링크는 한 사람씩.' },
+        { icon: 'i-lucide-timer', title: '설날 카운트다운', text: '설날까지 며칠 몇 시간 몇 분 남았는지 페이지에 보여 줘요.' },
+        { icon: 'i-lucide-images', title: '사진으로 보는 한 해', text: '여행, 새로 태어난 아기, 새집. 전체 화면으로 보는 앨범.' },
+        { icon: 'i-lucide-qr-code', title: '베트남 가족이라면 VietQR', text: '베트남 은행 계좌가 있으면 VietQR 코드를 올려, 멀리 사는 친척이 은행 앱으로 세뱃돈(리시)을 보낼 수 있어요.' },
+        { icon: 'i-lucide-message-circle-heart', title: '돌아오는 새해 인사', text: '손님들이 남긴 새해 인사가 받은편지함으로 바로 오는 폼.' },
+        { icon: 'i-lucide-box', title: '빨강과 금색의 방', text: '가족사진이 걸리고 음악이 흐르는 3D 방. 찾아온 사람은 방명록에 서명할 수 있어요.' },
+      ],
+      templatesTitle: '새해 템플릿',
+      templatesText: '한국·중화권 가족을 위한 새해 카드, 세뱃돈 QR이 있는 베트남 설(뗏) 카드, 회사 송년회 초대장.',
+      stepsTitle: '단 세 단계',
+      steps: [
+        { title: '새해 템플릿 고르기', text: 'perlink.to/kim-family 같은 주소를 골라요.' },
+        { title: '새해 인사 쓰기', text: '편지, 한 해의 사진, 가족의 이름을 담아요.' },
+        { title: '모두에게 보내기', text: '가족 단톡방에 링크를 올리거나, 친척마다 이름이 들어간 링크를 보내세요.' },
+      ],
+      cta: '설날 인사 페이지 만들기',
+      faq: [
+        { q: '무료인가요?', a: '네. 무료 플랜으로 편지, 카운트다운, 앨범, 인사 폼, 3D 방이 있는 사이트 1개를 만들 수 있어요.' },
+        { q: '2027년 설날은 언제인가요?', a: '2027년 2월 7일 일요일이에요. 중국과 베트남의 새해는 하루 빠른 2월 6일이에요. 카운트다운은 설정한 날짜까지 세어요.' },
+        { q: '편지가 친척 이름으로 시작하게 할 수 있나요?', a: '네. 편지 블록의 ‘링크의 하객 이름 사용’은 기본으로 켜져 있어요. 보내는 링크에 ?to= 와 이름을 붙이면 돼요. 예: perlink.to/kim-family?to=할머니 (편집기에서 링크를 만들어 줘요)' },
+        { q: '세뱃돈을 받을 수 있나요?', a: '베트남 은행 계좌라면 가능해요. VietQR 블록에 계좌를 넣으면 친척이 은행 앱으로 스캔해 송금하고, 돈은 바로 내 계좌로 들어가요. Perlink는 돈을 거치지 않아요.' },
+        { q: '내년에도 쓸 수 있나요?', a: '네. 언제든 수정할 수 있고 링크는 그대로라, 내년 인사도 같은 주소에 올리면 돼요.' },
       ],
     },
   },

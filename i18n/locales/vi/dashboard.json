@@ -585,6 +585,18 @@
         "name": "Thiệp mời tất niên",
         "description": "Tiệc tất niên, gala công ty: đếm ngược, chương trình, dress code, xác nhận tham dự và ảnh."
       },
+      "tet-family": {
+        "name": "Thiệp chúc Tết gia đình",
+        "description": "Thiệp Tết gửi họ hàng gần xa: thư chúc gọi đúng tên từng người, một năm nhìn lại qua ảnh và lì xì online bằng VietQR."
+      },
+      "tet-year-end": {
+        "name": "Thiệp mời tất niên đón Tết",
+        "description": "Tiệc tất niên công ty tông đỏ vàng: đếm ngược, chương trình, dress code, bốc thăm lì xì và xác nhận tham dự."
+      },
+      "lunar-new-year": {
+        "name": "Thiệp chúc mừng năm mới âm lịch",
+        "description": "Thiệp năm mới đỏ và vàng cho bạn bè Trung, Hàn: thư chúc gọi đúng tên, đếm ngược, album ảnh và lời chúc."
+      },
       "personal-neon": {
         "name": "Lập trình viên neon",
         "description": "Trang tối, phát sáng cho lập trình viên và người làm công nghệ: dự án, chặng đường và bầu trời cực quang."

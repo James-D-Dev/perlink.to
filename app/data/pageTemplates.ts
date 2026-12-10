@@ -7,6 +7,7 @@ import { PERSONAL_CREATIVE_TEMPLATES } from './templatesExtra/personalCreative'
 import { PLACES_LEARNING_TEMPLATES } from './templatesExtra/placesLearning'
 import { BUSINESS_HEALTH_SHOP_TEMPLATES } from './templatesExtra/businessHealthShop'
 import { WEDDING_TEMPLATES } from './templatesExtra/weddings'
+import { TET_TEMPLATES } from './templatesExtra/tet'
 import { COFFEE_TABLE_TOP, DESK_TOP, SAMPLE_ADDRESS, SAMPLE_PHONE, album, links, look, menu, noteCopy, photo, room, social, withIndex, withOwnCopy } from './templateKit'
 
 // Starter pages by industry. Applying a template fills the page with sample
@@ -46,6 +47,8 @@ export interface PageTemplateContent {
   room: RoomConfig
   /** The template's own Vietnamese for its sample text (from s(en, vi)) */
   copy?: Record<string, string>
+  /** Its sample text in other languages, for the few templates that have them (Lunar New Year: zh, ko) */
+  copyIn?: Record<string, Record<string, string>>
 }
 
 export type TemplateCategory = 'gifts' | 'blog' | 'personal' | 'food' | 'beauty' | 'health' | 'shop' | 'education' | 'hospitality' | 'business' | 'creative' | 'events' | 'community'
@@ -498,5 +501,6 @@ export const PAGE_TEMPLATES: PageTemplate[] = [
   ...PERSONAL_CREATIVE_TEMPLATES,
   ...PLACES_LEARNING_TEMPLATES,
   ...BUSINESS_HEALTH_SHOP_TEMPLATES,
+  ...TET_TEMPLATES,
   // Each build carries the template's own Vietnamese
 ].map(template => ({ ...template, build: () => withOwnCopy(template.build) }))

@@ -585,6 +585,18 @@
         "name": "Year-end party invitation",
         "description": "A company year-end party or gala: countdown, programme, dress code, RSVP and photos."
       },
+      "tet-family": {
+        "name": "Tết greeting from the family",
+        "description": "A Tết card for relatives near and far: a letter that greets each guest by name, your year in photos and lucky money (lì xì) by VietQR."
+      },
+      "tet-year-end": {
+        "name": "Year-end party before Tết",
+        "description": "Your company’s year-end party in red and gold: countdown, programme, dress code, a lucky money draw and RSVP."
+      },
+      "lunar-new-year": {
+        "name": "Lunar New Year greeting",
+        "description": "A New Year card in lucky red and gold: a letter that greets each guest by name, the countdown, your year in photos and wishes."
+      },
       "personal-neon": {
         "name": "Neon developer",
         "description": "A dark, glowing page for developers and tech creators: projects, a timeline and an aurora sky."
