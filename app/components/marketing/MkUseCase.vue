@@ -127,9 +127,8 @@ const createLink = computed(() => {
 
 // The Plus trial, then the create flow with the first template; signed-out
 // visitors sign up first and come back here (login's ?redirect)
-const { loggedIn } = useUserSession()
 const trialHref = computed(() => {
-  const next = `/dashboard?template=${heroTemplate.id}`
+  const next = `/dashboard?template=${encodeURIComponent(heroTemplate.value.id)}`
   const target = `/dashboard/upgrade?plan=plus&next=${encodeURIComponent(next)}`
   return loggedIn.value ? target : `/login?redirect=${encodeURIComponent(target)}`
 })
