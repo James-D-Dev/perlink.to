@@ -22,3 +22,18 @@ attribution required). Downloaded at web size (covers 1400×700, gallery
 | blog-diary-cover / -1 / -2 / -3 / -avatar | 1580060092295-dbe639fffda3 · 1606837731961-c5211df9aa10 · 1634114581478-24f6ca21c18c · 1610195486727-b3b3493835b2 · 1506794778202-cad84cf45f1d |
 
 A photo's page is `https://unsplash.com/photos/<id>`.
+
+## Tết and Lunar New Year templates (Pexels)
+
+From [Pexels](https://www.pexels.com) under the
+[Pexels License](https://www.pexels.com/license/) (free for commercial use, no
+attribution required). WebP in the four widths of `utils/templatePhotos`
+(photos 1000×667, the avatar 400×400). Pexels photo ids:
+
+| File | Pexels id |
+|---|---|
+| tet-cover / -avatar | 36048234 · 15268397 |
+| tet-1 / -2 / -3 / -4 / -5 / -6 | 28119908 · 25949470 · 30305626 · 15268382 · 36610942 · 31833273 |
+| lny-cover / -1 | 6747367 · 6747369 |
+
+A photo's page is `https://www.pexels.com/photo/<id>/`.

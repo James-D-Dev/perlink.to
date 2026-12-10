@@ -5,11 +5,14 @@ import { PERSONAL_CREATIVE_VI } from './templatesExtra/personalCreative'
 import { WEDDINGS_VI } from './templatesExtra/weddings'
 import { PLACES_LEARNING_VI } from './templatesExtra/placesLearning'
 import { BUSINESS_HEALTH_SHOP_VI } from './templatesExtra/businessHealthShop'
+import { TET_VI } from './templatesExtra/tet'
 
 // Vietnamese sample content for the page templates. Templates are written in
 // English; for Vietnamese users every sample string is swapped for its
 // translation here (exact match), the site language is set to Vietnamese and
 // dollar prices become đồng.
+// A template with its own Chinese or Korean (copyIn) is swapped the same way
+// for those users.
 
 const VI: Record<string, string> = {
   // Personal
@@ -140,23 +143,36 @@ const VI: Record<string, string> = {
 // Freelancer prices in dollars, in đồng for Vietnamese users
 const VND_PRICES: Record<string, string> = { '250': '2,500,000', '600': '6,000,000', '450': '4,500,000' }
 
-function translate<T>(value: T, own: Record<string, string> = {}): T {
-  if (typeof value === 'string') {
-    // The template's own wording first, then the shared tables
-    return (own[value] ?? VI[value] ?? MORE_VI[value] ?? PERSONAL_CREATIVE_VI[value] ?? PLACES_LEARNING_VI[value] ?? BUSINESS_HEALTH_SHOP_VI[value] ?? WEDDINGS_VI[value] ?? value) as T
-  }
-  if (Array.isArray(value)) return value.map(item => translate(item, own)) as T
+/** Every string in `value` looked up in `table`; ids and links stay as they are */
+function swap<T>(value: T, table: (text: string) => string | undefined): T {
+  if (typeof value === 'string') return (table(value) ?? value) as T
+  if (Array.isArray(value)) return value.map(item => swap(item, table)) as T
   if (value && typeof value === 'object') {
     return Object.fromEntries(Object.entries(value).map(([key, inner]) =>
-      // ids and links stay as they are
-      [key, key === 'id' || key === 'url' || key === 'imageUrl' ? inner : translate(inner, own)],
+      [key, key === 'id' || key === 'url' || key === 'imageUrl' ? inner : swap(inner, table)],
     )) as T
   }
   return value
 }
 
+function translate<T>(value: T, own: Record<string, string> = {}): T {
+  // The template's own wording first, then the shared tables
+  return swap(value, text => own[text] ?? VI[text] ?? MORE_VI[text] ?? PERSONAL_CREATIVE_VI[text] ?? PLACES_LEARNING_VI[text] ?? BUSINESS_HEALTH_SHOP_VI[text] ?? WEDDINGS_VI[text] ?? TET_VI[text])
+}
+
 /** Template content for a language; English is returned unchanged */
 export function localizeTemplateContent(content: PageTemplateContent, lang: string): PageTemplateContent {
+  // A template that has this language too (Lunar New Year in Chinese and Korean)
+  const other = lang !== 'vi' ? content.copyIn?.[lang] : undefined
+  if (other) {
+    return {
+      ...content,
+      title: swap(content.title, text => other[text]),
+      bio: swap(content.bio, text => other[text]),
+      blocks: content.blocks.map(block => ({ ...block, data: swap(block.data, text => other[text]) })) as BioBlock[],
+      themeConfig: { ...content.themeConfig, language: lang },
+    }
+  }
   if (lang !== 'vi') return content
   const own = content.copy ?? {}
   const blocks = (content.blocks.map((block) => {

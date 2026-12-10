@@ -92,15 +92,27 @@ export function noteCopy(en: string, vi: string) {
   if (buildingCopy) buildingCopy[en] = vi
 }
 
-/** Runs a template's build and hands back its content with its own Vietnamese */
-export function withOwnCopy<T extends object>(build: () => T): T & { copy: Record<string, string> } {
+// The few templates written for more than English and Vietnamese (Lunar New
+// Year for Chinese and Korean users) keep their other languages the same way
+let buildingCopyIn: Record<string, Record<string, string>> | null = null
+
+/** Called by a template file's helper for a string it also has in `lang` */
+export function noteCopyIn(lang: string, en: string, text: string) {
+  if (buildingCopyIn) (buildingCopyIn[lang] ??= {})[en] = text
+}
+
+/** Runs a template's build and hands back its content with its own Vietnamese (and any other language it has) */
+export function withOwnCopy<T extends object>(build: () => T): T & { copy: Record<string, string>; copyIn?: Record<string, Record<string, string>> } {
   const outer = buildingCopy
+  const outerIn = buildingCopyIn
   buildingCopy = {}
+  buildingCopyIn = {}
   try {
     const content = build()
-    return { ...content, copy: buildingCopy }
+    return { ...content, copy: buildingCopy, ...(Object.keys(buildingCopyIn).length ? { copyIn: buildingCopyIn } : {}) }
   } finally {
     buildingCopy = outer
+    buildingCopyIn = outerIn
   }
 }
 

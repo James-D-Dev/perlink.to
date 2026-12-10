@@ -7,7 +7,7 @@
           <h1 class="mk-display text-[40px] sm:text-6xl">{{ text.title }}</h1>
           <p class="mt-5 text-lg leading-relaxed text-ink-muted">{{ text.intro }}</p>
           <div class="mt-8">
-            <MarketingMkClaimForm :topic="id" />
+            <MarketingMkClaimForm :topic="id" :template="heroTemplate.id" />
           </div>
           <p class="mt-4 text-sm text-ink-muted">{{ text.note }}</p>
         </div>
@@ -58,7 +58,7 @@
         </li>
       </ol>
       <div class="mt-10 flex flex-wrap gap-3">
-        <MarketingMkButton to="/login" trailing-icon="i-lucide-arrow-right">{{ text.cta }}</MarketingMkButton>
+        <MarketingMkButton :to="createLink" trailing-icon="i-lucide-arrow-right">{{ text.cta }}</MarketingMkButton>
         <MarketingMkButton :to="local('/templates')" variant="outline">{{ more.templates }}</MarketingMkButton>
       </div>
     </MarketingMkSection>
@@ -108,8 +108,17 @@ const useCase = USE_CASES.find(item => item.id === props.id)!
 const others = USE_CASES.filter(item => item.id !== props.id)
 const text = computed(() => useCase[lang.value])
 
-const templates = useCase.templates.map(id => PAGE_TEMPLATES.find(item => item.id === id)).filter(item => !!item)
-const heroTemplate = templates[0]!
+const templates = computed(() => (useCase.templatesByLang?.[lang.value] ?? useCase.templates)
+  .map(id => PAGE_TEMPLATES.find(item => item.id === id)).filter(item => !!item))
+const heroTemplate = computed(() => templates.value[0]!)
+
+// The button opens the create flow with the main template chosen (after
+// signing in, for visitors)
+const { loggedIn } = useUserSession()
+const createLink = computed(() => {
+  const target = `/dashboard?template=${encodeURIComponent(heroTemplate.value.id)}`
+  return loggedIn.value ? target : `/login?redirect=${encodeURIComponent(target)}`
+})
 
 const MORE = {
   en: { templates: 'Browse all templates', faqTitle: 'Questions', othersTitle: 'More you can make with Perlink' },
@@ -131,7 +140,9 @@ useSeoMeta({
   ogUrl: () => pageUrl.value,
   ogType: 'website',
   ogSiteName: 'Perlink',
-  ogImage: `${SITE}/images/og.jpg`,
+  ogImage: () => `${SITE}${useCase.ogImage?.[lang.value] ?? '/images/og.jpg'}`,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
   twitterCard: 'summary_large_image',
   twitterSite: X_HANDLE,
 })

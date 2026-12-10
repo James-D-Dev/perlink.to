@@ -31,6 +31,7 @@ Key facts:
 - [3D portfolio website](https://perlink.to/3d-portfolio): a portfolio page plus a 3D room, without code ([Vietnamese](https://perlink.to/vi/portfolio-3d))
 - [Birthday website](https://perlink.to/birthday-website): a birthday surprise with a sealed letter, countdown, memories and a 3D room of wishes ([Vietnamese](https://perlink.to/vi/thiep-sinh-nhat-online))
 - [Website for your partner](https://perlink.to/valentine-website): a love letter, days together, your story and photos ([Vietnamese](https://perlink.to/vi/web-tang-nguoi-yeu))
+- [Lunar New Year website](https://perlink.to/lunar-new-year-website): a New Year greeting with a letter for each guest, a countdown, your year in photos and lucky money by VietQR ([Vietnamese](https://perlink.to/vi/thiep-chuc-tet-online))
 - [Wedding website](https://perlink.to/wedding-website): an online invitation with schedule, venue, RSVP and a gift QR code ([Vietnamese](https://perlink.to/vi/thiep-cuoi-online))
 - [QR code menu](https://perlink.to/qr-menu): a menu with prices for restaurants and cafés, with a QR code ([Vietnamese](https://perlink.to/vi/menu-online))
 - [Free link in bio](https://perlink.to/free-link-in-bio): links, socials, products and videos on one page ([Vietnamese](https://perlink.to/vi/tao-link-bio))
