@@ -704,6 +704,10 @@
       "skincare-shop": {
         "name": "Thương hiệu mỹ phẩm",
         "description": "Trang pastel lấp lánh cho thương hiệu chăm sóc da: sản phẩm và combo, chu trình buổi sáng, đánh giá và tư vấn da miễn phí."
+      },
+      "commission-sheet": {
+        "name": "Bảng giá commission",
+        "description": "Cho họa sĩ và người vẽ VTuber: đang mở hay đóng kèm số slot, bảng giá, tranh mới, điều khoản và form đặt vẽ."
       }
     },
     "categories": {
@@ -1527,6 +1531,13 @@
       "title": "Đã có người ghé thăm: {n} lượt xem | Đã có người ghé thăm: {n} lượt xem",
       "text": "Biến trang thành của riêng bạn: gắn tên miền riêng, dùng theme Pro và xem thống kê cả năm.",
       "dismiss": "Đóng"
+    },
+    "commission": {
+      "title": "Trạng thái nhận commission",
+      "lead": "Lưu thẳng lên trang đang chạy, không cần xuất bản lại.",
+      "save": "Lưu",
+      "saved": "Đã cập nhật trên trang",
+      "failed": "Không cập nhật được"
     }
   }
 }

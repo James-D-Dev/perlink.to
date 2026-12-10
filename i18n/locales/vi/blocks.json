@@ -295,6 +295,10 @@
         "question": {
           "label": "Câu hỏi",
           "description": "“Làm người yêu anh nhé?” Nút Không chạy trốn, nút Có làm tim bay."
+        },
+        "commission": {
+          "label": "Trạng thái nhận commission",
+          "description": "Mở, hàng chờ hay đóng, số slot còn trống (3/5) và ghi chú. Đổi ngay trên điện thoại."
         }
       },
       "searchPlaceholder": "Dán link hoặc tìm khối…",
@@ -533,6 +537,24 @@
       "idea2": "Lấy anh nhé?",
       "idea3": "Tha thứ cho anh nhé?",
       "idea4": "Thứ Bảy này đi ăn tối với anh nhé?"
+    },
+    "commission": {
+      "title": "Trạng thái nhận commission",
+      "status": "Trạng thái",
+      "open": "Đang mở",
+      "waitlist": "Hàng chờ",
+      "closed": "Đã đóng",
+      "free": "Slot còn trống",
+      "slots": "Số slot đợt này",
+      "less": "Bớt một",
+      "more": "Thêm một",
+      "slotsHint": "Khách thấy mỗi slot là một chấm, chấm đặc là đã có người. Hết slot trống thì hiện là hàng chờ.",
+      "noSlotsHint": "Không đếm slot: khách chỉ thấy đang mở, hàng chờ hay đã đóng.",
+      "note": "Ghi chú",
+      "notePlaceholder": "Đợt sau mở tháng 3 · 4 người đang chờ",
+      "heading": "Tiêu đề",
+      "headingPlaceholder": "Nhận commission",
+      "quickHint": "Muốn đổi mà không mở trình chỉnh sửa: bấm vào dòng commission trên thẻ trang này ở bảng điều khiển, trang cập nhật ngay. Nút trên trang dẫn tới form của bạn."
     }
   }
 }

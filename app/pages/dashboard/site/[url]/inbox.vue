@@ -28,7 +28,9 @@
               <template v-if="!loading">{{ t('dashboard.inbox.unreadCount', { n: unread }, unread) }}</template>
             </p>
           </div>
-          <div v-if="view === 'requests' && requests.length" class="inline-flex rounded-full bg-sand p-0.5">
+          <div v-if="view === 'requests' && requests.length" class="flex flex-wrap items-center justify-end gap-2">
+          <UButton size="sm" color="neutral" variant="outline" icon="i-lucide-download" :label="t('dashboard.inbox.exportCsv')" :ui="{ label: 'max-sm:hidden' }" @click="exportRequestsCsv" />
+          <div class="inline-flex rounded-full bg-sand p-0.5">
             <button
               v-for="option in filters"
               :key="option.value"
@@ -39,6 +41,7 @@
             >
               {{ option.label }}
             </button>
+          </div>
           </div>
         </div>
 
@@ -294,14 +297,31 @@ async function copyEmails() {
   }
 }
 function exportCsv() {
-  // UTF-8 with a BOM, so Excel shows accents; dates in UTC like the database
-  const escape = (value: string) => (/[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value)
   const rows = [['email', 'subscribed_at'], ...subscribers.value.map(s => [s.data.email ?? '', `${s.createdAt.replace(' ', 'T')}Z`])]
+  downloadCsv(rows, `${username.value}-subscribers.csv`)
+}
+
+// Requests and orders (commission requests, bookings…): a column for every
+// field any of them has, the usual ones first
+const REQUEST_COLUMNS = ['kind', 'name', 'phone', 'email', 'service', 'product', 'quantity', 'total', 'date', 'time', 'checkout', 'guests', 'attending', 'address', 'payment', 'code', 'message']
+function exportRequestsCsv() {
+  const seen = new Set(requests.value.flatMap(s => Object.keys(s.data)))
+  const columns = [...REQUEST_COLUMNS.filter(key => seen.has(key)), ...[...seen].filter(key => !REQUEST_COLUMNS.includes(key)).sort()]
+  const rows = [
+    ['received_at', ...columns, 'status', 'read'],
+    ...requests.value.map(s => [`${s.createdAt.replace(' ', 'T')}Z`, ...columns.map(key => String(s.data[key] ?? '')), s.status ?? '', s.read ? 'yes' : 'no']),
+  ]
+  downloadCsv(rows, `${username.value}-requests.csv`)
+}
+
+function downloadCsv(rows: string[][], filename: string) {
+  // UTF-8 with a BOM, so Excel shows accents; dates in UTC like the database
+  const escape = (value: string) => (/[",\n\r]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value)
   const csv = `\uFEFF${rows.map(row => row.map(escape).join(',')).join('\r\n')}`
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
   const link = document.createElement('a')
   link.href = url
-  link.download = `${username.value}-subscribers.csv`
+  link.download = filename
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

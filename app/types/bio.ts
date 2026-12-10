@@ -311,7 +311,8 @@ export type BlockName =
   | 'timeline'
   | 'letter'
   | 'event'
-  | 'question';
+  | 'question'
+  | 'commission';
 
 export interface BaseBlock {
   /** Unique per page, so a page can hold several blocks of one type. Older pages get one on load */
@@ -598,6 +599,25 @@ export interface QuestionBlock extends BaseBlock {
   };
 }
 
+export type CommissionStatus = 'open' | 'waitlist' | 'closed';
+
+// Whether an artist takes commissions right now: open, a waitlist or closed,
+// with the slots left this round (e.g. 3 of 5). The owner flips it from the
+// dashboard's site card on a phone (SiteCommissionSheet), live at once
+export interface CommissionBlock extends BaseBlock {
+  name: 'commission';
+  data: {
+    title?: string;
+    status: CommissionStatus;
+    /** Slots this round; 0 or unset: not counted */
+    slots?: number;
+    /** Of those, still free */
+    free?: number;
+    /** e.g. "Next opening: March" or "4 people in the queue" */
+    note?: string;
+  };
+}
+
 export interface TestimonialsBlock extends BaseBlock {
   name: 'testimonials';
   data: {
@@ -683,7 +703,8 @@ export type BioBlock =
   | TimelineBlock
   | LetterBlock
   | EventBlock
-  | QuestionBlock;
+  | QuestionBlock
+  | CommissionBlock;
 
 export const DEFAULT_OPENING_DAYS: OpeningDay[] = [1, 2, 3, 4, 5, 6, 0].map(day => ({
   day,

@@ -18,6 +18,15 @@ export function safeWebUrl(url: string) {
   return /^https?:\/\//i.test(url) ? url : `https://${url.replace(/^[a-z]+:/i, '')}`
 }
 
+/** A commission block's slots as whole numbers, never more free than there are */
+export function commissionSlots(data: { slots?: number; free?: number }) {
+  const total = Math.max(0, Math.min(MAX_COMMISSION_SLOTS, Math.round(Number(data.slots) || 0)))
+  const free = Math.max(0, Math.min(total, Math.round(Number(data.free) || 0)))
+  return { total, free }
+}
+
+export const MAX_COMMISSION_SLOTS = 30
+
 /** Map link for a contact block: its own link, or a Google Maps search for the address */
 export function contactMapHref(data: { mapUrl?: string; address?: string }) {
   if (data.mapUrl) return safeWebUrl(data.mapUrl)
@@ -69,6 +78,7 @@ export function emptyBlockData(name: BlockName): BioBlock['data'] {
     case 'letter': return { body: '', sealed: true, paper: 'cream' }
     case 'event': return { date: '' }
     case 'question': return { question: '', playful: true }
+    case 'commission': return { status: 'open', slots: 5, free: 5 }
     case 'products': return { layout: 'grid', items: [], ordering: true, askAddress: true, payment: 'both' }
     default: return {} as BioBlock['data']
   }

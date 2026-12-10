@@ -295,6 +295,10 @@
         "question": {
           "label": "Question",
           "description": "“Will you be my Valentine?” The No button runs away; Yes sets off hearts."
+        },
+        "commission": {
+          "label": "Commission status",
+          "description": "Open, waitlist or closed, the slots left (3 of 5) and a note. Switch it from your phone."
         }
       },
       "searchPlaceholder": "Paste a link or search blocks…",
@@ -533,6 +537,24 @@
       "idea2": "Will you marry me?",
       "idea3": "Forgive me?",
       "idea4": "Dinner with me this Saturday?"
+    },
+    "commission": {
+      "title": "Commission status",
+      "status": "Status",
+      "open": "Open",
+      "waitlist": "Waitlist",
+      "closed": "Closed",
+      "free": "Free slots",
+      "slots": "Slots this round",
+      "less": "One less",
+      "more": "One more",
+      "slotsHint": "Visitors see a dot per slot, filled when taken. With no slot free it shows as a waitlist.",
+      "noSlotsHint": "No slots counted: visitors see only open, waitlist or closed.",
+      "note": "Note",
+      "notePlaceholder": "Next opening in March · 4 people in the queue",
+      "heading": "Heading",
+      "headingPlaceholder": "Commissions",
+      "quickHint": "To change it without the editor, tap Commissions on this site’s card in your dashboard: it goes live at once. The button on the page leads to your form."
     }
   }
 }

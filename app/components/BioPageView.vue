@@ -383,6 +383,16 @@
             :accent-style="solidButtonStyle"
             :heading-style="headingStyle"
           />
+          <!-- Commissions open or closed, and the slots left -->
+          <BioCommissionDisplay
+            v-if="block.name === 'commission' && block.data?.status"
+            :id="blockDomId(block)"
+            :data="block.data"
+            :form-href="formHref"
+            :card-style="panelStyle"
+            :accent-style="solidButtonStyle"
+            :heading-style="headingStyle"
+          />
           <!-- Menu Block -->
           <BioMenuDisplay
             v-if="block.name === 'menu' && block.data?.sections?.length"
@@ -768,6 +778,7 @@ function hasContent(block: BioBlock): boolean {
     case "letter": return !!d?.body;
     case "event": return !!d?.date;
     case "question": return !!d?.question;
+    case "commission": return !!d?.status;
     default: return true;
   }
 }
@@ -791,6 +802,12 @@ const solidButtonStyle = computed(() => {
   }
   if (t.button.style === "filled") return buttonStyle.value;
   return { borderRadius: radius, backgroundColor: t.colors.primary, color: t.button.textColor || "#ffffff", border: "none" };
+});
+
+// The page's form, where the commission block's button leads
+const formHref = computed(() => {
+  const form = sortedBlocks.value.find((b) => b.name === "form");
+  return form ? `#${blockDomId(form)}` : "";
 });
 
 // Sticky Call / Directions / chat buttons, switched on in the contact block

@@ -23,6 +23,7 @@ export const BLOCK_CATALOG: BlockOption[] = [
   { id: 'contact', key: 'contact', icon: 'i-lucide-map-pin', group: 'business', keywords: 'address phone map email địa chỉ điện thoại bản đồ liên hệ' },
   { id: 'form', key: 'form', icon: 'i-lucide-calendar-check', group: 'business', keywords: 'booking reservation appointment rsvp đặt lịch đặt bàn đặt chỗ form' },
   { id: 'products', key: 'products', icon: 'i-lucide-shopping-bag', group: 'business', keywords: 'shop store product sell order shopee tiktok shop lazada sản phẩm bán hàng đặt hàng cửa hàng' },
+  { id: 'commission', key: 'commission', icon: 'i-lucide-palette', group: 'business', keywords: 'commission commissions open closed slots queue waitlist artist vtuber status nhận đặt vẽ slot hàng chờ họa sĩ 依頼 受付 커미션' },
   { id: 'testimonials', key: 'testimonials', icon: 'i-lucide-quote', group: 'business', keywords: 'reviews feedback đánh giá cảm nhận khách hàng' },
   { id: 'vietqr', key: 'vietqr', icon: 'i-lucide-qr-code', group: 'extras', keywords: 'bank transfer payment donate qr chuyển khoản thanh toán ủng hộ ngân hàng' },
   { id: 'birthday-countdown', key: 'birthdayCountdown', icon: 'i-lucide-cake', group: 'extras', keywords: 'countdown count up together anniversary birthday wedding event đếm ngược đếm ngày yêu kỷ niệm sinh nhật đám cưới sự kiện' },
