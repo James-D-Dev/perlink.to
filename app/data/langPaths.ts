@@ -34,6 +34,7 @@ export const LANG_SETS: LangPaths[] = [
   everyLanguage(['/templates', '/vi/templates']),
   everyLanguage(['/3d-portfolio', '/vi/portfolio-3d']),
   everyLanguage(['/affiliates', '/vi/cong-tac-vien']),
+  everyLanguage(['/showcase', '/vi/trang-noi-bat']),
   ...USE_CASE_PAIRS.map(everyLanguage),
   ...GUIDE_PAIRS.map(everyLanguage),
   everyLanguage(ABOUT_PAIR),

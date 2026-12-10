@@ -1,23 +1,12 @@
 import { getDB } from '../utils/db'
 import { siteIndexable } from '../utils/siteIndexing'
+import type { ShowcaseSite } from '#shared/showcase'
 
 // perlink.to/showcase: sites whose owners said yes to being listed (their
 // settings, migration 0051). Only what anyone can already see: published,
 // not taken down, no password (a paused site has one too), open now (no
 // opening time still ahead), at a real address, and made the owner's own
 // (not a template's sample name and words, see utils/siteIndexing).
-
-export interface ShowcaseSite {
-  username: string
-  title: string
-  bio: string
-  avatarUrl: string | null
-  /** The page's main colour and background, for the card */
-  color: string | null
-  background: string | null
-  /** The 3D room's picture, when the site opens in 3D and has no unpublished edits */
-  roomPosterUrl: string | null
-}
 
 const MAX = 60
 

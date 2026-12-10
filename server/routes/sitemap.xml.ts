@@ -47,8 +47,17 @@ export default defineEventHandler(async (event) => {
   }
   const lastmod = (value: string | null) => (value ? `<lastmod>${new Date(value).toISOString()}</lastmod>` : '')
 
+  // The showcase only once someone is on it (empty, it asks not to be indexed)
+  let showcaseListed = false
+  try {
+    showcaseListed = !!(await getDB(event).prepare('SELECT 1 FROM bio_pages WHERE showcase_opt_in_at IS NOT NULL AND is_published = 1 AND removed_at IS NULL AND access_hash IS NULL LIMIT 1').first())
+  } catch {
+    // Column missing before migration 0051
+  }
+  const showcasePaths = new Set(Object.values(LANG_SETS.find(set => set.en === '/showcase') ?? {}))
+
   const urls = [
-    ...STATIC_PAGES.map(path => `<url><loc>${SITE}${path}</loc>${languages(path)}</url>`),
+    ...STATIC_PAGES.filter(path => showcaseListed || !showcasePaths.has(path)).map(path => `<url><loc>${SITE}${path}</loc>${languages(path)}</url>`),
     ...TEMPLATE_IDS.map(id => `<url><loc>${SITE}/templates/${escapeXml(encodeURIComponent(id))}</loc></url>`),
     ...sites.map(site => `<url><loc>${SITE}/${escapeXml(encodeURIComponent(site.username))}</loc>${lastmod(site.updated_at)}</url>`),
     ...[...new Set(posts.map(p => p.username))].map(username => `<url><loc>${SITE}/${escapeXml(encodeURIComponent(username))}/blog</loc></url>`),

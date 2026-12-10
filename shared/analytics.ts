@@ -27,5 +27,5 @@ export const FIRST_SITE_PATH = '/dashboard/new?welcome=1'
  * redesign of the home page.
  */
 export const HOME_CLAIM_EVENT = 'home_claim'
-export const HOME_VERSION = 'v1-landscape'
+export const HOME_VERSION = 'v2-person'
 export type HomeClaimPlace = 'hero' | 'templates' | 'worlds' | 'features' | 'cta'
