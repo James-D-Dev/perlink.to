@@ -80,7 +80,11 @@ export interface PageTemplate {
   build: () => PageTemplateContent
 }
 
-
+// Each page belongs to a made-up person or place with a name ("Mia Laurent",
+// "Hana Kitchen"), not "Your Name": a preview reads as somebody's page. The
+// names are sample content like the rest: the editor marks a site still
+// carrying one (utils/sampleContent, isSampleTitle) and such sites aren't
+// indexed (server/utils/siteIndexing).
 const BASE_TEMPLATES: PageTemplate[] = [
   {
     id: 'personal',
@@ -90,7 +94,7 @@ const BASE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-user-round',
     preview: { bg: '#F7F5F2', accent: '#1C1A17' },
     build: () => ({
-      title: 'Your Name',
+      title: 'Mia Laurent',
       bio: 'Designer & developer. I build friendly products for the web.',
       avatarUrl: photo('personal-avatar'),
       themeConfig: look({
@@ -139,7 +143,7 @@ const BASE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-utensils',
     preview: { bg: '#F4EEE6', accent: '#9A3B1C' },
     build: () => ({
-      title: 'Your Restaurant',
+      title: 'Hana Kitchen',
       bio: 'Fresh, seasonal cooking in the heart of the city.',
       avatarUrl: photo('restaurant-avatar'),
       themeConfig: look({
@@ -199,7 +203,7 @@ const BASE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-bed-double',
     preview: { bg: '#F3F1EC', accent: '#1F4E5F' },
     build: () => ({
-      title: 'Your Homestay',
+      title: 'Sea Breeze Homestay',
       bio: 'A quiet place to stay, five minutes from the beach.',
       avatarUrl: photo('hotel-avatar'),
       themeConfig: look({
@@ -256,7 +260,7 @@ const BASE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-coffee',
     preview: { bg: '#EDF0E8', accent: '#3F6B4B' },
     build: () => ({
-      title: 'Your Café',
+      title: 'Moka Café',
       bio: 'Specialty coffee, homemade cakes and good music.',
       avatarUrl: photo('cafe-avatar'),
       themeConfig: look({
@@ -313,7 +317,7 @@ const BASE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-palette',
     preview: { bg: '#111015', accent: '#CDB4FF' },
     build: () => ({
-      title: 'Your Studio',
+      title: 'Ama Owusu',
       bio: 'Illustration, prints and commissions.',
       avatarUrl: photo('creator-avatar'),
       themeConfig: look({
@@ -361,7 +365,7 @@ const BASE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-link',
     preview: { bg: '#0C0B0A', accent: '#F5F3F1' },
     build: () => ({
-      title: 'Your Name',
+      title: 'Leo Santos',
       bio: 'Creator · sharing what I make and love.',
       avatarUrl: photo('link-avatar'),
       themeConfig: look({
@@ -396,7 +400,7 @@ const BASE_TEMPLATES: PageTemplate[] = [
     icon: 'i-lucide-briefcase',
     preview: { bg: '#FFFFFF', accent: '#18181B' },
     build: () => ({
-      title: 'Your Studio',
+      title: 'Omar Haddad Studio',
       bio: 'Photography, design and video for small businesses.',
       avatarUrl: photo('services-avatar'),
       themeConfig: look({

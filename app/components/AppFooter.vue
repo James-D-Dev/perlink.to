@@ -36,6 +36,7 @@
 import { ABOUT_PAIR, GUIDES } from '~/data/guides'
 import { USE_CASES } from '~/data/useCases'
 import { COMPARE_TOPICS } from '~/data/compare'
+import { HOME_COPY } from '~/data/homeCopy'
 
 const year = new Date().getFullYear()
 
@@ -60,6 +61,7 @@ const columns = computed(() => {
         { label: f.roomPacks, to: '/3d-room-packs' },
         { label: f.faq, to: anchor('faq') },
         { label: f.affiliates, to: local('/affiliates') },
+        { label: HOME_COPY[lang.value].showcase.eyebrow, to: local('/showcase') },
         ...GUIDES.map(guide => ({ label: guide[lang.value].title, to: local(guide.path.en) })),
         // Comparisons are in English and Vietnamese only
         ...COMPARE_TOPICS.map(topic => (lang.value === 'vi' ? { label: topic.vi.eyebrow, to: topic.path.vi } : { label: topic.en.eyebrow, to: topic.path.en })),

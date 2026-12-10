@@ -258,9 +258,9 @@
 
                 <!-- Parts still the template's sample: how many, and a way
                      to each in turn (sites went live full of them) -->
-                <div v-if="samples.length" class="mb-4 flex items-center gap-2 rounded-2xl bg-amber-50 py-2 pl-3 pr-2 ring-1 ring-amber-200 dark:bg-amber-400/10 dark:ring-amber-300/25">
+                <div v-if="sampleCount" class="mb-4 flex items-center gap-2 rounded-2xl bg-amber-50 py-2 pl-3 pr-2 ring-1 ring-amber-200 dark:bg-amber-400/10 dark:ring-amber-300/25">
                   <UIcon name="i-lucide-sparkles" class="size-4 shrink-0 text-amber-600 dark:text-amber-300" />
-                  <p class="min-w-0 flex-1 text-sm text-amber-900 dark:text-amber-100">{{ t('dashboard.editor.sample.left', { n: samples.length }, samples.length) }}</p>
+                  <p class="min-w-0 flex-1 text-sm text-amber-900 dark:text-amber-100">{{ t('dashboard.editor.sample.left', { n: sampleCount }, sampleCount) }}</p>
                   <UButton size="xs" color="warning" variant="soft" trailing-icon="i-lucide-arrow-right" :label="t('dashboard.editor.sample.next')" @click="nextSample" />
                 </div>
 
@@ -333,6 +333,11 @@
 
               <!-- Photo, name, intro and the header layout -->
               <div v-else-if="pane === 'header'" class="space-y-8">
+                <!-- The name is still the template's sample person or place -->
+                <p v-if="sampleName" class="-mb-4 flex items-center gap-2 rounded-2xl bg-amber-50 px-3 py-2 text-sm text-amber-900 ring-1 ring-amber-200 dark:bg-amber-400/10 dark:text-amber-100 dark:ring-amber-300/25">
+                  <UIcon name="i-lucide-sparkles" class="size-4 shrink-0 text-amber-600 dark:text-amber-300" />
+                  {{ t('dashboard.editor.sample.name', { name: bioData.title }) }}
+                </p>
                 <BioBlockHeader
                   :is-active="true"
                   :title="bioData.title"
@@ -583,6 +588,11 @@
               />
             </div>
 
+            <!-- Listed on perlink.to/showcase (the owner's yes, off by default) -->
+            <div v-if="existingBio?.username" class="rounded-3xl bg-paper ring-1 ring-line p-5 sm:p-6">
+              <SiteShowcaseSettings :username="existingBio.username" />
+            </div>
+
             <!-- Pixels and Google tags -->
             <div class="rounded-3xl bg-paper ring-1 ring-line p-5 sm:p-6">
               <h3 class="font-semibold text-highlighted dark:text-white mb-1">{{ t('dashboard.tracking.heading') }}</h3>
@@ -689,9 +699,20 @@
 
         <!-- Publishing with parts still the template's sample: show them,
              hide them in one tap (the default), or fix them first -->
-        <AppSheet v-model:open="sampleCheckOpen" :title="t('dashboard.editor.sample.checkTitle', { n: sampleCheck.length }, sampleCheck.length)" :description="t('dashboard.editor.sample.checkText')">
+        <AppSheet v-model:open="sampleCheckOpen" :title="t('dashboard.editor.sample.checkTitle', { n: sampleCheckCount }, sampleCheckCount)" :description="t('dashboard.editor.sample.checkText')">
           <template #body>
             <ul class="space-y-1.5">
+              <!-- The sample name can't be hidden, only changed -->
+              <li v-if="sampleName">
+                <button type="button" class="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-sand" @click="fixSample('header')">
+                  <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sand">
+                    <UIcon name="i-lucide-circle-user-round" class="size-4" />
+                  </span>
+                  <span class="min-w-0 flex-1 truncate text-sm font-medium text-ink">{{ t('dashboard.editor.sample.nameItem', { name: bioData.title }) }}</span>
+                  <span class="shrink-0 text-xs text-ink-muted">{{ t('dashboard.editor.sample.edit') }}</span>
+                  <UIcon name="i-lucide-chevron-right" class="size-4 shrink-0 text-ink-faint" />
+                </button>
+              </li>
               <li v-for="block in sampleCheck" :key="block.id">
                 <button type="button" class="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-sand" @click="fixSample(block.id)">
                   <span class="flex size-8 shrink-0 items-center justify-center rounded-lg" :class="blockLook(block.name)?.tint ?? 'bg-sand'">
@@ -840,7 +861,7 @@ import { PAGE_TEMPLATES } from "~/data/pageTemplates";
 import { localizeTemplateContent } from "~/data/templateCopyVi";
 import { createDefaultRoom, normalizeRoom, type PageMode, type RoomConfig } from "~/types/room";
 import { useBioBlock } from "~/composables/useBioBlock";
-import { isSampleBlock, sampleBlocks } from "~/utils/sampleContent";
+import { isSampleBlock, isSampleTitle, sampleBlocks } from "~/utils/sampleContent";
 import { BLOCK_CATALOG, blockLook } from "~/utils/blockCatalog";
 import type { BlockSeed } from "~/components/modals/BlockSelectionModal.vue";
 
@@ -1403,9 +1424,12 @@ const blockLabel = (block: { name: string }) => {
   const key = BLOCK_CATALOG.find((option) => option.id === block.name)?.key;
   return key ? t(`blocks.picker.items.${key}.label`) : block.name;
 };
-/** The next sample part after the open one, round and round */
+// The page's name still the template's sample person or place ("Mia Laurent")
+const sampleName = computed(() => isSampleTitle(bioData.title));
+const sampleCount = computed(() => samples.value.length + (sampleName.value ? 1 : 0));
+/** The next sample part after the open one (the name first), round and round */
 function nextSample() {
-  const list = samples.value;
+  const list = [...(sampleName.value ? [{ id: "header", name: "header" }] : []), ...samples.value];
   if (!list.length) return;
   const at = list.findIndex((b) => b.id === activeBlock.value);
   const block = list[(at + 1) % list.length]!;
@@ -1414,22 +1438,23 @@ function nextSample() {
 }
 // Phones, page view: sample parts outlined on the page itself, with a label
 const sampleCss = computed(() => {
-  if (!samples.value.length) return "";
+  const ids = [...(sampleName.value ? ["#header-block"] : []), ...samples.value.map((b) => `#block-${CSS.escape(b.id)}`)];
+  if (!ids.length) return "";
   const label = JSON.stringify(t("blocks.editor.sampleBadge"));
-  const ids = samples.value.map((b) => `#block-${CSS.escape(b.id)}`).join(",");
-  return `${ids}{position:relative;outline:2px dashed rgb(245 158 11 / .85);outline-offset:-2px;border-radius:12px}`
-    + `${samples.value.map((b) => `#block-${CSS.escape(b.id)}::after`).join(",")}{content:${label};position:absolute;top:6px;right:6px;z-index:5;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font:600 11px/1.5 system-ui,sans-serif;pointer-events:none}`;
+  return `${ids.join(",")}{position:relative;outline:2px dashed rgb(245 158 11 / .85);outline-offset:-2px;border-radius:12px}`
+    + `${ids.map((id) => `${id}::after`).join(",")}{content:${label};position:absolute;top:6px;right:6px;z-index:5;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font:600 11px/1.5 system-ui,sans-serif;pointer-events:none}`;
 });
 
 const sampleCheckOpen = ref(false);
 const sampleCheck = ref<BioBlock[]>([]);
-/** Publish, unless parts are still sample: then ask (once per tap) */
+const sampleCheckCount = computed(() => sampleCheck.value.length + (sampleName.value ? 1 : 0));
+/** Publish, unless parts (or the name) are still sample: then ask (once per tap) */
 const publishBio = () => {
   const list = samples.value;
-  if (list.length) {
+  if (list.length || sampleName.value) {
     sampleCheck.value = list;
     sampleCheckOpen.value = true;
-    useAnalytics().track("publish_sample_check", { samples: list.length, blocks: bioData.blocks.length, kinds: [...new Set(list.map((b) => b.name))].join(",") });
+    useAnalytics().track("publish_sample_check", { samples: list.length, blocks: bioData.blocks.length, kinds: [...new Set(list.map((b) => b.name))].join(","), name: sampleName.value });
     return;
   }
   return publishNow();

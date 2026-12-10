@@ -202,7 +202,9 @@
         "checkText": "Visitors would see sample photos, words and links. Hide them, or tap one to make it yours first.",
         "edit": "Edit",
         "hideAndPublish": "Hide samples and publish",
-        "publishAnyway": "Publish anyway"
+        "publishAnyway": "Publish anyway",
+        "name": "“{name}” is the template’s sample name. Put yours here.",
+        "nameItem": "Name: {name}"
       },
       "templateReopen": "Start from a template",
       "sections": "Editor sections",
@@ -1560,6 +1562,13 @@
       "save": "Save",
       "saved": "Updated on your page",
       "failed": "Couldn’t update"
+    },
+    "showcase": {
+      "heading": "Show on perlink.to/showcase",
+      "text": "List this site with others people made on Perlink, so more people find it. Only shown while it’s published without a password. Turn it off any time.",
+      "see": "See the showcase",
+      "on": "Your site can now appear on the showcase",
+      "off": "Your site is off the showcase"
     }
   }
 }

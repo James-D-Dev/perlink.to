@@ -4,7 +4,7 @@
     <MarketingMkSection :ruled="false" :padded="false">
       <div class="relative isolate px-5 pb-12 pt-16 sm:px-8 md:pb-16 md:pt-24">
         <MarketingMkHeroBackdrop />
-        <div class="grid gap-10 md:grid-cols-[1.45fr_1fr] md:items-end">
+        <div class="grid gap-10 md:grid-cols-[1.25fr_1fr] md:items-center lg:gap-14">
           <div>
             <!-- The mark, alive (the room builds itself, the pearl bounces), in a small label -->
             <!-- A div, not a p: the loader inside is a div -->
@@ -12,22 +12,33 @@
               <span aria-hidden="true" class="flex"><AppLoader :size="26" /></span>
               {{ c.hero.eyebrow }}
             </div>
-            <h1 class="mk-rise-solid mk-display text-[44px] sm:text-6xl md:text-[64px]">
-              {{ c.hero.line1 }}<br>
+            <!-- "A personal website for creators / cafés / couples / artists":
+                 the word changes (no user counts, Linktree's "70M+" isn't ours
+                 to claim); screen readers and search engines get all four -->
+            <h1 class="mk-rise-solid mk-display text-[40px] sm:text-[52px] lg:text-[60px]">
+              <span class="sr-only">{{ h.headline.before }}{{ h.headline.all }}{{ h.headline.after }}</span>
+              <span aria-hidden="true">{{ h.headline.before }}<span class="mk-rotator">
+                <span
+                  v-for="(word, i) in h.headline.words"
+                  :key="word"
+                  class="mk-accent"
+                  :class="i === wordAt ? 'mk-rotator-on' : 'mk-rotator-off'"
+                >{{ word }}</span>
+              </span>{{ h.headline.after }}</span><br>
               <span class="text-ink-muted">{{ heroLine2[0] }}<span class="mk-accent whitespace-nowrap">{{ c.hero.accent }}</span>{{ heroLine2[1] }}</span>
             </h1>
-          </div>
-          <div class="md:pb-2">
-            <p class="mk-rise-solid text-lg leading-relaxed text-ink-soft" style="--rise-delay: 120ms">
+            <p class="mk-rise-solid mt-6 max-w-xl text-lg leading-relaxed text-ink-soft" style="--rise-delay: 120ms">
               {{ c.hero.lead }}
             </p>
+            <div class="mk-rise mt-8 flex flex-col gap-4 sm:flex-row sm:items-center" style="--rise-delay: 300ms">
+              <MarketingMkClaimForm place="hero" />
+              <MarketingMkButton to="#3d" variant="outline" size="lg" class="sm:ml-1 md:hidden xl:inline-flex">{{ c.hero.explore }}</MarketingMkButton>
+            </div>
+            <p class="mk-rise mt-4 text-sm text-ink-muted" style="--rise-delay: 380ms">{{ c.hero.note }}</p>
           </div>
+          <!-- A person's page, then the same page as a 3D room -->
+          <MarketingMkHeroPerson class="mk-rise" style="--rise-delay: 200ms" />
         </div>
-        <div class="mk-rise mt-10 flex flex-col gap-4 sm:flex-row sm:items-center" style="--rise-delay: 300ms">
-          <MarketingMkClaimForm />
-          <MarketingMkButton to="#3d" variant="outline" size="lg" class="sm:ml-1">{{ c.hero.explore }}</MarketingMkButton>
-        </div>
-        <p class="mk-rise mt-4 text-sm text-ink-muted" style="--rise-delay: 380ms">{{ c.hero.note }}</p>
       </div>
 
       <!-- Showcase: switch between worlds -->
@@ -136,12 +147,15 @@
           </div>
           <h3 class="mt-3 text-sm font-medium text-ink">{{ c.templates.names[template.id]?.name ?? template.name }}</h3>
           <p class="mt-0.5 text-xs leading-relaxed text-ink-muted">{{ c.templates.names[template.id]?.description ?? template.description }}</p>
+          <!-- Whose page it is: a made-up person, said to be one -->
+          <p v-if="samplePeople[template.id]" class="mt-1.5 text-xs text-ink-faint">{{ samplePeople[template.id] }}</p>
         </article>
       </div>
       <div class="mt-10">
-        <MarketingMkButton to="/login" trailing-icon="i-lucide-arrow-right">{{ c.templates.cta }}</MarketingMkButton>
+        <MarketingMkButton to="/login" trailing-icon="i-lucide-arrow-right" @click="claimClick('templates')">{{ c.templates.cta }}</MarketingMkButton>
       </div>
     </MarketingMkSection>
+    <MarketingMkClaimBand v-bind="h.claimBand.templates" place="templates" />
 
     <!-- ============ 3D ============ -->
     <MarketingMkSection id="3d" :padded="false">
@@ -153,7 +167,7 @@
             {{ c.worlds.text }}
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <MarketingMkButton to="/login" trailing-icon="i-lucide-arrow-right">{{ c.worlds.cta }}</MarketingMkButton>
+            <MarketingMkButton to="/login" trailing-icon="i-lucide-arrow-right" @click="claimClick('worlds')">{{ c.worlds.cta }}</MarketingMkButton>
             <NuxtLink :to="local('/3d-portfolio')" class="text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink">{{ c.worlds.portfolioLink }}</NuxtLink>
           </div>
         </div>
@@ -166,6 +180,20 @@
         </div>
       </div>
     </MarketingMkSection>
+    <MarketingMkClaimBand v-bind="h.claimBand.worlds" place="worlds" />
+
+    <!-- ============ SHARING ============ -->
+    <!-- Its QR card (qrcode-generator) loads only once it's near the screen -->
+    <LazyMarketingMkShareSection hydrate-on-visible />
+
+    <!-- ============ STATS ============ -->
+    <MarketingMkStatsSection />
+
+    <!-- ============ FEATURES AND PLANS ============ -->
+    <MarketingMkFeaturePlans />
+
+    <!-- ============ ON A PHONE ============ -->
+    <MarketingMkMobileEdit />
 
     <!-- ============ TRENDS ============ -->
     <MarketingMkSection id="trends" :eyebrow="c.trends.eyebrow" :title="c.trends.title" :description="c.trends.description">
@@ -215,7 +243,7 @@
           <h2 class="mk-display mx-auto max-w-2xl text-4xl sm:text-5xl">{{ c.cta.title }}</h2>
           <p class="mx-auto mt-4 max-w-md text-ink-muted">{{ c.cta.text }}</p>
           <div class="mt-8 flex justify-center">
-            <MarketingMkClaimForm />
+            <MarketingMkClaimForm place="cta" />
           </div>
         </div>
       </div>
@@ -225,12 +253,30 @@
 
 <script setup lang="ts">
 import { LANGUAGE_INFO } from '#shared/language'
+import { HOME_CLAIM_EVENT, HOME_VERSION, type HomeClaimPlace } from '#shared/analytics'
 import { alternateLinks } from '~/data/langPaths'
 import { PAGE_TEMPLATES } from '~/data/pageTemplates'
 import { TRENDS } from '~/data/trends'
+import { HOME_COPY } from '~/data/homeCopy'
+import { localizeTemplateContent } from '~/data/templateCopyVi'
 
 // The landing page, in the language of its URL ("/" English, "/vi" Vietnamese)
 const { lang, copy: c, local } = useMarketingLang()
+// The parts added after lit.link and Linktree (data/homeCopy)
+const h = computed(() => HOME_COPY[lang.value])
+
+// The headline's audience word, a new one every 2.6 s; still with reduced motion
+const wordAt = ref(0)
+let wordTimer: ReturnType<typeof setInterval> | undefined
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  wordTimer = setInterval(() => (wordAt.value = (wordAt.value + 1) % h.value.headline.words.length), 2600)
+})
+onBeforeUnmount(() => wordTimer && clearInterval(wordTimer))
+
+// Sign-up buttons count with the claim boxes (shared/analytics, home_claim)
+const claimClick = (place: HomeClaimPlace) =>
+  useAnalytics().track(HOME_CLAIM_EVENT, { place, result: 'button', lang: lang.value, home: HOME_VERSION })
 
 // The hero's second line around its highlighted words ("3D world")
 const heroLine2 = computed(() => {
@@ -318,6 +364,11 @@ const audiences = computed(() => [
 ])
 
 const templates = PAGE_TEMPLATES.slice(0, 8)
+// "Sample: Mia Laurent, product designer" under each template with a sample person or place
+const samplePeople = computed<Record<string, string>>(() => Object.fromEntries(templates.flatMap((template) => {
+  const job = h.value.jobs[template.id]
+  return job ? [[template.id, h.value.sampleOf(localizeTemplateContent(template.build(), lang.value).title, job)]] : []
+})))
 const showcaseTemplate = PAGE_TEMPLATES.find(t => t.id === 'restaurant')!
 
 const worldFeatures = computed(() => {
@@ -338,5 +389,23 @@ const trends = TRENDS.slice(0, 6)
 .mk-accent {
   font-weight: 600;
   color: var(--color-perlink-blue);
+}
+
+/* The headline's changing word: every word in one grid cell, so the line
+   keeps the width of the longest and nothing below it moves */
+.mk-rotator {
+  display: inline-grid;
+}
+.mk-rotator > span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mk-rotator-off {
+  opacity: 0;
+  transform: translateY(0.3em);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-rotator > span { transition: none; }
 }
 </style>
