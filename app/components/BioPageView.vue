@@ -354,6 +354,25 @@
             :heading-style="headingStyle"
             :theme-colors="[theme.colors.primary, theme.colors.secondary]"
           />
+          <!-- As featured in -->
+          <BioPressDisplay
+            v-if="block.name === 'press' && block.data?.items?.some((i) => i.name || i.logoUrl)"
+            :id="blockDomId(block)"
+            :data="block.data"
+            :heading-style="headingStyle"
+          />
+          <!-- Book a call -->
+          <BioBookCallDisplay
+            v-if="block.name === 'book-call' && schedulingLink(block.data?.url)"
+            :id="blockDomId(block)"
+            :data="block.data"
+            :card-style="panelStyle"
+            :button-style="solidButtonStyle"
+            :accent-style="solidButtonStyle"
+            :heading-style="headingStyle"
+            :username="username"
+            :mode="mode"
+          />
           <!-- Letter -->
           <BioLetterDisplay
             v-if="block.name === 'letter' && block.data?.body"
@@ -779,6 +798,8 @@ function hasContent(block: BioBlock): boolean {
     case "event": return !!d?.date;
     case "question": return !!d?.question;
     case "open-to-work": return !!d?.role;
+    case "press": return !!d?.items?.some((i: any) => i.name || i.logoUrl);
+    case "book-call": return !!schedulingLink(d?.url);
     default: return true;
   }
 }

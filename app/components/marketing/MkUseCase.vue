@@ -9,6 +9,11 @@
           <div class="mt-8">
             <MarketingMkClaimForm :topic="id" :template="heroTemplate.id" />
           </div>
+          <!-- Pages for a paid need (a custom domain): the Plus trial first -->
+          <div v-if="useCase.trial && text.trialCta" class="mt-4">
+            <MarketingMkButton :to="trialHref" trailing-icon="i-lucide-arrow-right">{{ text.trialCta }}</MarketingMkButton>
+            <p v-if="text.trialNote" class="mt-3 text-sm text-ink-muted">{{ text.trialNote }}</p>
+          </div>
           <p class="mt-4 text-sm text-ink-muted">{{ text.note }}</p>
         </div>
         <!-- The main template, on a phone -->
@@ -58,7 +63,7 @@
         </li>
       </ol>
       <div class="mt-10 flex flex-wrap gap-3">
-        <MarketingMkButton :to="createLink" trailing-icon="i-lucide-arrow-right">{{ text.cta }}</MarketingMkButton>
+        <MarketingMkButton :to="useCase.trial && text.trialCta ? trialHref : createLink" trailing-icon="i-lucide-arrow-right">{{ useCase.trial && text.trialCta ? text.trialCta : text.cta }}</MarketingMkButton>
         <MarketingMkButton :to="local('/templates')" variant="outline">{{ more.templates }}</MarketingMkButton>
       </div>
     </MarketingMkSection>
@@ -117,6 +122,15 @@ const heroTemplate = computed(() => templates.value[0]!)
 const { loggedIn } = useUserSession()
 const createLink = computed(() => {
   const target = `/dashboard?template=${encodeURIComponent(heroTemplate.value.id)}`
+  return loggedIn.value ? target : `/login?redirect=${encodeURIComponent(target)}`
+})
+
+// The Plus trial, then the create flow with the first template; signed-out
+// visitors sign up first and come back here (login's ?redirect)
+const { loggedIn } = useUserSession()
+const trialHref = computed(() => {
+  const next = `/dashboard?template=${heroTemplate.id}`
+  const target = `/dashboard/upgrade?plan=plus&next=${encodeURIComponent(next)}`
   return loggedIn.value ? target : `/login?redirect=${encodeURIComponent(target)}`
 })
 

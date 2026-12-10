@@ -149,7 +149,7 @@ function swap<T>(value: T, table: (text: string) => string | undefined): T {
   if (Array.isArray(value)) return value.map(item => swap(item, table)) as T
   if (value && typeof value === 'object') {
     return Object.fromEntries(Object.entries(value).map(([key, inner]) =>
-      [key, key === 'id' || key === 'url' || key === 'imageUrl' ? inner : swap(inner, table)],
+      [key, key === 'id' || key === 'url' || key === 'imageUrl' || key === 'logoUrl' ? inner : swap(inner, table)],
     )) as T
   }
   return value

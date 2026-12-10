@@ -77,6 +77,11 @@
           </div>
         </div>
 
+        <!-- Came from a landing page (e.g. /founder-website) with a page to make next -->
+        <div v-if="nextStep" class="-mt-4 mb-8 flex justify-end">
+          <UButton :to="nextStep" color="neutral" variant="link" trailing-icon="i-lucide-arrow-right" :label="t('dashboard.upgrade.next')" />
+        </div>
+
         <!-- Paid once, for an occasion's site (Wedding, Birthday) -->
         <div class="mb-8 space-y-4">
           <BillingPass v-for="product in PRODUCTS" :key="product" :product="product" :auto-open="route.query.pass === product" />
@@ -159,8 +164,26 @@ onMounted(() => {
     tries++
     await refresh().catch(() => {})
     if ((info.value?.plan !== 'free' || tries >= 12) && paidTimer) clearInterval(paidTimer)
+    // The trial is on: go on to the page they came to make
+    const after = info.value?.plan !== 'free' ? takeAfterTrial() : null
+    if (after) navigateTo(after)
   }, 3000)
 })
+
+// A page to make after the trial (?next=, from a landing page's "Start the
+// trial"): kept across Creem's checkout, which comes back to this page
+const AFTER_TRIAL_KEY = 'perlink:after-trial'
+const safePath = (path: unknown) => (typeof path === 'string' && path.startsWith('/') && !path.startsWith('//') ? path : null)
+const nextStep = computed(() => safePath(route.query.next))
+function takeAfterTrial() {
+  try {
+    const path = safePath(sessionStorage.getItem(AFTER_TRIAL_KEY))
+    sessionStorage.removeItem(AFTER_TRIAL_KEY)
+    return path
+  } catch {
+    return null
+  }
+}
 
 // The plan an upgrade prompt pointed to
 const highlight = computed(() => (isPlanId(route.query.plan) ? route.query.plan : undefined))
@@ -173,7 +196,10 @@ async function startTrial() {
   try {
     // Creem's checkout: the card is saved, nothing charged today
     const { url } = await $fetch<{ url: string }>('/api/billing/trial', { method: 'POST' })
-    useAnalytics().track('trial_checkout', { from: 'upgrade' })
+    useAnalytics().track('trial_checkout', { from: nextStep.value ? 'landing' : 'upgrade' })
+    if (nextStep.value) {
+      try { sessionStorage.setItem(AFTER_TRIAL_KEY, nextStep.value) } catch {}
+    }
     await navigateTo(url, { external: true })
   } catch (error: any) {
     toast.add({ title: t('dashboard.billing.trial.failed'), description: error?.data?.statusMessage, color: 'error' })

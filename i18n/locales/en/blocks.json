@@ -299,6 +299,14 @@
         "openToWork": {
           "label": "Open to work",
           "description": "The role you want, where, from when, your CV and a contact button. Shows in your 3D room too."
+      },
+        "press": {
+          "label": "As featured in",
+          "description": "Logos of the press, podcasts and companies that wrote about you, each linking to the story."
+        },
+        "bookCall": {
+          "label": "Book a call",
+          "description": "A button to your Cal.com, Calendly or other booking page."
         }
       },
       "searchPlaceholder": "Paste a link or search blocks…",
@@ -312,7 +320,8 @@
         "map": "Add this Google Maps place",
         "social": "Add {name} to your social icons",
         "link": "Add as a link button",
-        "product": "Add a product from {store}"
+        "product": "Add a product from {store}",
+        "bookCall": "Add a “Book a call” button"
       }
     },
     "iconPicker": {
@@ -560,6 +569,39 @@
       "note": "Note",
       "notePlaceholder": "Freelance or full-time, happy to relocate",
       "roomNote": "In your 3D room, visitors see an “Open to work” button that opens these details."
+  },
+    "press": {
+      "title": "As featured in",
+      "count": "{n} logo | {n} logos",
+      "titleLabel": "Title",
+      "titlePlaceholder": "As featured in",
+      "namePlaceholder": "Name, e.g. the newspaper or podcast",
+      "urlPlaceholder": "Link to the article (optional)",
+      "logo": "Logo",
+      "logoHint": "Upload a logo (optional). Without one, the name is shown.",
+      "removeLogo": "Remove logo",
+      "logoFailed": "Couldn’t upload the logo",
+      "add": "Add a logo",
+      "layout": "On phones",
+      "layoutWrap": "Wrap onto rows",
+      "layoutScroll": "One row to swipe",
+      "mono": "Grey logos",
+      "monoHint": "Logos in grey so they sit quietly together; in colour when hovered."
+    },
+    "bookCall": {
+      "title": "Book a call",
+      "url": "Your booking link",
+      "urlHelp": "Your Cal.com or Calendly page, or any booking page starting with https://",
+      "urlInvalid": "Use a link that starts with https://",
+      "titleLabel": "Title",
+      "titlePlaceholder": "Book a call",
+      "text": "Description",
+      "textPlaceholder": "e.g. 30 minutes, for founders and investors",
+      "label": "Button text",
+      "labelPlaceholder": "Book a call",
+      "inline": "Show the calendar on the page",
+      "inlineHint": "Visitors pick a time without leaving your page.",
+      "inlineOnly": "Works with Cal.com and Calendly links. Other links open in a new tab."
     }
   }
 }

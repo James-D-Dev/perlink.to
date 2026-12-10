@@ -307,7 +307,9 @@ export type BlockName =
   | 'letter'
   | 'event'
   | 'question'
-  | 'open-to-work';
+  | 'open-to-work'
+  | 'press'
+  | 'book-call';
 
 export interface BaseBlock {
   /** Unique per page, so a page can hold several blocks of one type. Older pages get one on load */
@@ -614,6 +616,45 @@ export interface OpenToWorkBlock extends BaseBlock {
   };
 }
 
+// "As featured in": the press, podcasts and companies that wrote about the
+// owner, each a logo (or the name, without one) linking to the story
+export interface PressItem {
+  id: string;
+  /** The outlet or company, e.g. "Morning Brew"; shown when there's no logo, and read out for the logo */
+  name: string;
+  logoUrl?: string;
+  /** The article, episode or page */
+  url?: string;
+}
+
+export interface PressBlock extends BaseBlock {
+  name: 'press';
+  data: {
+    title?: string;
+    items: PressItem[];
+    /** Logos in grey, in colour when hovered (default) */
+    mono?: boolean;
+    /** 'wrap' lines the logos up over several rows; 'scroll' keeps one row to swipe */
+    layout?: 'wrap' | 'scroll';
+  };
+}
+
+// A button to the owner's own scheduling page (Cal.com, Calendly or any
+// booking link). The booking form stays for people who don't use one
+export interface BookCallBlock extends BaseBlock {
+  name: 'book-call';
+  data: {
+    title?: string;
+    /** e.g. "30 minutes, for founders and investors" */
+    text?: string;
+    url: string;
+    /** The button's words; "Book a call" without */
+    label?: string;
+    /** Cal.com and Calendly: the calendar can open right on the page */
+    inline?: boolean;
+  };
+}
+
 export interface TestimonialsBlock extends BaseBlock {
   name: 'testimonials';
   data: {
@@ -700,7 +741,9 @@ export type BioBlock =
   | LetterBlock
   | EventBlock
   | QuestionBlock
-  | OpenToWorkBlock;
+  | OpenToWorkBlock
+  | PressBlock
+  | BookCallBlock;
 
 export const DEFAULT_OPENING_DAYS: OpeningDay[] = [1, 2, 3, 4, 5, 6, 0].map(day => ({
   day,

@@ -299,6 +299,14 @@
         "openToWork": {
           "label": "求職中",
           "description": "希望職種、勤務地、勤務開始日、履歴書、連絡ボタン。3D ルームにも表示されます。"
+      },
+        "press": {
+          "label": "メディア掲載",
+          "description": "あなたを取り上げたメディア、ポッドキャスト、企業のロゴ。それぞれ記事にリンクします。"
+        },
+        "bookCall": {
+          "label": "通話を予約",
+          "description": "Cal.com、Calendly などの予約ページを開くボタン。"
         }
       },
       "searchPlaceholder": "リンクを貼り付けるか、ブロックを検索…",
@@ -312,7 +320,8 @@
         "map": "このGoogleマップの場所を追加",
         "social": "{name}をSNSアイコンに追加",
         "link": "リンクボタンとして追加",
-        "product": "{store}から商品を追加"
+        "product": "{store}から商品を追加",
+        "bookCall": "「通話を予約」ボタンを追加"
       }
     },
     "iconPicker": {
@@ -560,6 +569,39 @@
       "note": "メモ",
       "notePlaceholder": "フリーランス・正社員どちらも可、転居可",
       "roomNote": "3D ルームでは「求職中」ボタンが表示され、これらの情報を開けます。"
+  },
+    "press": {
+      "title": "メディア掲載",
+      "count": "{n} 件のロゴ",
+      "titleLabel": "タイトル",
+      "titlePlaceholder": "メディア掲載",
+      "namePlaceholder": "名前（新聞やポッドキャストなど）",
+      "urlPlaceholder": "記事へのリンク（任意）",
+      "logo": "ロゴ",
+      "logoHint": "ロゴをアップロード（任意）。ない場合は名前を表示します。",
+      "removeLogo": "ロゴを削除",
+      "logoFailed": "ロゴをアップロードできませんでした",
+      "add": "ロゴを追加",
+      "layout": "スマホでの表示",
+      "layoutWrap": "折り返して並べる",
+      "layoutScroll": "1列でスワイプ",
+      "mono": "グレーのロゴ",
+      "monoHint": "ロゴをグレーで統一し、ホバーでカラーに。"
+    },
+    "bookCall": {
+      "title": "通話を予約",
+      "url": "予約リンク",
+      "urlHelp": "Cal.com や Calendly のページ、または https:// で始まる予約ページ",
+      "urlInvalid": "https:// で始まるリンクを使ってください",
+      "titleLabel": "タイトル",
+      "titlePlaceholder": "通話を予約",
+      "text": "説明",
+      "textPlaceholder": "例：30分、創業者と投資家向け",
+      "label": "ボタンの文字",
+      "labelPlaceholder": "通話を予約",
+      "inline": "カレンダーをページ上に表示",
+      "inlineHint": "訪問者はページを離れずに時間を選べます。",
+      "inlineOnly": "Cal.com と Calendly のリンクで使えます。その他のリンクは新しいタブで開きます。"
     }
   }
 }

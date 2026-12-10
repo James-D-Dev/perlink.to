@@ -247,7 +247,8 @@
       "title": "套餐",
       "heading": "选择你的套餐",
       "intro": "每个套餐都包含模板、编辑器，以及为你的页面打造的 3D 世界。",
-      "seoTitle": "套餐 — Perlink"
+      "seoTitle": "套餐 — Perlink",
+      "next": "暂时跳过，先制作页面"
     },
     "feedback": {
       "title": "反馈",
@@ -608,6 +609,10 @@
       "personal-resume": {
         "name": "在线简历",
         "description": "求职时附上的简洁简历：工作经历、技能、推荐语和简历下载。"
+      },
+      "founder": {
+        "name": "创始人",
+        "description": "为创始人准备的简洁页面：简短介绍、创办过的公司、媒体报道、通讯订阅和预约通话按钮。"
       },
       "personal-nomad": {
         "name": "数字游民",
