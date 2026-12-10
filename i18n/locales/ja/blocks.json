@@ -568,7 +568,7 @@
       "availableHelp": "空欄または過去の日付にすると「すぐに勤務可能」と表示されます。",
       "cvUrl": "履歴書のリンク",
       "contact": "連絡先",
-      "contactPlaceholder": "you@email.com またはリンク",
+      "contactPlaceholder": "you{'@'}email.com またはリンク",
       "contactHelp": "メールアドレスなら訪問者のメールアプリが開き、リンク（LinkedIn、フォーム）なら新しいタブで開きます。",
       "note": "メモ",
       "notePlaceholder": "フリーランス・正社員どちらも可、転居可",

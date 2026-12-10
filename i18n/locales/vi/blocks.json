@@ -568,7 +568,7 @@
       "availableHelp": "Để trống, hoặc chọn ngày đã qua, sẽ hiện “Sẵn sàng ngay”.",
       "cvUrl": "Link CV",
       "contact": "Liên hệ",
-      "contactPlaceholder": "ban@email.com hoặc một đường link",
+      "contactPlaceholder": "ban{'@'}email.com hoặc một đường link",
       "contactHelp": "Email sẽ mở ứng dụng mail của khách; đường link (LinkedIn, form) mở trong tab mới.",
       "note": "Ghi chú",
       "notePlaceholder": "Nhận freelance hoặc toàn thời gian, sẵn sàng chuyển nơi ở",

@@ -568,7 +568,7 @@
       "availableHelp": "留空或选择已过去的日期，将显示“随时到岗”。",
       "cvUrl": "简历链接",
       "contact": "联系方式",
-      "contactPlaceholder": "you@email.com 或一个链接",
+      "contactPlaceholder": "you{'@'}email.com 或一个链接",
       "contactHelp": "填写邮箱会打开访客的邮件应用；填写链接（LinkedIn、表单）会在新标签页打开。",
       "note": "备注",
       "notePlaceholder": "接受自由职业或全职，可搬迁",

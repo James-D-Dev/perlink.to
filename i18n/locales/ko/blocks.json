@@ -568,7 +568,7 @@
       "availableHelp": "비워 두거나 지난 날짜를 고르면 “바로 근무 가능”으로 표시됩니다.",
       "cvUrl": "이력서 링크",
       "contact": "연락처",
-      "contactPlaceholder": "you@email.com 또는 링크",
+      "contactPlaceholder": "you{'@'}email.com 또는 링크",
       "contactHelp": "이메일 주소는 방문자의 메일 앱을 열고, 링크(LinkedIn, 양식)는 새 탭에서 열립니다.",
       "note": "메모",
       "notePlaceholder": "프리랜서 또는 정규직, 이주 가능",
