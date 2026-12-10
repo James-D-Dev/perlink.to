@@ -140,6 +140,14 @@ defineExpose({
   setPaused(paused: boolean) {
     scene?.setPaused(paused)
   },
+  /** The owner's character waves */
+  greet(id: string) {
+    scene?.greet(id)
+  },
+  /** Above an object on screen (the greeting bubble's place), in canvas pixels */
+  screenPoint(id: string) {
+    return scene?.screenPoint(id) ?? null
+  },
   getDropTarget(clientX: number, clientY: number, wallMounted: boolean): { position: [number, number, number]; wall?: WallSide } | null {
     return scene?.getDropTarget(clientX, clientY, wallMounted) ?? null
   },

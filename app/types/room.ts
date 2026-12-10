@@ -70,8 +70,45 @@ export interface RoomObject {
   productId?: string;
   /** Several products (glass cabinet, promo screen); empty = the shop's first products */
   productIds?: string[];
-  /** Its own words (neon sign, sale banner, promo screen headline) */
+  /** Its own words (neon sign, sale banner, promo screen headline; the character's greeting) */
   text?: string;
+  /** The page owner's character (type 'avatar'): its look and pose; `color` is its shirt */
+  avatar?: Partial<RoomAvatar>;
+}
+
+export type AvatarHair = 'short' | 'bob' | 'long' | 'bun' | 'spiky' | 'curly' | 'bald';
+export type AvatarAccessory = 'none' | 'glasses' | 'headphones' | 'cap' | 'beanie' | 'bow' | 'flower' | 'crown';
+/** Stands, strolls a few steps back and forth, or sits (put it on a chair) */
+export type AvatarPose = 'stand' | 'walk' | 'sit';
+
+export interface RoomAvatar {
+  hair: AvatarHair;
+  hairColor: string;
+  skin: string;
+  accessory: AvatarAccessory;
+  pose: AvatarPose;
+}
+
+export const AVATAR_HAIRS: AvatarHair[] = ['short', 'bob', 'long', 'bun', 'spiky', 'curly', 'bald'];
+export const AVATAR_ACCESSORIES: AvatarAccessory[] = ['none', 'glasses', 'headphones', 'cap', 'beanie', 'bow', 'flower', 'crown'];
+export const AVATAR_POSES: AvatarPose[] = ['stand', 'walk', 'sit'];
+export const AVATAR_HAIR_COLORS = ['#2b2420', '#5a3a26', '#a0673a', '#e3c07a', '#c9452f', '#e7e2da', '#ff8fc8', '#5b7cfa'];
+export const AVATAR_SKINS = ['#ffe0c7', '#f5c9a3', '#e0a77e', '#b97a52', '#8a5536', '#5e3a26'];
+/** The longest greeting a character says */
+export const AVATAR_GREETING_MAX = 60;
+
+export const DEFAULT_AVATAR: RoomAvatar = { hair: 'short', hairColor: '#2b2420', skin: '#f5c9a3', accessory: 'none', pose: 'stand' };
+
+/** A character's look with every field filled (older or partial JSON, unknown values) */
+export function avatarLook(avatar?: Partial<RoomAvatar>): RoomAvatar {
+  const a = avatar ?? {};
+  return {
+    hair: AVATAR_HAIRS.includes(a.hair as AvatarHair) ? a.hair! : DEFAULT_AVATAR.hair,
+    hairColor: typeof a.hairColor === 'string' && /^#[0-9a-f]{6}$/i.test(a.hairColor) ? a.hairColor : DEFAULT_AVATAR.hairColor,
+    skin: typeof a.skin === 'string' && /^#[0-9a-f]{6}$/i.test(a.skin) ? a.skin : DEFAULT_AVATAR.skin,
+    accessory: AVATAR_ACCESSORIES.includes(a.accessory as AvatarAccessory) ? a.accessory! : DEFAULT_AVATAR.accessory,
+    pose: AVATAR_POSES.includes(a.pose as AvatarPose) ? a.pose! : DEFAULT_AVATAR.pose,
+  };
 }
 
 export interface RoomMusic {

@@ -1,5 +1,48 @@
 {
   "room": {
+    "avatar": {
+      "greeting": "Greeting",
+      "greetingPlaceholder": "Hi! Welcome to my room 👋",
+      "greetingHint": "Visitors tap your character: it waves and says this.",
+      "hair": "Hair",
+      "hairColor": "Hair color {color}",
+      "skin": "Skin",
+      "skinTone": "Skin tone {color}",
+      "shirt": "Shirt",
+      "accessory": "Accessory",
+      "pose": "Pose",
+      "atDesk": "At the desk",
+      "byShelf": "By the shelf",
+      "hairs": {
+        "short": "Short",
+        "bob": "Bob",
+        "long": "Long",
+        "bun": "Bun",
+        "spiky": "Spiky",
+        "curly": "Curly",
+        "bald": "None"
+      },
+      "accessories": {
+        "none": "None",
+        "glasses": "Glasses",
+        "headphones": "Headphones",
+        "cap": "Cap",
+        "beanie": "Beanie",
+        "bow": "Bow",
+        "flower": "Flower",
+        "crown": "Crown"
+      },
+      "poses": {
+        "stand": "Stand",
+        "walk": "Stroll",
+        "sit": "Sit"
+      },
+      "poseHints": {
+        "stand": "Stands where you put it.",
+        "walk": "Strolls a few steps either side of where you put it: leave it some floor.",
+        "sit": "Sits on a chair: put it on one, or tap At the desk."
+      }
+    },
     "page": {
       "title": "3D Room · {name} {'|'} Perlink",
       "notFoundTitle": "Page not found",
@@ -202,6 +245,7 @@
       }
     },
     "categories": {
+      "me": "You",
       "furniture": "Furniture",
       "lighting": "Lighting",
       "decor": "Decor",
@@ -271,6 +315,7 @@
       }
     },
     "objects": {
+      "avatar": "You",
       "bed": "Bed",
       "sofa": "Sofa",
       "desk": "Desk",

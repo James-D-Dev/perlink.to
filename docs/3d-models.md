@@ -51,3 +51,24 @@ The steps used so far, with the MCP for Blender connector (`claude mcp add blend
 ## Flowers
 
 Tulip, rose, daisy and lavender were made in Blender for Perlink: one stem each, base at the origin. The petals use a material named `Petal`, painted per stem, so one model makes a mixed bouquet. The arrangements are in `catalog.ts`; `bouquet()` spreads stems by the golden angle and leans the outer ones out. v2 made the heads 1.7x larger so they read at room distance.
+
+## The owner's character
+
+A small chibi of the page owner (catalog type `avatar`, the **You** tab in the
+room editor, one per room), built from primitives in
+`app/utils/room/avatarModel.ts`: about 30 small meshes, no file to load.
+The look is the object's `avatar` field (`RoomAvatar` in `app/types/room.ts`:
+hair style and colour, skin, accessory, pose) plus its `color` (the shirt)
+and `text` (the greeting, up to 60 characters); rooms without one are
+unchanged.
+
+- **Poses:** *stand*; *walk*, a few steps either side of its spot (it stands
+  still in the editor); *sit*, hips at the chair's seat height
+  (`AVATAR_SEAT_HEIGHT`). **At the desk** puts it on the room's first chair,
+  **By the shelf** beside the first bookshelf.
+- **Visitors** tap it (hover says "Say hi"): it waves and its greeting shows
+  in a bubble over its head (`RoomScene.greet`, `screenPoint`; RoomViewer).
+  It also says hello once, a moment after the room opens. Without a greeting
+  it says the site language's default hello (`avatarHello` in siteI18n).
+- **Videos:** in a recording scene it waves every six seconds, so it's in the
+  owner's room video and visitors' clips.

@@ -7,13 +7,15 @@ import { attachFurnitureModel } from './furnitureModels'
 import type { FlowerName, FurnitureModelName } from './modelManifest'
 import { createSteam, flameTime } from './flame'
 import { attachFlowers, type FlowerStem } from './flowerModels'
+import { buildAvatar } from './avatarModel'
+import type { RoomAvatar } from '~/types/room'
 
 // Procedural model catalog for the 3D mini room.
 // Every model is assembled from primitives at runtime, so a room is fully
 // described by JSON (type + transform + color). Local origin is the center of
 // the object's base, facing +z. Wall-mounted models have their back on z = 0.
 
-export type CatalogCategory = 'premium' | 'shop' | 'furniture' | 'lighting' | 'decor' | 'wall' | 'tech' | 'dungeon'
+export type CatalogCategory = 'premium' | 'me' | 'shop' | 'furniture' | 'lighting' | 'decor' | 'wall' | 'tech' | 'dungeon'
 
 export interface CatalogLight {
   color: string
@@ -61,16 +63,21 @@ export interface CatalogItem {
   pack?: string
   /** Clicking it in the room plays this track (from the room music library), e.g. the grand piano */
   music?: string
+  /** The owner's character: clicking it in the room makes it wave and say its greeting (./avatarModel) */
+  greets?: boolean
   build: (color: string, opts?: BuildOptions) => THREE.Group
 }
 
 export interface BuildOptions {
   /** The object's own words, for items with `customText` */
   text?: string
+  /** The character's look (type 'avatar') */
+  avatar?: Partial<RoomAvatar>
 }
 
 export const CATEGORY_LABELS: Record<CatalogCategory, string> = {
   premium: 'Premium',
+  me: 'You',
   furniture: 'Furniture',
   lighting: 'Lighting',
   decor: 'Decor',
@@ -1157,6 +1164,17 @@ const GARDEN_ITEMS: CatalogItem[] = [
 ]
 
 ROOM_CATALOG.push(...GARDEN_ITEMS)
+
+// The page owner's character, one per room (./avatarModel)
+ROOM_CATALOG.push({
+  type: 'avatar',
+  name: 'You',
+  icon: 'i-lucide-smile',
+  category: 'me',
+  defaultColor: '#6c8ebf',
+  greets: true,
+  build: (color, opts) => buildAvatar(color, opts?.avatar),
+})
 
 // Premium items, sold in packs (./premiumModels.ts)
 ROOM_CATALOG.push(...PREMIUM_ITEMS)

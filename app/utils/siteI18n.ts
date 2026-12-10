@@ -264,6 +264,7 @@ const en = {
   roomClipFailed: 'This device can’t make the clip. Try a recent Chrome or Safari.',
   roomClipCancel: 'Cancel',
   avatarHello: 'Hi! Welcome to my room 👋',
+  avatarSayHi: 'Say hi 👋',
 }
 
 export type SiteMessageKey = keyof typeof en
@@ -519,6 +520,7 @@ const messages: Record<SiteLanguage, Record<SiteMessageKey, string>> = {
     roomClipFailed: 'Máy này chưa làm được clip. Hãy thử Chrome hoặc Safari bản mới.',
     roomClipCancel: 'Huỷ',
     avatarHello: 'Chào bạn! Chào mừng đến phòng của mình 👋',
+    avatarSayHi: 'Chào một tiếng 👋',
   },
   es: {
     openingHours: 'Horario',
@@ -769,6 +771,7 @@ const messages: Record<SiteLanguage, Record<SiteMessageKey, string>> = {
     roomClipFailed: 'Este dispositivo no puede crear el clip. Prueba con un Chrome o Safari reciente.',
     roomClipCancel: 'Cancelar',
     avatarHello: '¡Hola! Bienvenido a mi sala 👋',
+    avatarSayHi: 'Saluda 👋',
   },
   fr: {
     openingHours: 'Horaires',
@@ -1019,6 +1022,7 @@ const messages: Record<SiteLanguage, Record<SiteMessageKey, string>> = {
     roomClipFailed: 'Cet appareil ne peut pas créer le clip. Essayez un Chrome ou Safari récent.',
     roomClipCancel: 'Annuler',
     avatarHello: 'Salut ! Bienvenue dans ma pièce 👋',
+    avatarSayHi: 'Dire bonjour 👋',
   },
   de: {
     openingHours: 'Öffnungszeiten',
@@ -1269,6 +1273,7 @@ const messages: Record<SiteLanguage, Record<SiteMessageKey, string>> = {
     roomClipFailed: 'Dieses Gerät kann den Clip nicht erstellen. Versuch ein aktuelles Chrome oder Safari.',
     roomClipCancel: 'Abbrechen',
     avatarHello: 'Hallo! Willkommen in meinem Raum 👋',
+    avatarSayHi: 'Hallo sagen 👋',
   },
   pt: {
     openingHours: 'Horário de funcionamento',
@@ -1519,6 +1524,7 @@ const messages: Record<SiteLanguage, Record<SiteMessageKey, string>> = {
     roomClipFailed: 'Este aparelho não consegue criar o clipe. Tente um Chrome ou Safari recente.',
     roomClipCancel: 'Cancelar',
     avatarHello: 'Oi! Bem-vindo à minha sala 👋',
+    avatarSayHi: 'Dizer oi 👋',
   },
   id: {
     openingHours: 'Jam buka',
@@ -1769,6 +1775,7 @@ const messages: Record<SiteLanguage, Record<SiteMessageKey, string>> = {
     roomClipFailed: 'Perangkat ini belum bisa membuat klip. Coba Chrome atau Safari terbaru.',
     roomClipCancel: 'Batal',
     avatarHello: 'Hai! Selamat datang di ruanganku 👋',
+    avatarSayHi: 'Sapa 👋',
   },
   th: {
     openingHours: 'เวลาทำการ',
@@ -2019,6 +2026,7 @@ const messages: Record<SiteLanguage, Record<SiteMessageKey, string>> = {
     roomClipFailed: 'เครื่องนี้ยังสร้างคลิปไม่ได้ ลองใช้ Chrome หรือ Safari เวอร์ชันล่าสุด',
     roomClipCancel: 'ยกเลิก',
     avatarHello: 'สวัสดี! ยินดีต้อนรับสู่ห้องของฉัน 👋',
+    avatarSayHi: 'ทักทาย 👋',
   },
   ja: {
     openingHours: '営業時間',
@@ -2269,6 +2277,7 @@ const messages: Record<SiteLanguage, Record<SiteMessageKey, string>> = {
     roomClipFailed: 'この端末ではクリップを作れません。最新のChromeかSafariでお試しください。',
     roomClipCancel: 'キャンセル',
     avatarHello: 'こんにちは！私の部屋へようこそ 👋',
+    avatarSayHi: 'あいさつする 👋',
   },
   ko: {
     openingHours: '영업시간',
@@ -2519,6 +2528,7 @@ const messages: Record<SiteLanguage, Record<SiteMessageKey, string>> = {
     roomClipFailed: '이 기기에서는 클립을 만들 수 없어요. 최신 Chrome이나 Safari로 시도해 보세요.',
     roomClipCancel: '취소',
     avatarHello: '안녕하세요! 제 방에 오신 걸 환영해요 👋',
+    avatarSayHi: '인사하기 👋',
   },
   zh: {
     openingHours: '营业时间',
@@ -2769,6 +2779,7 @@ const messages: Record<SiteLanguage, Record<SiteMessageKey, string>> = {
     roomClipFailed: '此设备无法制作短片。请使用较新的 Chrome 或 Safari。',
     roomClipCancel: '取消',
     avatarHello: '你好！欢迎来到我的房间 👋',
+    avatarSayHi: '打个招呼 👋',
   },
 }
 

@@ -1,5 +1,48 @@
 {
   "room": {
+    "avatar": {
+      "greeting": "Lời chào",
+      "greetingPlaceholder": "Chào bạn! Chào mừng đến phòng của mình 👋",
+      "greetingHint": "Khách chạm vào nhân vật: nhân vật vẫy tay và nói câu này.",
+      "hair": "Tóc",
+      "hairColor": "Màu tóc {color}",
+      "skin": "Da",
+      "skinTone": "Màu da {color}",
+      "shirt": "Áo",
+      "accessory": "Phụ kiện",
+      "pose": "Tư thế",
+      "atDesk": "Ngồi ở bàn",
+      "byShelf": "Cạnh kệ sách",
+      "hairs": {
+        "short": "Ngắn",
+        "bob": "Bob",
+        "long": "Dài",
+        "bun": "Búi",
+        "spiky": "Dựng",
+        "curly": "Xoăn",
+        "bald": "Không"
+      },
+      "accessories": {
+        "none": "Không",
+        "glasses": "Kính",
+        "headphones": "Tai nghe",
+        "cap": "Mũ lưỡi trai",
+        "beanie": "Mũ len",
+        "bow": "Nơ",
+        "flower": "Hoa",
+        "crown": "Vương miện"
+      },
+      "poses": {
+        "stand": "Đứng",
+        "walk": "Đi dạo",
+        "sit": "Ngồi"
+      },
+      "poseHints": {
+        "stand": "Đứng ở chỗ bạn đặt.",
+        "walk": "Đi qua đi lại vài bước quanh chỗ bạn đặt: chừa cho nhân vật một khoảng sàn.",
+        "sit": "Ngồi trên ghế: đặt lên một chiếc ghế, hoặc bấm Ngồi ở bàn."
+      }
+    },
     "page": {
       "title": "Phòng 3D · {name} {'|'} Perlink",
       "notFoundTitle": "Không tìm thấy trang",
@@ -202,6 +245,7 @@
       }
     },
     "categories": {
+      "me": "Bạn",
       "furniture": "Nội thất",
       "lighting": "Đèn",
       "decor": "Trang trí",
@@ -271,6 +315,7 @@
       }
     },
     "objects": {
+      "avatar": "Bạn",
       "bed": "Giường",
       "sofa": "Ghế sofa",
       "desk": "Bàn làm việc",

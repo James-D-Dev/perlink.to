@@ -300,6 +300,19 @@
       </div>
     </Transition>
 
+    <!-- The owner's character says hello, above its head -->
+    <Transition enter-active-class="transition duration-200 ease-out" enter-from-class="opacity-0 translate-y-1 scale-95" leave-active-class="transition duration-200 ease-in" leave-to-class="opacity-0">
+      <div
+        v-if="bubble"
+        class="pointer-events-none absolute z-10 max-w-[min(16rem,80vw)] -translate-x-1/2 -translate-y-full"
+        :style="{ left: `${bubble.x}px`, top: `${bubble.y}px` }"
+        role="status"
+      >
+        <p class="rounded-2xl bg-white px-3.5 py-2 text-center text-sm font-medium leading-snug text-gray-900 shadow-lg ring-1 ring-black/5">{{ bubble.text }}</p>
+        <span class="mx-auto -mt-1.5 block size-3 rotate-45 rounded-sm bg-white" aria-hidden="true" />
+      </div>
+    </Transition>
+
     <!-- Hover tooltip -->
     <div
       v-if="hovered"
@@ -392,6 +405,7 @@ function onCanvasReady() {
   if (clipOpen.value) canvasRef.value?.setPaused(true)
   if (readySent) return
   readySent = true
+  greetOnArrival()
   emit('ready')
 }
 onMounted(() => setTimeout(onCanvasReady, 12000))
@@ -541,6 +555,7 @@ function onHover(id: string | null, x: number, y: number, productId?: string) {
   else if (obj?.image) hovered.value = { label: t('viewPhoto'), x, y }
   else if (obj && CATALOG_BY_TYPE[obj.type]?.opensBlog) hovered.value = { label: t('blog'), x, y }
   else if (obj && CATALOG_BY_TYPE[obj.type]?.music) hovered.value = { label: piano.playing.value ? t('stopPiano') : t('playPiano'), x, y }
+  else if (obj && CATALOG_BY_TYPE[obj.type]?.greets) hovered.value = bubble.value ? null : { label: t('avatarSayHi'), x, y }
   else hovered.value = obj?.link?.url ? { label: obj.link.label || hostOf(obj.link.url), x, y, external: true } : null
 }
 
@@ -572,6 +587,11 @@ function onActivate(id: string, productId?: string) {
     hovered.value = null
     return
   }
+  // The owner's character waves and says its greeting
+  if (obj && CATALOG_BY_TYPE[obj.type]?.greets) {
+    sayHello(obj)
+    return
+  }
   // A piano plays its music (and stops on a second click)
   const music = obj ? CATALOG_BY_TYPE[obj.type]?.music : undefined
   if (music) {
@@ -585,6 +605,40 @@ function onActivate(id: string, productId?: string) {
     return
   }
   if (obj?.link?.url) window.open(safeUrl(obj.link.url), '_blank', 'noopener,noreferrer')
+}
+
+// ---------- The owner's character ----------
+
+/** Its greeting in a bubble that follows its head on screen, for a few seconds */
+const bubble = ref<{ text: string; x: number; y: number } | null>(null)
+let bubbleUntil = 0
+let bubbleFrame = 0
+
+function sayHello(obj: RoomObject) {
+  hovered.value = null
+  canvasRef.value?.greet(obj.id)
+  const text = obj.text?.trim() || t('avatarHello')
+  bubbleUntil = performance.now() + 4200
+  cancelAnimationFrame(bubbleFrame)
+  const follow = () => {
+    const point = canvasRef.value?.screenPoint(obj.id)
+    if (!point || performance.now() > bubbleUntil) {
+      bubble.value = null
+      return
+    }
+    bubble.value = { text, x: point.x, y: point.y }
+    bubbleFrame = requestAnimationFrame(follow)
+  }
+  follow()
+}
+onBeforeUnmount(() => cancelAnimationFrame(bubbleFrame))
+
+// A hello once the room is up and the opening shot has landed
+const character = computed(() => props.room.objects.find(o => CATALOG_BY_TYPE[o.type]?.greets))
+function greetOnArrival() {
+  setTimeout(() => {
+    if (!unmountedViewer && character.value && !clipOpen.value) sayHello(character.value)
+  }, 2500)
 }
 
 // ---------- Shop (product stands) ----------
@@ -622,7 +676,7 @@ const GIFT_LABEL: Record<GuestGiftType, SiteMessageKey> = {
   star: 'giftStar',
 }
 
-const canvasRef = ref<{ focusGuest: (id: string) => void; isLoading: () => boolean; setPaused: (paused: boolean) => void } | null>(null)
+const canvasRef = ref<{ focusGuest: (id: string) => void; isLoading: () => boolean; setPaused: (paused: boolean) => void; greet: (id: string) => void; screenPoint: (id: string) => { x: number; y: number } | null } | null>(null)
 const guestbookOn = computed(() => !!props.username && props.room.guestbook !== false)
 const guestEntries = ref<GuestbookEntry[]>([])
 const guestTotal = ref(0)

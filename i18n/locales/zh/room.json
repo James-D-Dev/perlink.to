@@ -1,5 +1,48 @@
 {
   "room": {
+    "avatar": {
+      "greeting": "问候语",
+      "greetingPlaceholder": "你好！欢迎来到我的房间 👋",
+      "greetingHint": "访客点一下你的角色：它会挥手并说出这句话。",
+      "hair": "发型",
+      "hairColor": "发色 {color}",
+      "skin": "肤色",
+      "skinTone": "肤色 {color}",
+      "shirt": "上衣",
+      "accessory": "配饰",
+      "pose": "姿势",
+      "atDesk": "坐在桌前",
+      "byShelf": "站在书架旁",
+      "hairs": {
+        "short": "短发",
+        "bob": "波波头",
+        "long": "长发",
+        "bun": "丸子头",
+        "spiky": "刺猬头",
+        "curly": "卷发",
+        "bald": "无"
+      },
+      "accessories": {
+        "none": "无",
+        "glasses": "眼镜",
+        "headphones": "耳机",
+        "cap": "棒球帽",
+        "beanie": "毛线帽",
+        "bow": "蝴蝶结",
+        "flower": "花",
+        "crown": "皇冠"
+      },
+      "poses": {
+        "stand": "站立",
+        "walk": "散步",
+        "sit": "坐下"
+      },
+      "poseHints": {
+        "stand": "站在你放置的位置。",
+        "walk": "在放置位置两侧来回走几步：给它留出一点地面。",
+        "sit": "坐在椅子上：把它放到椅子上，或点“坐在桌前”。"
+      }
+    },
     "page": {
       "title": "3D 房间 · {name} {'|'} Perlink",
       "notFoundTitle": "页面不存在",
@@ -202,6 +245,7 @@
       }
     },
     "categories": {
+      "me": "你",
       "furniture": "家具",
       "lighting": "灯具",
       "decor": "装饰",
@@ -271,6 +315,7 @@
       }
     },
     "objects": {
+      "avatar": "你",
       "bed": "床",
       "sofa": "沙发",
       "desk": "书桌",
