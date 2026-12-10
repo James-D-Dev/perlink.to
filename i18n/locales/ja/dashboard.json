@@ -944,7 +944,8 @@
         "orders": "注文管理（新規、確認済み、発送済み）",
         "cleanVideo": "透かしなしの3Dルーム動画",
         "everythingPlus": "Plus のすべての機能",
-        "allPacks": "すべての3Dルームパック付き"
+        "allPacks": "すべての3Dルームパック付き",
+        "models": "自分の 3D モデル {n} 個"
       },
       "monthly": "月払い",
       "annual": "年払い",
@@ -1068,6 +1069,10 @@
         "cleanVideo": {
           "title": "透かしなしの動画は {plan} で利用できます",
           "text": "ルームの動画に「Made with Perlink」が表示されなくなります。"
+        },
+        "models": {
+          "title": "3D モデルの上限に達しました",
+          "text": "{plan} なら自分のモデルをもっとアップロードでき、Pro テーマなども使えます。展示しなくなったモデルを削除することもできます。"
         }
       },
       "history": "お支払い履歴",

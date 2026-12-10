@@ -11,6 +11,7 @@ export const PORTFOLIO_SLUGS = {
   photographer: { en: 'photographer', vi: 'nhiep-anh-gia' },
   architect: { en: 'architect', vi: 'kien-truc-su' },
   student: { en: 'student', vi: 'sinh-vien' },
+  artist: { en: '3d-artist', vi: 'hoa-si-3d' },
   examples: { en: 'examples', vi: 'vi-du' },
   compare: { en: 'vs-traditional-portfolio', vi: 'so-voi-portfolio-thuong' },
   effects: { en: 'portfolio-website-with-3d-effects', vi: 'website-portfolio-hieu-ung-3d' },

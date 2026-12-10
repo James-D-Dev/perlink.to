@@ -944,7 +944,8 @@
         "orders": "Order tracking (new, confirmed, shipped)",
         "cleanVideo": "3D room videos without watermark",
         "everythingPlus": "Everything in Plus",
-        "allPacks": "Every 3D room pack included"
+        "allPacks": "Every 3D room pack included",
+        "models": "{n} 3D model of your own | {n} 3D models of your own"
       },
       "monthly": "Monthly",
       "annual": "Annually",
@@ -1068,6 +1069,10 @@
         "cleanVideo": {
           "title": "Videos without watermark come with {plan}",
           "text": "Your room videos won’t show “Made with Perlink”."
+        },
+        "models": {
+          "title": "You’ve used your 3D models",
+          "text": "Upload more of your own models with {plan}, plus Pro themes and more. Or delete a model you no longer show."
         }
       },
       "history": "Payment history",

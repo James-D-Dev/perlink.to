@@ -73,6 +73,25 @@
       "linkLabel": "Tên hiển thị, ví dụ: Instagram của tôi",
       "duplicate": "Nhân bản"
     },
+    "model": {
+      "title": "Mô hình 3D của bạn",
+      "upload": "Tải lên .glb",
+      "replace": "Tải mô hình khác",
+      "hint": "File .glb tối đa 15 MB, hỗ trợ nén Draco và meshopt. Mô hình xoay chậm trên bục; điện thoại ít bộ nhớ sẽ thấy ảnh của mô hình.",
+      "library": "Mô hình của bạn",
+      "count": "{used}/{limit} mô hình",
+      "empty": "Chưa có mô hình nào. Tải lên một mô hình, hoặc chọn mô hình bạn đã tải trước đó.",
+      "use": "Trưng bày {name}",
+      "delete": "Xoá {name}",
+      "deleteTitle": "Xoá mô hình này?",
+      "deleteText": "“{name}” sẽ bị xoá khỏi tài khoản và khỏi mọi phòng đang trưng bày nó.",
+      "tooBig": "File lớn hơn 15 MB. Hãy bật nén Draco khi xuất file từ Blender.",
+      "notGlb": "Hãy chọn file .glb (glTF dạng nhị phân).",
+      "unreadable": "Không mở được mô hình này. Hãy xuất lại thành một file .glb duy nhất, gồm cả texture.",
+      "heavy": "Mô hình có {n} tam giác, có thể chạy chậm trên điện thoại. Bản dưới 300.000 tam giác sẽ mượt hơn.",
+      "failed": "Tải mô hình lên không thành công",
+      "deleted": "Đã xoá mô hình"
+    },
     "camera": {
       "zoomIn": "Phóng to",
       "zoomOut": "Thu nhỏ",
@@ -283,6 +302,7 @@
       "candle": "Nến",
       "wall-lamp": "Đèn tường",
       "string-lights": "Dây đèn trang trí",
+      "model-pedestal": "Bục trưng bày mô hình",
       "plant": "Cây xanh",
       "rug": "Thảm",
       "rug-plain": "Thảm trơn",

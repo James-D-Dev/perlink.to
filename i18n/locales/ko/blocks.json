@@ -295,6 +295,10 @@
         "question": {
           "label": "질문",
           "description": "“내 발렌타인이 되어 줄래?” 싫어 버튼은 도망가고, 좋아를 누르면 하트가 터져요."
+        },
+        "openToWork": {
+          "label": "구직 중",
+          "description": "희망 직무, 지역, 근무 가능일, 이력서와 연락 버튼. 3D 룸에도 표시됩니다."
         }
       },
       "searchPlaceholder": "링크를 붙여 넣거나 블록 검색…",
@@ -533,6 +537,29 @@
       "idea2": "나랑 결혼해 줄래?",
       "idea3": "용서해 줄래?",
       "idea4": "이번 토요일에 같이 저녁 먹을래?"
+    },
+    "openToWork": {
+      "title": "구직 중",
+      "role": "희망 직무",
+      "rolePlaceholder": "3D 제너럴리스트",
+      "location": "지역",
+      "locationPlaceholder": "서울",
+      "workMode": "근무 형태",
+      "modes": {
+        "remote": "원격 근무",
+        "onsite": "사무실 근무",
+        "hybrid": "하이브리드"
+      },
+      "anyMode": "표시 안 함",
+      "availableFrom": "근무 가능일",
+      "availableHelp": "비워 두거나 지난 날짜를 고르면 “바로 근무 가능”으로 표시됩니다.",
+      "cvUrl": "이력서 링크",
+      "contact": "연락처",
+      "contactPlaceholder": "you@email.com 또는 링크",
+      "contactHelp": "이메일 주소는 방문자의 메일 앱을 열고, 링크(LinkedIn, 양식)는 새 탭에서 열립니다.",
+      "note": "메모",
+      "notePlaceholder": "프리랜서 또는 정규직, 이주 가능",
+      "roomNote": "3D 룸에서는 방문자에게 이 정보를 여는 “구직 중” 버튼이 보입니다."
     }
   }
 }

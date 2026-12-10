@@ -295,6 +295,10 @@
         "question": {
           "label": "提问",
           "description": "“做我的情人好吗？”“不”按钮会逃跑，“好”会撒出爱心。"
+        },
+        "openToWork": {
+          "label": "正在求职",
+          "description": "想要的职位、所在地、到岗时间、简历和联系按钮。3D 房间里也会显示。"
         }
       },
       "searchPlaceholder": "粘贴链接或搜索区块…",
@@ -533,6 +537,29 @@
       "idea2": "你愿意嫁给我吗？",
       "idea3": "原谅我好吗？",
       "idea4": "这周六一起吃晚饭吗？"
+    },
+    "openToWork": {
+      "title": "正在求职",
+      "role": "职位",
+      "rolePlaceholder": "3D 通才",
+      "location": "所在地",
+      "locationPlaceholder": "上海",
+      "workMode": "工作方式",
+      "modes": {
+        "remote": "远程",
+        "onsite": "坐班",
+        "hybrid": "混合办公"
+      },
+      "anyMode": "不填写",
+      "availableFrom": "到岗日期",
+      "availableHelp": "留空或选择已过去的日期，将显示“随时到岗”。",
+      "cvUrl": "简历链接",
+      "contact": "联系方式",
+      "contactPlaceholder": "you@email.com 或一个链接",
+      "contactHelp": "填写邮箱会打开访客的邮件应用；填写链接（LinkedIn、表单）会在新标签页打开。",
+      "note": "备注",
+      "notePlaceholder": "接受自由职业或全职，可搬迁",
+      "roomNote": "在你的 3D 房间里，访客会看到“正在求职”按钮，点开即可查看这些信息。"
     }
   }
 }

@@ -29,6 +29,7 @@ export const BLOCK_CATALOG: BlockOption[] = [
   { id: 'letter', key: 'letter', icon: 'i-lucide-mail-open', group: 'extras', keywords: 'letter love note envelope message invitation thư tình thư tay phong bì lời nhắn thiệp mời' },
   { id: 'event', key: 'event', icon: 'i-lucide-calendar-heart', group: 'extras', keywords: 'event date time venue invitation wedding party ceremony add to calendar save the date sự kiện ngày giờ địa điểm thiệp mời đám cưới tiệc lễ' },
   { id: 'question', key: 'question', icon: 'i-lucide-circle-help', group: 'extras', keywords: 'question yes no valentine will you be my proposal apology forgive câu hỏi đồng ý tỏ tình cầu hôn làm lành xin lỗi' },
+  { id: 'open-to-work', key: 'openToWork', icon: 'i-lucide-briefcase', group: 'content', keywords: 'open to work hire me job hiring cv resume available freelance portfolio tìm việc tuyển dụng việc làm sẵn sàng nhận việc thuê' },
   { id: 'timeline', key: 'timeline', icon: 'i-lucide-milestone', group: 'content', keywords: 'timeline story milestones schedule history our story dòng thời gian câu chuyện kỷ niệm lịch trình cột mốc' },
 ]
 

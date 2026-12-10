@@ -15,6 +15,7 @@ import type { Cinematic } from './cinematic'
 import type { LiveLook } from './liveLook'
 import { animateGuestGift, buildGuestGift, guestGiftSpot } from './guestGifts'
 import { drawProductCard, drawProductSlide, productSignature, type ShopProduct } from './productCard'
+import { isRoomModelThumb, isRoomModelUrl } from './customModelUrls'
 import type { GuestGiftType } from '#shared/guestbook'
 
 export { createFloorTexture, createWallTexture } from './shell'
@@ -123,6 +124,9 @@ const INTRO_DURATION = 3200
 
 /** Only this many lamps cast real light; the rest just glow (each light costs shading on every surface) */
 const MAX_POINT_LIGHTS = 8
+
+/** Phones draw this many of the owner's own models; the rest show their picture */
+const PHONE_MODEL_LIMIT = 3
 
 /** Guestbook gifts are drawn a bit larger than life so they read from the default view */
 const GIFT_SCALE = 1.3
@@ -964,7 +968,7 @@ export class RoomScene {
       seen.add(data.id)
       const product = item.productCard && data.productId ? this.products.get(data.productId) : undefined
       const several = this.productsFor(data, item).map(productSignature).join('~')
-      const signature = `${data.type}|${data.color || ''}|${data.image || ''}|${data.text || ''}|${data.productId || ''}|${productSignature(product)}|${several}`
+      const signature = `${data.type}|${data.color || ''}|${data.image || ''}|${data.text || ''}|${data.model || ''}|${data.productId || ''}|${productSignature(product)}|${several}`
       const existing = this.entries.get(data.id)
       if (existing && existing.signature === signature) {
         existing.data = data
@@ -1010,6 +1014,7 @@ export class RoomScene {
     }
     collectMaterials()
     if (item.photo && data.image) this.addPhoto(model, item.photo, data.image)
+    if (item.customModel && isRoomModelUrl(data.model)) this.addCustomModel(model, item.customModel, data, ticks)
     const product = item.productCard && data.productId ? this.products.get(data.productId) : undefined
     if (item.productCard && product) this.addProductCard(model, item.productCard, product)
     const several = this.productsFor(data, item)
@@ -1080,7 +1085,8 @@ export class RoomScene {
     for (const entry of this.entries.values()) {
       if (entry.ticks.length && entry.revealedAt !== null) {
         for (const tick of entry.ticks) tick(time, this.lamps)
-        moving++
+        // (a model turning without a shadow doesn't need the shadows redrawn)
+        if (entry.ticks.some(tick => !(tick as { shadowless?: boolean }).shadowless)) moving++
       }
       if (entry.popping && entry.revealedAt !== null) {
         // Pop in: a quick overshoot from slightly smaller to full size
@@ -1151,6 +1157,81 @@ export class RoomScene {
         if (obj.userData.placeholder) obj.visible = true
       })
     })
+  }
+
+  /**
+   * The owner's own .glb on a pedestal, fitted to it and turning slowly. It
+   * loads after the pedestal is up (a 10 MB model shouldn't hold the room
+   * back) and is compiled off screen before it appears. Weak devices, small
+   * previews and phones past PHONE_MODEL_LIMIT show its picture instead, on a
+   * card that faces the camera.
+   */
+  private addCustomModel(model: THREE.Group, slot: NonNullable<CatalogItem['customModel']>, data: RoomObject, ticks: ObjectEntry['ticks']) {
+    const url = data.model!
+    const hidePlaceholder = (hide: boolean) => model.traverse((obj) => {
+      if (obj.userData.placeholder) obj.visible = !hide
+    })
+    const coarse = window.matchMedia?.('(pointer: coarse)').matches
+    const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8
+    const drawn = [...this.entries.values()].filter(e => e.item.customModel && e.data.model).length
+    const weak = !!this.options.preview || memory < 4 || (coarse && drawn >= PHONE_MODEL_LIMIT)
+    if (weak && isRoomModelThumb(data.modelThumb)) {
+      hidePlaceholder(true)
+      const material = new THREE.SpriteMaterial({ transparent: true, depthWrite: false })
+      const card = new THREE.Sprite(material)
+      card.scale.setScalar(slot.size)
+      card.position.set(0, slot.top + slot.size / 2, 0)
+      model.add(card)
+      new THREE.TextureLoader().load(data.modelThumb, (texture) => {
+        if (this.disposed) return texture.dispose()
+        texture.colorSpace = THREE.SRGBColorSpace
+        material.map = texture
+        material.needsUpdate = true
+        this.markActive()
+      }, undefined, () => {
+        card.visible = false
+        hidePlaceholder(false)
+      })
+      return
+    }
+
+    const holder = new THREE.Group()
+    holder.position.y = slot.top
+    // The pedestal turns the model like a turntable, about a turn every 20 s
+    const spin = Object.assign((time: number) => {
+      holder.rotation.y = time * 0.3
+    }, { shadowless: coarse })
+    ticks.push(spin)
+    model.add(holder)
+    // The loader (with the meshopt decoder) only comes down for rooms that show a model
+    import('./customModels')
+      .then(async ({ loadRoomModel, fitModel, disposeModel }) => {
+        const loaded = await loadRoomModel(url)
+        // The pedestal was removed or rebuilt while the file came in
+        if (this.disposed || !model.parent) return disposeModel(loaded)
+        const dims = fitModel(loaded, slot.size)
+        loaded.traverse((obj) => {
+          const mesh = obj as THREE.Mesh
+          if (!mesh.isMesh) return
+          // Phones skip its shadow: a detailed model drawn twice a frame
+          mesh.castShadow = !coarse
+          mesh.receiveShadow = true
+          // Pointing at it tests a box, not every one of its triangles
+          mesh.raycast = () => {}
+        })
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(dims.x, dims.y, dims.z), new THREE.MeshBasicMaterial({ visible: false }))
+        hit.position.y = dims.y / 2
+        holder.add(hit)
+        await compileOffscreen(this.renderer, loaded, this.camera, this.scene).catch(() => {})
+        if (this.disposed || !model.parent) return disposeModel(loaded)
+        holder.add(loaded)
+        hidePlaceholder(true)
+        this.markActive()
+        this.markShadows()
+      })
+      .catch((error) => {
+        console.warn('[room] model failed to load', error)
+      })
   }
 
   /** Draws the product's card (photo, name, price) onto a stand */

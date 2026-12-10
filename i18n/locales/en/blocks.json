@@ -295,6 +295,10 @@
         "question": {
           "label": "Question",
           "description": "“Will you be my Valentine?” The No button runs away; Yes sets off hearts."
+        },
+        "openToWork": {
+          "label": "Open to work",
+          "description": "The role you want, where, from when, your CV and a contact button. Shows in your 3D room too."
         }
       },
       "searchPlaceholder": "Paste a link or search blocks…",
@@ -533,6 +537,29 @@
       "idea2": "Will you marry me?",
       "idea3": "Forgive me?",
       "idea4": "Dinner with me this Saturday?"
+    },
+    "openToWork": {
+      "title": "Open to work",
+      "role": "Role",
+      "rolePlaceholder": "3D generalist",
+      "location": "Location",
+      "locationPlaceholder": "Ho Chi Minh City",
+      "workMode": "Where you work",
+      "modes": {
+        "remote": "Remote",
+        "onsite": "On-site",
+        "hybrid": "Hybrid"
+      },
+      "anyMode": "Not said",
+      "availableFrom": "Available from",
+      "availableHelp": "Leave empty, or a past date, to show “Available now”.",
+      "cvUrl": "CV link",
+      "contact": "Contact",
+      "contactPlaceholder": "you@email.com or a link",
+      "contactHelp": "An email address opens the visitor’s mail app; a link (LinkedIn, a form) opens in a new tab.",
+      "note": "Note",
+      "notePlaceholder": "Freelance or full-time, happy to relocate",
+      "roomNote": "In your 3D room, visitors see an “Open to work” button that opens these details."
     }
   }
 }
