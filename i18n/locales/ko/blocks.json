@@ -295,6 +295,14 @@
         "question": {
           "label": "질문",
           "description": "“내 발렌타인이 되어 줄래?” 싫어 버튼은 도망가고, 좋아를 누르면 하트가 터져요."
+        },
+        "press": {
+          "label": "언론 보도",
+          "description": "나를 다룬 언론, 팟캐스트, 회사의 로고. 각각 기사로 연결됩니다."
+        },
+        "bookCall": {
+          "label": "통화 예약",
+          "description": "Cal.com, Calendly 등 예약 페이지를 여는 버튼."
         }
       },
       "searchPlaceholder": "링크를 붙여 넣거나 블록 검색…",
@@ -308,7 +316,8 @@
         "map": "이 Google Maps 장소 추가",
         "social": "소셜 아이콘에 {name} 추가",
         "link": "링크 버튼으로 추가",
-        "product": "{store}에서 상품 추가"
+        "product": "{store}에서 상품 추가",
+        "bookCall": "\"통화 예약\" 버튼 추가"
       }
     },
     "iconPicker": {
@@ -533,6 +542,39 @@
       "idea2": "나랑 결혼해 줄래?",
       "idea3": "용서해 줄래?",
       "idea4": "이번 토요일에 같이 저녁 먹을래?"
+    },
+    "press": {
+      "title": "언론 보도",
+      "count": "로고 {n}개",
+      "titleLabel": "제목",
+      "titlePlaceholder": "언론 보도",
+      "namePlaceholder": "이름 (예: 신문, 팟캐스트)",
+      "urlPlaceholder": "기사 링크 (선택)",
+      "logo": "로고",
+      "logoHint": "로고 업로드 (선택). 로고가 없으면 이름이 표시됩니다.",
+      "removeLogo": "로고 삭제",
+      "logoFailed": "로고를 업로드하지 못했습니다",
+      "add": "로고 추가",
+      "layout": "휴대폰에서",
+      "layoutWrap": "여러 줄로 배치",
+      "layoutScroll": "한 줄로 스와이프",
+      "mono": "회색 로고",
+      "monoHint": "로고를 회색으로 통일하고, 마우스를 올리면 컬러로 보입니다."
+    },
+    "bookCall": {
+      "title": "통화 예약",
+      "url": "예약 링크",
+      "urlHelp": "Cal.com 또는 Calendly 페이지, 또는 https://로 시작하는 예약 페이지",
+      "urlInvalid": "https://로 시작하는 링크를 사용하세요",
+      "titleLabel": "제목",
+      "titlePlaceholder": "통화 예약",
+      "text": "설명",
+      "textPlaceholder": "예: 30분, 창업자와 투자자를 위한 통화",
+      "label": "버튼 문구",
+      "labelPlaceholder": "통화 예약",
+      "inline": "페이지에 캘린더 표시",
+      "inlineHint": "방문자가 페이지를 떠나지 않고 시간을 고를 수 있습니다.",
+      "inlineOnly": "Cal.com 및 Calendly 링크에서 사용할 수 있습니다. 다른 링크는 새 탭에서 열립니다."
     }
   }
 }

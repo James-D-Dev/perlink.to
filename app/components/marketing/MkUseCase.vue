@@ -7,7 +7,12 @@
           <h1 class="mk-display text-[40px] sm:text-6xl">{{ text.title }}</h1>
           <p class="mt-5 text-lg leading-relaxed text-ink-muted">{{ text.intro }}</p>
           <div class="mt-8">
-            <MarketingMkClaimForm :topic="id" />
+            <MarketingMkClaimForm :topic="id" :template="useCase.trial ? heroTemplate.id : undefined" />
+          </div>
+          <!-- Pages for a paid need (a custom domain): the Plus trial first -->
+          <div v-if="useCase.trial && text.trialCta" class="mt-4">
+            <MarketingMkButton :to="trialHref" trailing-icon="i-lucide-arrow-right">{{ text.trialCta }}</MarketingMkButton>
+            <p v-if="text.trialNote" class="mt-3 text-sm text-ink-muted">{{ text.trialNote }}</p>
           </div>
           <p class="mt-4 text-sm text-ink-muted">{{ text.note }}</p>
         </div>
@@ -58,7 +63,7 @@
         </li>
       </ol>
       <div class="mt-10 flex flex-wrap gap-3">
-        <MarketingMkButton to="/login" trailing-icon="i-lucide-arrow-right">{{ text.cta }}</MarketingMkButton>
+        <MarketingMkButton :to="useCase.trial && text.trialCta ? trialHref : '/login'" trailing-icon="i-lucide-arrow-right">{{ useCase.trial && text.trialCta ? text.trialCta : text.cta }}</MarketingMkButton>
         <MarketingMkButton :to="local('/templates')" variant="outline">{{ more.templates }}</MarketingMkButton>
       </div>
     </MarketingMkSection>
@@ -110,6 +115,15 @@ const text = computed(() => useCase[lang.value])
 
 const templates = useCase.templates.map(id => PAGE_TEMPLATES.find(item => item.id === id)).filter(item => !!item)
 const heroTemplate = templates[0]!
+
+// The Plus trial, then the create flow with the first template; signed-out
+// visitors sign up first and come back here (login's ?redirect)
+const { loggedIn } = useUserSession()
+const trialHref = computed(() => {
+  const next = `/dashboard?template=${heroTemplate.id}`
+  const target = `/dashboard/upgrade?plan=plus&next=${encodeURIComponent(next)}`
+  return loggedIn.value ? target : `/login?redirect=${encodeURIComponent(target)}`
+})
 
 const MORE = {
   en: { templates: 'Browse all templates', faqTitle: 'Questions', othersTitle: 'More you can make with Perlink' },

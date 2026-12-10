@@ -295,6 +295,14 @@
         "question": {
           "label": "提问",
           "description": "“做我的情人好吗？”“不”按钮会逃跑，“好”会撒出爱心。"
+        },
+        "press": {
+          "label": "媒体报道",
+          "description": "报道过你的媒体、播客和公司的标志，每个都链接到原文。"
+        },
+        "bookCall": {
+          "label": "预约通话",
+          "description": "一个按钮，打开你的 Cal.com、Calendly 或其他预约页面。"
         }
       },
       "searchPlaceholder": "粘贴链接或搜索区块…",
@@ -308,7 +316,8 @@
         "map": "添加此 Google Maps 地点",
         "social": "将 {name} 添加到社交图标",
         "link": "添加为链接按钮",
-        "product": "从 {store} 添加商品"
+        "product": "从 {store} 添加商品",
+        "bookCall": "添加“预约通话”按钮"
       }
     },
     "iconPicker": {
@@ -533,6 +542,39 @@
       "idea2": "你愿意嫁给我吗？",
       "idea3": "原谅我好吗？",
       "idea4": "这周六一起吃晚饭吗？"
+    },
+    "press": {
+      "title": "媒体报道",
+      "count": "{n} 个标志",
+      "titleLabel": "标题",
+      "titlePlaceholder": "媒体报道",
+      "namePlaceholder": "名称，例如报纸或播客",
+      "urlPlaceholder": "文章链接（可选）",
+      "logo": "标志",
+      "logoHint": "上传标志（可选）。没有标志时显示名称。",
+      "removeLogo": "移除标志",
+      "logoFailed": "标志上传失败",
+      "add": "添加标志",
+      "layout": "在手机上",
+      "layoutWrap": "自动换行",
+      "layoutScroll": "单行滑动",
+      "mono": "灰色标志",
+      "monoHint": "标志显示为灰色，整齐统一；鼠标悬停时显示原色。"
+    },
+    "bookCall": {
+      "title": "预约通话",
+      "url": "你的预约链接",
+      "urlHelp": "你的 Cal.com 或 Calendly 页面，或任何以 https:// 开头的预约页面",
+      "urlInvalid": "请使用以 https:// 开头的链接",
+      "titleLabel": "标题",
+      "titlePlaceholder": "预约通话",
+      "text": "说明",
+      "textPlaceholder": "例如：30 分钟，面向创始人和投资人",
+      "label": "按钮文字",
+      "labelPlaceholder": "预约通话",
+      "inline": "在页面上显示日历",
+      "inlineHint": "访客无需离开你的页面即可选择时间。",
+      "inlineOnly": "适用于 Cal.com 和 Calendly 链接。其他链接会在新标签页打开。"
     }
   }
 }

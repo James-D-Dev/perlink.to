@@ -189,6 +189,25 @@
               @update="(data: BioBlock['data']) => replaceData(block.id, data)"
             />
 
+            <BioBlockPress
+              v-if="block.name === 'press'"
+              :is-active="activeBlock === block.id"
+              :blocks="[block]"
+              :bio-page-id="bioPageId"
+              @toggle="$emit('toggleBlock', block.id)"
+              @remove="onRemoveBlock(block.id)"
+              @update="(data: BioBlock['data']) => replaceData(block.id, data)"
+            />
+
+            <BioBlockBookCall
+              v-if="block.name === 'book-call'"
+              :is-active="activeBlock === block.id"
+              :blocks="[block]"
+              @toggle="$emit('toggleBlock', block.id)"
+              @remove="onRemoveBlock(block.id)"
+              @update="(data: BioBlock['data']) => replaceData(block.id, data)"
+            />
+
             <BioBlockLetter
               v-if="block.name === 'letter'"
               :is-active="activeBlock === block.id"

@@ -219,6 +219,8 @@ const pasted = computed<{ block: string; seed: BlockSeed; url: string; label: st
   } catch {
     return null
   }
+  // A Cal.com or Calendly page: a "Book a call" button
+  if (schedulingLink(url)?.provider && !isAdded('book-call')) return { block: 'book-call', seed: { url }, url, label: t('blocks.picker.paste.bookCall'), icon: 'i-lucide-calendar-clock' }
   if (videoEmbed(url)) return { block: 'video', seed: { url }, url, label: t('blocks.picker.paste.video'), icon: 'i-lucide-clapperboard' }
   // A product on Shopee, TikTok Shop, Lazada... (a TikTok profile stays a social link)
   const store = productStore(url)

@@ -149,7 +149,7 @@ function translate<T>(value: T, own: Record<string, string> = {}): T {
   if (value && typeof value === 'object') {
     return Object.fromEntries(Object.entries(value).map(([key, inner]) =>
       // ids and links stay as they are
-      [key, key === 'id' || key === 'url' || key === 'imageUrl' ? inner : translate(inner, own)],
+      [key, key === 'id' || key === 'url' || key === 'imageUrl' || key === 'logoUrl' ? inner : translate(inner, own)],
     )) as T
   }
   return value

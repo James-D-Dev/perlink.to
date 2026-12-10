@@ -242,7 +242,8 @@
       "title": "요금제",
       "heading": "요금제 선택",
       "intro": "모든 요금제에 템플릿, 편집기, 페이지용 3D 월드가 포함돼요.",
-      "seoTitle": "요금제 — Perlink"
+      "seoTitle": "요금제 — Perlink",
+      "next": "나중에 하고 페이지부터 만들기"
     },
     "feedback": {
       "title": "의견 보내기",
@@ -591,6 +592,10 @@
       "personal-resume": {
         "name": "온라인 이력서",
         "description": "입사 지원 시 보낼 깔끔한 이력서: 경력, 기술, 추천사, 이력서 다운로드."
+      },
+      "founder": {
+        "name": "창업자",
+        "description": "창업자를 위한 깔끔한 페이지: 짧은 소개, 세운 회사들, 언론 보도, 뉴스레터, 통화 예약 버튼."
       },
       "personal-nomad": {
         "name": "디지털 노마드",

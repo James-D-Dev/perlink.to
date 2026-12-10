@@ -70,6 +70,8 @@ export function emptyBlockData(name: BlockName): BioBlock['data'] {
     case 'event': return { date: '' }
     case 'question': return { question: '', playful: true }
     case 'products': return { layout: 'grid', items: [], ordering: true, askAddress: true, payment: 'both' }
+    case 'press': return { items: [], mono: true, layout: 'wrap' }
+    case 'book-call': return { url: '', inline: false }
     default: return {} as BioBlock['data']
   }
 }
@@ -112,6 +114,44 @@ export function videoEmbed(url: string | undefined): VideoEmbed | null {
     return id ? { provider: 'tiktok', src: `https://www.tiktok.com/embed/v2/${id}`, aspect: 9 / 16 } : null
   }
   return null
+}
+
+export interface SchedulingLink {
+  /** The page to open in a new tab */
+  href: string
+  provider: 'cal' | 'calendly' | null
+  /** The same calendar made to sit inside a page (Cal.com and Calendly only) */
+  embed: string | null
+}
+
+const CAL_HOSTS = ['cal.com', 'app.cal.com']
+
+/**
+ * A "Book a call" link: https only (a bare "cal.com/you" gets it), anything
+ * else is null. Cal.com and Calendly links also get their embed address;
+ * Calendly wants the domain the calendar sits on
+ */
+export function schedulingLink(url: string | undefined, embedDomain = 'perlink.to'): SchedulingLink | null {
+  const raw = url?.trim()
+  if (!raw) return null
+  let parsed: URL
+  try {
+    parsed = new URL(/^[a-z][a-z\d+.-]*:/i.test(raw) ? raw : `https://${raw}`)
+  } catch {
+    return null
+  }
+  if (parsed.protocol !== 'https:' || !parsed.hostname.includes('.') || parsed.username || parsed.password) return null
+  const host = parsed.hostname.replace(/^www\./, '')
+  const path = parsed.pathname.replace(/\/+$/, '')
+  // A profile or an event: cal.com/you or cal.com/you/30min
+  const page = /^\/[\w.~-]+(\/[\w.~-]+)*$/.test(path)
+  if (CAL_HOSTS.includes(host)) {
+    return { href: parsed.href, provider: 'cal', embed: page ? `https://${host}${path}/embed?embed=&embedType=inline&layout=month_view` : null }
+  }
+  if (host === 'calendly.com') {
+    return { href: parsed.href, provider: 'calendly', embed: page ? `https://calendly.com${path}?embed_type=Inline&hide_gdpr_banner=1&embed_domain=${encodeURIComponent(embedDomain)}` : null }
+  }
+  return { href: parsed.href, provider: null, embed: null }
 }
 
 /** Online stores a product link can point to, for "Buy on Shopee" buttons */

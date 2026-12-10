@@ -295,6 +295,14 @@
         "question": {
           "label": "Câu hỏi",
           "description": "“Làm người yêu anh nhé?” Nút Không chạy trốn, nút Có làm tim bay."
+        },
+        "press": {
+          "label": "Báo chí nói về bạn",
+          "description": "Logo báo, podcast và công ty đã viết về bạn, mỗi logo dẫn tới bài viết."
+        },
+        "bookCall": {
+          "label": "Đặt lịch gọi",
+          "description": "Nút mở trang đặt lịch Cal.com, Calendly hoặc trang đặt lịch khác của bạn."
         }
       },
       "searchPlaceholder": "Dán link hoặc tìm khối…",
@@ -308,7 +316,8 @@
         "map": "Thêm địa chỉ từ Google Maps",
         "social": "Thêm {name} vào biểu tượng mạng xã hội",
         "link": "Thêm thành nút liên kết",
-        "product": "Thêm sản phẩm từ {store}"
+        "product": "Thêm sản phẩm từ {store}",
+        "bookCall": "Thêm nút “Đặt lịch gọi”"
       }
     },
     "iconPicker": {
@@ -533,6 +542,39 @@
       "idea2": "Lấy anh nhé?",
       "idea3": "Tha thứ cho anh nhé?",
       "idea4": "Thứ Bảy này đi ăn tối với anh nhé?"
+    },
+    "press": {
+      "title": "Báo chí nói về bạn",
+      "count": "{n} logo",
+      "titleLabel": "Tiêu đề",
+      "titlePlaceholder": "Xuất hiện trên",
+      "namePlaceholder": "Tên, ví dụ tờ báo hoặc podcast",
+      "urlPlaceholder": "Link bài viết (không bắt buộc)",
+      "logo": "Logo",
+      "logoHint": "Tải logo lên (không bắt buộc). Không có logo thì hiện tên.",
+      "removeLogo": "Xoá logo",
+      "logoFailed": "Không tải được logo lên",
+      "add": "Thêm logo",
+      "layout": "Trên điện thoại",
+      "layoutWrap": "Xuống dòng",
+      "layoutScroll": "Một hàng để vuốt",
+      "mono": "Logo màu xám",
+      "monoHint": "Logo màu xám cho hài hoà, rê chuột vào thì hiện màu."
+    },
+    "bookCall": {
+      "title": "Đặt lịch gọi",
+      "url": "Link đặt lịch của bạn",
+      "urlHelp": "Trang Cal.com, Calendly hoặc trang đặt lịch bất kỳ bắt đầu bằng https://",
+      "urlInvalid": "Dùng link bắt đầu bằng https://",
+      "titleLabel": "Tiêu đề",
+      "titlePlaceholder": "Đặt lịch gọi",
+      "text": "Mô tả",
+      "textPlaceholder": "Ví dụ: 30 phút, cho founder và nhà đầu tư",
+      "label": "Chữ trên nút",
+      "labelPlaceholder": "Đặt lịch gọi",
+      "inline": "Hiện lịch ngay trên trang",
+      "inlineHint": "Khách chọn giờ mà không phải rời trang của bạn.",
+      "inlineOnly": "Dùng được với link Cal.com và Calendly. Link khác mở trong tab mới."
     }
   }
 }

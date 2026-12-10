@@ -30,7 +30,9 @@ const props = withDefaults(defineProps<{
   dark?: boolean
   /** The page's topic, for example addresses that fit it (useTypingPlaceholder) */
   topic?: string
-}>(), { dark: false, topic: undefined })
+  /** A template the new site starts from (the create flow opens with it chosen) */
+  template?: string
+}>(), { dark: false, topic: undefined, template: undefined })
 
 const { loggedIn } = useUserSession()
 const { copy, lang } = useMarketingLang()
@@ -50,7 +52,7 @@ function claim() {
     return
   }
   error.value = ''
-  const target = `/dashboard?input=${encodeURIComponent(slug)}`
+  const target = `/dashboard?input=${encodeURIComponent(slug)}${props.template ? `&template=${encodeURIComponent(props.template)}` : ''}`
   navigateTo(loggedIn.value ? target : `/login?redirect=${encodeURIComponent(target)}`)
 }
 </script>

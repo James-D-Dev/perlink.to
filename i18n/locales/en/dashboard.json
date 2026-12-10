@@ -242,7 +242,8 @@
       "title": "Plans",
       "heading": "Choose your plan",
       "intro": "Every plan includes templates, the editor and a 3D world for your page.",
-      "seoTitle": "Plans — Perlink"
+      "seoTitle": "Plans — Perlink",
+      "next": "Skip for now, make my page"
     },
     "feedback": {
       "title": "Feedback",
@@ -591,6 +592,10 @@
       "personal-resume": {
         "name": "Online CV",
         "description": "A clean CV to send with job applications: experience, skills, recommendations and a CV download."
+      },
+      "founder": {
+        "name": "Founder",
+        "description": "A calm page for founders: a short bio, the companies you built, press, a newsletter and a button to book a call."
       },
       "personal-nomad": {
         "name": "Digital nomad",

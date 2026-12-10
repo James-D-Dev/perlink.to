@@ -165,6 +165,44 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
     }),
   },
   {
+    // Companies, press and outlets here are placeholders (Acme, "Example
+    // Times"), never real brands: the press strip shows names, not logos
+    id: 'founder',
+    name: 'Founder',
+    category: 'personal',
+    description: 'A calm page for founders: a short bio, the companies you built, press, a newsletter and a button to book a call.',
+    icon: 'i-lucide-rocket',
+    preview: { bg: '#FAFAF9', accent: '#111111' },
+    build: () => ({
+      title: s('Daniel Tran', 'Trần Duy'),
+      bio: s('Founder of Acme Payments. Building simple money tools for small shops.', 'Nhà sáng lập Acme Payments. Làm công cụ thanh toán đơn giản cho cửa hàng nhỏ.'),
+      avatarUrl: photo('consult-avatar'),
+      themeConfig: look({
+        bg: '#FAFAF9', text: '#1C1917', accent: '#111111', onAccent: '#FFFFFF', surface: '#FFFFFF', border: '#E7E5E4', radius: 10,
+        nameFont: 'Inter, sans-serif', nameWeight: '600', nameSize: '1.9rem', tracking: '-0.02em', bodyFont: 'Inter, sans-serif',
+        header: 'left', link: 'horizontal-left', social: 'plain', gap: 'relaxed', titleAlign: 'left',
+      }),
+      blocks: withIndex([
+        { name: 'text', data: { title: s('About', 'Giới thiệu'), content: s('Two companies in ten years, one sold, one growing. I write about what I learn along the way and help first-time founders with their first hires and first fundraise.', 'Hai công ty trong mười năm, một đã bán, một đang lớn. Tôi viết về những gì học được trên đường đi và giúp founder lần đầu tuyển người đầu tiên, gọi vốn vòng đầu tiên.'), align: 'left', style: 'plain' } },
+        { name: 'timeline', data: { title: s('Companies I’ve built', 'Các công ty tôi đã xây dựng'), items: [
+          { id: nanoid(6), date: s('2023 – now', '2023 – nay'), title: s('Acme Payments · Founder & CEO', 'Acme Payments · Nhà sáng lập & CEO'), text: s('Payment links and QR checkout for small shops. A team of 14.', 'Link thanh toán và QR cho cửa hàng nhỏ. Đội 14 người.') },
+          { id: nanoid(6), date: '2018 – 2022', title: s('Example Logistics · Co-founder', 'Example Logistics · Đồng sáng lập'), text: s('Same-day delivery for online sellers. Acquired in 2022.', 'Giao hàng trong ngày cho người bán online. Được mua lại năm 2022.') },
+          { id: nanoid(6), date: '2015 – 2018', title: s('Product manager, Sample Corp', 'Quản lý sản phẩm, Sample Corp'), text: s('Where I learned to ship, and to listen to customers.', 'Nơi tôi học cách làm ra sản phẩm, và lắng nghe khách hàng.') },
+        ] } },
+        { name: 'press', data: { title: s('As featured in', 'Xuất hiện trên'), mono: true, layout: 'wrap', items: [
+          { id: nanoid(6), name: 'Example Times', url: 'https://example.com' },
+          { id: nanoid(6), name: 'Sample Tech Weekly', url: 'https://example.com' },
+          { id: nanoid(6), name: 'The Demo Podcast', url: 'https://example.com' },
+          { id: nanoid(6), name: 'Placeholder Business', url: 'https://example.com' },
+        ] } },
+        { name: 'form', data: { title: s('Notes from the build', 'Ghi chép khi làm startup'), description: s('One email a month on building a company: hiring, fundraising, mistakes. No spam.', 'Mỗi tháng một email về làm công ty: tuyển người, gọi vốn, những lần sai. Không spam.'), kind: 'subscribe', fields: { phone: false, email: true, date: false, time: false, guests: false, message: false }, submitLabel: s('Subscribe', 'Đăng ký') } },
+        { name: 'book-call', data: { title: s('Book a call', 'Đặt lịch gọi'), text: s('20 minutes for founders, investors and press.', '20 phút cho founder, nhà đầu tư và báo chí.'), url: 'https://example.com/book-a-call', label: s('Pick a time', 'Chọn giờ') } },
+        { name: 'social', data: { links: social('linkedin', 'twitter', 'email') } },
+      ] as Blocks),
+      room: studioRoom('#f5f5f4', '#d6d3d1', '#1c1917', s('Book a call', 'Đặt lịch gọi')),
+    }),
+  },
+  {
     id: 'personal-nomad',
     name: 'Digital nomad',
     category: 'personal',

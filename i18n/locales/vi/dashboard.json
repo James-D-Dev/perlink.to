@@ -242,7 +242,8 @@
       "title": "Gói dịch vụ",
       "heading": "Chọn gói của bạn",
       "intro": "Gói nào cũng có mẫu, trình chỉnh sửa và một thế giới 3D cho trang của bạn.",
-      "seoTitle": "Gói dịch vụ — Perlink"
+      "seoTitle": "Gói dịch vụ — Perlink",
+      "next": "Để sau, làm trang trước"
     },
     "feedback": {
       "title": "Góp ý",
@@ -591,6 +592,10 @@
       "personal-resume": {
         "name": "CV online",
         "description": "CV gọn gàng để gửi kèm hồ sơ xin việc: kinh nghiệm, kỹ năng, nhận xét và nút tải CV."
+      },
+      "founder": {
+        "name": "Founder",
+        "description": "Trang gọn gàng cho founder: giới thiệu ngắn, các công ty đã làm, báo chí, bản tin và nút đặt lịch gọi."
       },
       "personal-nomad": {
         "name": "Digital nomad",
