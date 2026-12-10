@@ -65,6 +65,17 @@
             <UIcon :name="musicOn ? 'i-lucide-volume-2' : 'i-lucide-volume-x'" class="size-5" />
           </button>
         </UTooltip>
+        <!-- A 10-second clip of the room to post (RoomClipRecorder, loaded on first use) -->
+        <UTooltip :text="t('roomClip')">
+          <button
+            type="button"
+            class="flex size-10 items-center justify-center rounded-full bg-black/30 text-white/80 shadow-lg ring-1 ring-white/15 backdrop-blur-xl transition hover:bg-black/40"
+            :aria-label="t('roomClip')"
+            @click="openClip"
+          >
+            <UIcon name="i-lucide-clapperboard" class="size-5" />
+          </button>
+        </UTooltip>
         <UTooltip :text="isDayShown ? t('switchToNight') : t('switchToDay')">
           <button
             type="button"
@@ -77,6 +88,17 @@
         </UTooltip>
       </div>
     </div>
+
+    <LazyRoomClipRecorder
+      v-if="clipLoaded && username"
+      v-model:open="clipOpen"
+      :room="room"
+      :username="username"
+      :title="title"
+      :lang="lang ?? 'en'"
+      :light="clipLight"
+      :branding="branding"
+    />
 
     <!-- Photo popup for picture frames -->
     <Transition
@@ -366,6 +388,8 @@ const emit = defineEmits<{ switch2d: []; ready: [] }>()
 // stays forever)
 let readySent = false
 function onCanvasReady() {
+  // The clip recorder opened before the room was up
+  if (clipOpen.value) canvasRef.value?.setPaused(true)
   if (readySent) return
   readySent = true
   emit('ready')
@@ -390,6 +414,28 @@ const isDayShown = computed(() =>
 function toggleDayNight() {
   forceMode.value = isDayShown.value ? 'night' : 'day'
 }
+
+// ---------- 10-second clip ----------
+
+/** Asked for from outside (the share dialog's "Record a clip"): opens once the room is up */
+const clipRequest = defineModel<boolean>('clip', { default: false })
+const clipLoaded = ref(false)
+const clipOpen = ref(false)
+/** The clip is made in the light the visitor sees */
+const clipLight = computed(() => getDaylight(forceMode.value ? { ...props.room.environment, mode: forceMode.value } : props.room.environment, now.value))
+
+function openClip() {
+  hovered.value = null
+  clipLoaded.value = true
+  clipOpen.value = true
+}
+// The room stops drawing while the clip is made (it has a scene of its own)
+watch(clipOpen, open => canvasRef.value?.setPaused(open))
+watch(clipRequest, (asked) => {
+  if (!asked || !props.username) return
+  clipRequest.value = false
+  openClip()
+}, { immediate: true })
 
 // Background music: starts with the visitor's first touch, click or key (or
 // straight away where the browser allows it), until they turn it off
@@ -576,7 +622,7 @@ const GIFT_LABEL: Record<GuestGiftType, SiteMessageKey> = {
   star: 'giftStar',
 }
 
-const canvasRef = ref<{ focusGuest: (id: string) => void; isLoading: () => boolean } | null>(null)
+const canvasRef = ref<{ focusGuest: (id: string) => void; isLoading: () => boolean; setPaused: (paused: boolean) => void } | null>(null)
 const guestbookOn = computed(() => !!props.username && props.room.guestbook !== false)
 const guestEntries = ref<GuestbookEntry[]>([])
 const guestTotal = ref(0)

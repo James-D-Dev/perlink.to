@@ -596,7 +596,9 @@
       "email": "Emails",
       "order": "Orders",
       "store": "Store clicks",
-      "guestbook": "Guestbook messages"
+      "guestbook": "Guestbook messages",
+      "room_clip_recorded": "3D room clips made",
+      "room_clip_shared": "3D room clips shared"
     }
   }
 }

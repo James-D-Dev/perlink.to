@@ -145,6 +145,9 @@ const actionTiles = computed(() => {
     { key: 'whatsapp', icon: 'i-simple-icons-whatsapp' },
     { key: 'telegram', icon: 'i-simple-icons-telegram' },
     { key: 'email', icon: 'i-lucide-mail' },
+    // Visitors' 10-second clips of the 3D room
+    { key: 'room_clip_recorded', icon: 'i-lucide-clapperboard' },
+    { key: 'room_clip_shared', icon: 'i-lucide-share' },
   ]
   return all
     .map(a => ({ ...a, label: t(`analytics.actions.${a.key}`), count: actionCounts.value[a.key] ?? 0 }))

@@ -38,7 +38,8 @@ RoomTourRecorder.vue (full-screen studio)
 ```
 
 - **Format:** MP4 (H.264/AAC) where the browser can record it (Chrome 126+,
-  Safari), otherwise WebM. About 10 MB for 8 s at 10 Mbps.
+  Safari), otherwise WebM. Under 10 MB at every length: 8 Mbps up to about
+  8 s, less for longer videos (`videoBitrate` in `utils/room/tourVideo.ts`).
 - **Camera styles** (`RoomScene.renderTour(progress, style)`, `TOUR_STYLES`),
   picked in the studio. Distances scale with the room size; every path stays
   on the room's open sides (azimuth 0 → π/2), where no wall is in the way:
@@ -78,11 +79,38 @@ RoomTourRecorder.vue (full-screen studio)
 
 | File | Role |
 |---|---|
-| `app/components/room/RoomTourRecorder.vue` | Full-screen studio, drawing, recording, download/share |
+| `app/components/room/RoomTourRecorder.vue` | Full-screen studio, options, download/share |
+| `app/utils/room/tourVideo.ts` | Titles and watermark drawing, making the video (WebCodecs or MediaRecorder), bitrate under 10 MB |
+| `app/components/room/RoomClipRecorder.vue` | Visitors' 10-second clip |
 | `app/utils/room/RoomScene.ts` | `capture` option, `renderTour()`, `loading`, `snapshot(light)` |
 | `app/components/room/RoomStudio.vue` | Mounts the recorder, gives it the still, pauses the editor, goes back on close |
 | `app/components/room/SocialCycleIcon.vue` | Cycling social logos on the site editor's button |
 | `i18n/locales/*/room.json` → `room.tour` | Texts |
+
+## Visitors' 10-second clip
+
+Visitors can make a clip too, so every visit can become a post that carries
+the page's address. On a live page with a 3D room:
+
+- the clapperboard button in the room's top-right controls, or
+- **Record a 10-second clip of the 3D room** in the 2D page's share dialog
+  (`SiteShareDialog`, when the page has a room; it opens the room first).
+
+`RoomClipRecorder.vue` (loaded on first use) explains it in one card (music on
+or off), then makes the clip with the studio's machinery: a capture scene of
+its own at 720x1280, the *Sweep* camera, 10 s, the light the visitor sees,
+the page's name, its address as the visitor opened it (`perlink.to/name` or
+the custom domain) and "Made with Perlink" where the page shows the badge,
+then the closing card. At most 5 Mbps: about 6.5 MB. The live room stops
+drawing while it's open. Done: the clip plays, **Share clip** (the phone's
+share sheet with the file and a caption with the link) and **Download**.
+
+Counted on the site, as visitor actions (`/api/bio/<name>/count`):
+`room_clip_recorded` when a clip is made, `room_clip_shared` when it's shared
+or downloaded (`ROOM_CLIP_EVENTS` in `shared/analytics.ts`). They show on
+the site's analytics once someone has made one. People's sites have no GA,
+so these aren't GA events; the owner's studio keeps its GA events
+(`room_video_start`, `room_video_done`, `room_video_save`).
 
 ## Notes
 

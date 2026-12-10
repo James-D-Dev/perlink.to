@@ -596,7 +596,9 @@
       "email": "이메일",
       "order": "주문",
       "store": "스토어 클릭",
-      "guestbook": "방명록 메시지"
+      "guestbook": "방명록 메시지",
+      "room_clip_recorded": "3D 룸 클립 촬영",
+      "room_clip_shared": "3D 룸 클립 공유"
     }
   }
 }

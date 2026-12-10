@@ -596,7 +596,9 @@
       "email": "メール",
       "order": "注文",
       "store": "ストアクリック",
-      "guestbook": "ゲストブックのメッセージ"
+      "guestbook": "ゲストブックのメッセージ",
+      "room_clip_recorded": "3Dルームのクリップ撮影",
+      "room_clip_shared": "3Dルームのクリップ共有"
     }
   }
 }

@@ -14,7 +14,7 @@
       :aria-label="siteT(siteLang, 'sharePage')"
       @click="shareOpen = true"
     />
-    <SiteShareDialog v-if="theme.showShare" v-model:open="shareOpen" :title="bioData.title" :lang="siteLang" />
+    <SiteShareDialog v-if="theme.showShare" v-model:open="shareOpen" :title="bioData.title" :lang="siteLang" :room-clip="!!recordRoomClip" @record-clip="recordRoomClip?.()" />
 
     <!-- Background music, on the live site only -->
     <BioPageMusic v-if="mode === 'view' && theme.music?.trackId" :track-id="theme.music.trackId" />
@@ -891,6 +891,9 @@ const sortedBlocks = computed(() =>
 // Share page function
 // The share button opens the share dialog (SiteShareDialog)
 const shareOpen = ref(false);
+// With a 3D room it also offers a 10-second clip of it (SitePage)
+const roomClip = inject(ROOM_CLIP_KEY, null);
+const recordRoomClip = computed(() => (props.mode === "view" ? roomClip?.value ?? null : null));
 
 // Only the fonts this page uses, in the server-rendered head so text
 // doesn't jump once they arrive

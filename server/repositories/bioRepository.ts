@@ -1,5 +1,6 @@
 import type { H3Event } from 'h3'
 import type { BioBlock } from '~/types/bio'
+import { ROOM_CLIP_EVENTS } from '#shared/analytics'
 
 // Types
 export interface BioLink {
@@ -56,8 +57,11 @@ export interface LinkAnalytics {
   actions?: Record<string, number>
 }
 
-/** Visitor actions that are counted (see /api/bio/[username]/count) */
-export const VISITOR_ACTIONS = ['call', 'map', 'zalo', 'whatsapp', 'telegram', 'book', 'email', 'form'] as const
+/**
+ * Visitor actions that are counted (see /api/bio/[username]/count): store
+ * clicks on a product stand, and 3D room clips made and shared (#shared/analytics)
+ */
+export const VISITOR_ACTIONS = ['call', 'map', 'zalo', 'whatsapp', 'telegram', 'book', 'email', 'form', 'store', ROOM_CLIP_EVENTS.recorded, ROOM_CLIP_EVENTS.shared] as const
 
 export interface BioPage {
   id: string

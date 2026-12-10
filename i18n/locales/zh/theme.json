@@ -596,7 +596,9 @@
       "email": "邮件",
       "order": "订单",
       "store": "商店点击",
-      "guestbook": "留言簿消息"
+      "guestbook": "留言簿消息",
+      "room_clip_recorded": "3D 房间短片录制",
+      "room_clip_shared": "3D 房间短片分享"
     }
   }
 }

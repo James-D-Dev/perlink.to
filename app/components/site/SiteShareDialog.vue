@@ -31,6 +31,20 @@
         </button>
       </div>
 
+      <!-- A page with a 3D room: a 10-second clip of it to post (RoomClipRecorder) -->
+      <button
+        v-if="roomClip"
+        type="button"
+        class="mt-4 flex w-full items-center gap-3 rounded-2xl bg-neutral-900 py-2.5 pl-2.5 pr-4 text-left text-sm font-medium text-white transition hover:bg-black"
+        @click="recordClip"
+      >
+        <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/15">
+          <UIcon name="i-lucide-clapperboard" class="size-[18px]" />
+        </span>
+        <span class="min-w-0 flex-1">{{ siteT(lang, 'roomClipShareAction') }}</span>
+        <UIcon name="i-lucide-chevron-right" class="size-4 shrink-0 text-white/60" />
+      </button>
+
       <!-- The link, to copy -->
       <div class="mt-5 flex items-center gap-2 rounded-2xl bg-neutral-100 py-1.5 pl-4 pr-1.5">
         <span class="min-w-0 flex-1 truncate text-sm text-neutral-700">{{ display }}</span>
@@ -54,9 +68,17 @@ const props = defineProps<{
   /** The page's name, for the message */
   title?: string
   lang: SiteLanguage
+  /** The page has a 3D room: offer a 10-second clip of it */
+  roomClip?: boolean
 }>()
+const emit = defineEmits<{ recordClip: [] }>()
 
 const open = defineModel<boolean>('open', { default: false })
+
+function recordClip() {
+  open.value = false
+  emit('recordClip')
+}
 
 // The page being looked at, on whatever address it was opened (custom domains too)
 const url = ref('')
