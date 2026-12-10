@@ -59,6 +59,25 @@ export function isSampleBlock(block: Pick<BioBlock, 'data'>): boolean {
   return any
 }
 
+// Names templates gave pages before they had sample people and places
+const OLD_SAMPLE_TITLES = ['Your Name', 'Tên của bạn', 'Your Restaurant', 'Nhà hàng của bạn', 'Your Homestay', 'Homestay của bạn', 'Your Café', 'Quán cà phê của bạn', 'Your Studio', 'Studio của bạn']
+
+let titles: Set<string> | null = null
+/** Is the page's name still a template's sample name ("Mia Laurent", "Your Name")? */
+export function isSampleTitle(title: string | null | undefined): boolean {
+  const name = (title ?? '').trim()
+  if (!name) return false
+  if (!titles) {
+    titles = new Set(OLD_SAMPLE_TITLES)
+    for (const template of PAGE_TEMPLATES) {
+      const content = template.build()
+      titles.add(content.title)
+      titles.add(localizeTemplateContent(content, 'vi').title)
+    }
+  }
+  return titles.has(name)
+}
+
 /** The blocks visitors would see that are still sample */
 export function sampleBlocks<T extends Pick<BioBlock, 'data' | 'hidden'>>(blocks: T[]): T[] {
   return blocks.filter(block => !block.hidden && isSampleBlock(block))

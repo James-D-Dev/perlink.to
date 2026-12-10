@@ -605,7 +605,7 @@ const BLOG_TEMPLATE: PageTemplate = {
   icon: 'i-lucide-newspaper',
   preview: { bg: '#FBF8F3', accent: '#B5543B' },
   build: () => ({
-    title: s('Your Name', 'Tên của bạn'),
+    title: 'Mia Laurent',
     bio: s('Notes on books, travel and slow living.', 'Ghi chép về sách, những chuyến đi và sống chậm.'),
     avatarUrl: photo('personal-avatar'),
     themeConfig: look({

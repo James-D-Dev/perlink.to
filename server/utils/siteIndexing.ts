@@ -14,7 +14,8 @@ let samples: { titles: Set<string>; bios: Set<string> } | null = null
 /** Every template's sample name and bio, in English and as translated */
 function sampleText() {
   if (samples) return samples
-  const titles = new Set<string>(['your name', 'tên của bạn'])
+  // With the names templates gave pages before their sample people and places
+  const titles = new Set<string>(['your name', 'tên của bạn', 'your restaurant', 'nhà hàng của bạn', 'your homestay', 'homestay của bạn', 'your café', 'quán cà phê của bạn', 'your studio', 'studio của bạn'])
   const bios = new Set<string>()
   for (const template of PAGE_TEMPLATES) {
     try {
