@@ -28,6 +28,3 @@ logs
 .dev.vars*
 !.dev.vars.example
 design-assets/
-
-
-.lemon.env
