@@ -202,7 +202,9 @@
         "checkText": "Khách sẽ thấy ảnh, chữ và link mẫu. Ẩn chúng đi, hoặc chạm vào một phần để sửa trước.",
         "edit": "Sửa",
         "hideAndPublish": "Ẩn phần mẫu và đăng",
-        "publishAnyway": "Vẫn đăng"
+        "publishAnyway": "Vẫn đăng",
+        "name": "“{name}” là tên mẫu của template. Hãy đổi thành tên của bạn.",
+        "nameItem": "Tên: {name}"
       },
       "templateReopen": "Bắt đầu từ một mẫu có sẵn",
       "sections": "Các phần của trang",
@@ -1527,6 +1529,13 @@
       "title": "Đã có người ghé thăm: {n} lượt xem | Đã có người ghé thăm: {n} lượt xem",
       "text": "Biến trang thành của riêng bạn: gắn tên miền riêng, dùng theme Pro và xem thống kê cả năm.",
       "dismiss": "Đóng"
+    },
+    "showcase": {
+      "heading": "Hiện trên perlink.to/showcase",
+      "text": "Đưa trang này vào danh sách các trang mọi người làm bằng Perlink để nhiều người tìm thấy hơn. Chỉ hiện khi trang đã đăng và không đặt mật khẩu. Tắt lúc nào cũng được.",
+      "see": "Xem trang showcase",
+      "on": "Trang của bạn giờ có thể hiện trên showcase",
+      "off": "Đã gỡ trang của bạn khỏi showcase"
     }
   }
 }

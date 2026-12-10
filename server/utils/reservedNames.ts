@@ -11,7 +11,7 @@ export const RESERVED_NAMES = new Set([
   'account', 'billing', 'status', 'perlink', 'www', 'app',
   // Marketing pages
   'vi', 'zh', 'ja', 'ko', 'marketplace', '3d-room-packs', 'pack-cover', 'plan-cover', 'linktree-alternative', '3d-portfolio', 'portfolio-3d', 'vs', 'compare', 'alternatives',
-  'birthday-website', 'valentine-website', 'qr-menu', 'free-link-in-bio', 'wedding-website', 'personal-website', 'personal-blog', 'linktree-alternatives', 'perlink-vs-linktree', 'homestay-website', '3d-profile',
+  'birthday-website', 'valentine-website', 'qr-menu', 'free-link-in-bio', 'wedding-website', 'personal-website', 'personal-blog', 'linktree-alternatives', 'perlink-vs-linktree', 'homestay-website', '3d-profile', 'showcase',
 ])
 
 export function isReservedName(name: string) {
