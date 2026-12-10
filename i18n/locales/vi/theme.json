@@ -599,7 +599,9 @@
       "email": "Email",
       "order": "Đơn đặt hàng",
       "store": "Bấm mua ở sàn",
-      "guestbook": "Lời chúc lưu bút"
+      "guestbook": "Lời chúc lưu bút",
+      "room_clip_recorded": "Clip phòng 3D đã quay",
+      "room_clip_shared": "Clip phòng 3D đã chia sẻ"
     }
   }
 }

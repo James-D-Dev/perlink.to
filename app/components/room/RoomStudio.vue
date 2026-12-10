@@ -136,6 +136,101 @@
                   </div>
                 </div>
 
+                <!-- The owner's character: its look, pose, greeting and a quick place -->
+                <div v-if="selectedItem.greets" class="space-y-4">
+                  <div class="space-y-2">
+                    <span class="flex items-center gap-1.5 text-xs font-medium text-muted">
+                      <UIcon name="i-lucide-message-circle" class="size-3.5" />
+                      {{ t('room.avatar.greeting') }}
+                    </span>
+                    <UInput
+                      :model-value="selectedObject.text ?? ''"
+                      size="sm"
+                      class="w-full"
+                      :maxlength="AVATAR_GREETING_MAX"
+                      :placeholder="t('room.avatar.greetingPlaceholder')"
+                      @update:model-value="updateSelected({ text: String($event).slice(0, AVATAR_GREETING_MAX) || undefined })"
+                    />
+                    <p class="text-xs text-muted">{{ t('room.avatar.greetingHint') }}</p>
+                  </div>
+                  <div class="space-y-2">
+                    <span class="text-xs font-medium text-muted">{{ t('room.avatar.hair') }}</span>
+                    <div class="flex flex-wrap gap-1.5">
+                      <UButton
+                        v-for="hair in AVATAR_HAIRS"
+                        :key="hair"
+                        size="xs"
+                        :color="selectedLook.hair === hair ? 'primary' : 'neutral'"
+                        :variant="selectedLook.hair === hair ? 'solid' : 'soft'"
+                        :label="t(`room.avatar.hairs.${hair}`)"
+                        @click="updateLook({ hair })"
+                      />
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                      <button
+                        v-for="color in AVATAR_HAIR_COLORS"
+                        :key="color"
+                        type="button"
+                        class="size-6 shrink-0 rounded-full border-2 transition hover:scale-110"
+                        :class="selectedLook.hairColor === color ? 'border-perlink-blue ring-2 ring-perlink-blue/30' : 'border-white/80 shadow'"
+                        :style="{ background: color }"
+                        :aria-label="t('room.avatar.hairColor', { color })"
+                        @click="updateLook({ hairColor: color })"
+                      />
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <span class="text-xs font-medium text-muted">{{ t('room.avatar.skin') }}</span>
+                    <div class="flex flex-wrap gap-2">
+                      <button
+                        v-for="color in AVATAR_SKINS"
+                        :key="color"
+                        type="button"
+                        class="size-6 shrink-0 rounded-full border-2 transition hover:scale-110"
+                        :class="selectedLook.skin === color ? 'border-perlink-blue ring-2 ring-perlink-blue/30' : 'border-white/80 shadow'"
+                        :style="{ background: color }"
+                        :aria-label="t('room.avatar.skinTone', { color })"
+                        @click="updateLook({ skin: color })"
+                      />
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <span class="text-xs font-medium text-muted">{{ t('room.avatar.accessory') }}</span>
+                    <div class="flex flex-wrap gap-1.5">
+                      <UButton
+                        v-for="accessory in AVATAR_ACCESSORIES"
+                        :key="accessory"
+                        size="xs"
+                        :color="selectedLook.accessory === accessory ? 'primary' : 'neutral'"
+                        :variant="selectedLook.accessory === accessory ? 'solid' : 'soft'"
+                        :label="t(`room.avatar.accessories.${accessory}`)"
+                        @click="updateLook({ accessory })"
+                      />
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <span class="text-xs font-medium text-muted">{{ t('room.avatar.pose') }}</span>
+                    <div class="grid grid-cols-3 gap-1.5">
+                      <UButton
+                        v-for="pose in AVATAR_POSES"
+                        :key="pose"
+                        size="sm"
+                        class="justify-center"
+                        :icon="POSE_ICONS[pose]"
+                        :color="selectedLook.pose === pose ? 'primary' : 'neutral'"
+                        :variant="selectedLook.pose === pose ? 'solid' : 'soft'"
+                        :label="t(`room.avatar.poses.${pose}`)"
+                        @click="updateLook({ pose })"
+                      />
+                    </div>
+                    <p class="text-xs text-muted">{{ t(`room.avatar.poseHints.${selectedLook.pose}`) }}</p>
+                    <div v-if="seatSpot || shelfSpot" class="flex gap-1.5">
+                      <UButton v-if="seatSpot" size="sm" color="neutral" variant="outline" icon="i-lucide-armchair" class="flex-1 justify-center" :label="t('room.avatar.atDesk')" @click="placeCharacter(seatSpot)" />
+                      <UButton v-if="shelfSpot" size="sm" color="neutral" variant="outline" icon="i-lucide-library" class="flex-1 justify-center" :label="t('room.avatar.byShelf')" @click="placeCharacter(shelfSpot)" />
+                    </div>
+                  </div>
+                </div>
+
                 <!-- Product stand: which product it shows -->
                 <div v-if="selectedItem.productCard" class="space-y-2">
                   <span class="flex items-center gap-1.5 text-xs font-medium text-muted">
@@ -260,7 +355,7 @@
 
                 <div v-if="!selectedItem.fromModel && !(selectedItem.photo && selectedObject.image)" class="space-y-2">
                   <div class="flex items-center justify-between">
-                    <span class="text-xs font-medium text-muted">{{ t('room.detail.color') }}</span>
+                    <span class="text-xs font-medium text-muted">{{ selectedItem.greets ? t('room.avatar.shirt') : t('room.detail.color') }}</span>
                     <UTooltip :text="t('room.detail.resetColor')">
                       <UButton size="xs" icon="i-lucide-rotate-ccw" color="neutral" variant="ghost" :aria-label="t('room.detail.resetColorAria')" @click="updateSelected({ color: undefined })" />
                     </UTooltip>
@@ -283,7 +378,7 @@
                 </div>
 
                 <!-- Product stands open their product instead of a link -->
-                <div v-if="!selectedItem.productCard" class="space-y-2">
+                <div v-if="!selectedItem.productCard && !selectedItem.greets" class="space-y-2">
                   <span class="flex items-center gap-1.5 text-xs font-medium text-muted">
                     <UIcon name="i-lucide-link" class="size-3.5" />
                     {{ t('room.detail.link') }}
@@ -295,7 +390,7 @@
               </div>
 
               <div class="flex gap-2 border-t border-white/[0.08] p-2">
-                <UButton icon="i-lucide-copy" color="neutral" variant="soft" size="sm" class="flex-1 justify-center" @click="duplicateSelected">
+                <UButton v-if="!selectedItem.greets" icon="i-lucide-copy" color="neutral" variant="soft" size="sm" class="flex-1 justify-center" @click="duplicateSelected">
                   {{ t('room.detail.duplicate') }}
                 </UButton>
                 <UButton icon="i-lucide-trash-2" color="error" variant="soft" size="sm" class="flex-1 justify-center" @click="removeSelected">
@@ -705,7 +800,8 @@
 
 <script setup lang="ts">
 import { nanoid } from 'nanoid'
-import type { DayNightMode, FloorMaterial, RoomConfig, RoomObject, RoomObjectLink, RoomStyle, WallMaterial, WallSide } from '~/types/room'
+import type { AvatarPose, DayNightMode, FloorMaterial, RoomAvatar, RoomConfig, RoomObject, RoomObjectLink, RoomStyle, WallMaterial, WallSide } from '~/types/room'
+import { AVATAR_ACCESSORIES, AVATAR_GREETING_MAX, AVATAR_HAIR_COLORS, AVATAR_HAIRS, AVATAR_POSES, AVATAR_SKINS, avatarLook } from '~/types/room'
 import { ROOM_CATALOG, CATALOG_BY_TYPE, CATEGORY_LABELS, preloadDungeonModels, type CatalogCategory } from '~/utils/room/catalog'
 import type { ShopProduct } from '~/utils/room/productCard'
 import type { ObjectPatch } from '~/utils/room/RoomScene'
@@ -812,6 +908,7 @@ function isActivePreset(style: Partial<RoomStyle>) {
 
 const CATEGORY_ICONS: Record<CatalogCategory, string> = {
   premium: 'i-lucide-crown',
+  me: 'i-lucide-smile',
   shop: 'i-lucide-shopping-bag',
   furniture: 'i-lucide-sofa',
   lighting: 'i-lucide-lamp',
@@ -1095,6 +1192,14 @@ function setObjects(objects: RoomObject[]) {
 function addObject(type: string, position: [number, number, number], wall?: WallSide) {
   const item = CATALOG_BY_TYPE[type]
   if (!item) return
+  // One character per room: adding it again goes to the one already there
+  const character = item.greets ? room.value.objects.find(o => o.type === type) : undefined
+  if (character) {
+    selectedId.value = character.id
+    canvasRef.value?.focusObject(character.id)
+    openPanel('detail')
+    return
+  }
   const object: RoomObject = { id: nanoid(8), type, position, rotation: 0, scale: 1, ...(wall && { wall }) }
   // A new product stand shows the next product not on display yet
   if (item.productCard && props.products?.length) {
@@ -1125,6 +1230,40 @@ function onObjectChange(changes: { id: string; patch: ObjectPatch }[]) {
 function updateSelected(patch: Partial<RoomObject>) {
   if (!selectedId.value) return
   setObjects(room.value.objects.map(o => (o.id === selectedId.value ? { ...o, ...patch } : o)))
+}
+
+// ---------- The owner's character (utils/room/avatarModel) ----------
+
+const POSE_ICONS: Record<AvatarPose, string> = { stand: 'i-lucide-person-standing', walk: 'i-lucide-footprints', sit: 'i-lucide-armchair' }
+const selectedLook = computed(() => avatarLook(selectedObject.value?.avatar))
+
+function updateLook(patch: Partial<RoomAvatar>) {
+  updateSelected({ avatar: { ...selectedLook.value, ...patch } })
+}
+
+type Spot = { position: [number, number, number]; rotation: number; pose: AvatarPose }
+
+/** Seated on the room's first chair (facing the way it faces, at the desk in the starter room) */
+const seatSpot = computed<Spot | null>(() => {
+  const chair = room.value.objects.find(o => o.type === 'chair')
+  return chair ? { position: [chair.position[0], chair.position[1], chair.position[2]], rotation: chair.rotation, pose: 'sit' } : null
+})
+
+/** Standing beside the room's first bookshelf, a step in front of it, facing the room */
+const shelfSpot = computed<Spot | null>(() => {
+  const shelf = room.value.objects.find(o => o.type === 'bookshelf')
+  if (!shelf) return null
+  const angle = (shelf.rotation * Math.PI) / 180
+  // 0.8 m to its side and 0.45 m out, in the shelf's own directions
+  const [dx, dz] = [0.8, 0.45]
+  const x = shelf.position[0] + dx * Math.cos(angle) + dz * Math.sin(angle)
+  const z = shelf.position[2] - dx * Math.sin(angle) + dz * Math.cos(angle)
+  return { position: [x, 0, z], rotation: shelf.rotation, pose: 'stand' }
+})
+
+function placeCharacter(spot: Spot) {
+  updateSelected({ position: spot.position, rotation: spot.rotation, avatar: { ...selectedLook.value, pose: spot.pose } })
+  if (selectedId.value) canvasRef.value?.focusObject(selectedId.value)
 }
 
 // ---------- Picture frame photos ----------
@@ -1312,7 +1451,8 @@ function moveToWall(wall: WallSide) {
 function duplicateSelected() {
   useAnalytics().track('room_object_duplicated', { type: selectedObject.value?.type })
   const obj = selectedObject.value
-  if (!obj) return
+  // One character per room
+  if (!obj || CATALOG_BY_TYPE[obj.type]?.greets) return
   const [x, y, z] = obj.position
   const offset: [number, number, number] = CATALOG_BY_TYPE[obj.type]?.wallMounted
     ? (obj.wall === 'left' ? [x, y, z + 0.6] : [x + 0.6, y, z])

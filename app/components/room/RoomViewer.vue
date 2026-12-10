@@ -80,6 +80,17 @@
             <UIcon :name="musicOn ? 'i-lucide-volume-2' : 'i-lucide-volume-x'" class="size-5" />
           </button>
         </UTooltip>
+        <!-- A 10-second clip of the room to post (RoomClipRecorder, loaded on first use) -->
+        <UTooltip :text="t('roomClip')">
+          <button
+            type="button"
+            class="flex size-10 items-center justify-center rounded-full bg-black/30 text-white/80 shadow-lg ring-1 ring-white/15 backdrop-blur-xl transition hover:bg-black/40"
+            :aria-label="t('roomClip')"
+            @click="openClip"
+          >
+            <UIcon name="i-lucide-clapperboard" class="size-5" />
+          </button>
+        </UTooltip>
         <UTooltip :text="isDayShown ? t('switchToNight') : t('switchToDay')">
           <button
             type="button"
@@ -92,6 +103,17 @@
         </UTooltip>
       </div>
     </div>
+
+    <LazyRoomClipRecorder
+      v-if="clipLoaded && username"
+      v-model:open="clipOpen"
+      :room="room"
+      :username="username"
+      :title="title"
+      :lang="lang ?? 'en'"
+      :light="clipLight"
+      :branding="branding"
+    />
 
     <!-- Photo popup for picture frames -->
     <Transition
@@ -305,6 +327,19 @@
       </div>
     </Transition>
 
+    <!-- The owner's character says hello, above its head -->
+    <Transition enter-active-class="transition duration-200 ease-out" enter-from-class="opacity-0 translate-y-1 scale-95" leave-active-class="transition duration-200 ease-in" leave-to-class="opacity-0">
+      <div
+        v-if="bubble"
+        class="pointer-events-none absolute z-10 max-w-[min(16rem,80vw)] -translate-x-1/2 -translate-y-full"
+        :style="{ left: `${bubble.x}px`, top: `${bubble.y}px` }"
+        role="status"
+      >
+        <p class="rounded-2xl bg-white px-3.5 py-2 text-center text-sm font-medium leading-snug text-gray-900 shadow-lg ring-1 ring-black/5">{{ bubble.text }}</p>
+        <span class="mx-auto -mt-1.5 block size-3 rotate-45 rounded-sm bg-white" aria-hidden="true" />
+      </div>
+    </Transition>
+
     <!-- Hover tooltip -->
     <div
       v-if="hovered"
@@ -393,8 +428,11 @@ const emit = defineEmits<{ switch2d: []; ready: [] }>()
 // stays forever)
 let readySent = false
 function onCanvasReady() {
+  // The clip recorder opened before the room was up
+  if (clipOpen.value) canvasRef.value?.setPaused(true)
   if (readySent) return
   readySent = true
+  greetOnArrival()
   emit('ready')
 }
 onMounted(() => setTimeout(onCanvasReady, 12000))
@@ -417,6 +455,28 @@ const isDayShown = computed(() =>
 function toggleDayNight() {
   forceMode.value = isDayShown.value ? 'night' : 'day'
 }
+
+// ---------- 10-second clip ----------
+
+/** Asked for from outside (the share dialog's "Record a clip"): opens once the room is up */
+const clipRequest = defineModel<boolean>('clip', { default: false })
+const clipLoaded = ref(false)
+const clipOpen = ref(false)
+/** The clip is made in the light the visitor sees */
+const clipLight = computed(() => getDaylight(forceMode.value ? { ...props.room.environment, mode: forceMode.value } : props.room.environment, now.value))
+
+function openClip() {
+  hovered.value = null
+  clipLoaded.value = true
+  clipOpen.value = true
+}
+// The room stops drawing while the clip is made (it has a scene of its own)
+watch(clipOpen, open => canvasRef.value?.setPaused(open))
+watch(clipRequest, (asked) => {
+  if (!asked || !props.username) return
+  clipRequest.value = false
+  openClip()
+}, { immediate: true })
 
 // Background music: starts with the visitor's first touch, click or key (or
 // straight away where the browser allows it), until they turn it off
@@ -522,6 +582,7 @@ function onHover(id: string | null, x: number, y: number, productId?: string) {
   else if (obj?.image) hovered.value = { label: t('viewPhoto'), x, y }
   else if (obj && CATALOG_BY_TYPE[obj.type]?.opensBlog) hovered.value = { label: t('blog'), x, y }
   else if (obj && CATALOG_BY_TYPE[obj.type]?.music) hovered.value = { label: piano.playing.value ? t('stopPiano') : t('playPiano'), x, y }
+  else if (obj && CATALOG_BY_TYPE[obj.type]?.greets) hovered.value = bubble.value ? null : { label: t('avatarSayHi'), x, y }
   else hovered.value = obj?.link?.url ? { label: obj.link.label || hostOf(obj.link.url), x, y, external: true } : null
 }
 
@@ -553,6 +614,11 @@ function onActivate(id: string, productId?: string) {
     hovered.value = null
     return
   }
+  // The owner's character waves and says its greeting
+  if (obj && CATALOG_BY_TYPE[obj.type]?.greets) {
+    sayHello(obj)
+    return
+  }
   // A piano plays its music (and stops on a second click)
   const music = obj ? CATALOG_BY_TYPE[obj.type]?.music : undefined
   if (music) {
@@ -566,6 +632,40 @@ function onActivate(id: string, productId?: string) {
     return
   }
   if (obj?.link?.url) window.open(safeUrl(obj.link.url), '_blank', 'noopener,noreferrer')
+}
+
+// ---------- The owner's character ----------
+
+/** Its greeting in a bubble that follows its head on screen, for a few seconds */
+const bubble = ref<{ text: string; x: number; y: number } | null>(null)
+let bubbleUntil = 0
+let bubbleFrame = 0
+
+function sayHello(obj: RoomObject) {
+  hovered.value = null
+  canvasRef.value?.greet(obj.id)
+  const text = obj.text?.trim() || t('avatarHello')
+  bubbleUntil = performance.now() + 4200
+  cancelAnimationFrame(bubbleFrame)
+  const follow = () => {
+    const point = canvasRef.value?.screenPoint(obj.id)
+    if (!point || performance.now() > bubbleUntil) {
+      bubble.value = null
+      return
+    }
+    bubble.value = { text, x: point.x, y: point.y }
+    bubbleFrame = requestAnimationFrame(follow)
+  }
+  follow()
+}
+onBeforeUnmount(() => cancelAnimationFrame(bubbleFrame))
+
+// A hello once the room is up and the opening shot has landed
+const character = computed(() => props.room.objects.find(o => CATALOG_BY_TYPE[o.type]?.greets))
+function greetOnArrival() {
+  setTimeout(() => {
+    if (!unmountedViewer && character.value && !clipOpen.value) sayHello(character.value)
+  }, 2500)
 }
 
 // ---------- Shop (product stands) ----------
@@ -609,7 +709,7 @@ const GIFT_LABEL: Record<GuestGiftType, SiteMessageKey> = {
   star: 'giftStar',
 }
 
-const canvasRef = ref<{ focusGuest: (id: string) => void; isLoading: () => boolean } | null>(null)
+const canvasRef = ref<{ focusGuest: (id: string) => void; isLoading: () => boolean; setPaused: (paused: boolean) => void; greet: (id: string) => void; screenPoint: (id: string) => { x: number; y: number } | null } | null>(null)
 const guestbookOn = computed(() => !!props.username && props.room.guestbook !== false)
 const guestEntries = ref<GuestbookEntry[]>([])
 const guestTotal = ref(0)

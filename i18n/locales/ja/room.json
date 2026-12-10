@@ -1,5 +1,48 @@
 {
   "room": {
+    "avatar": {
+      "greeting": "あいさつ",
+      "greetingPlaceholder": "こんにちは！私の部屋へようこそ 👋",
+      "greetingHint": "訪問者がキャラクターをタップすると、手を振ってこのあいさつをします。",
+      "hair": "髪型",
+      "hairColor": "髪の色 {color}",
+      "skin": "肌",
+      "skinTone": "肌の色 {color}",
+      "shirt": "シャツ",
+      "accessory": "アクセサリー",
+      "pose": "ポーズ",
+      "atDesk": "デスクに座る",
+      "byShelf": "本棚のそば",
+      "hairs": {
+        "short": "ショート",
+        "bob": "ボブ",
+        "long": "ロング",
+        "bun": "おだんご",
+        "spiky": "ツンツン",
+        "curly": "カーリー",
+        "bald": "なし"
+      },
+      "accessories": {
+        "none": "なし",
+        "glasses": "メガネ",
+        "headphones": "ヘッドホン",
+        "cap": "キャップ",
+        "beanie": "ニット帽",
+        "bow": "リボン",
+        "flower": "花",
+        "crown": "王冠"
+      },
+      "poses": {
+        "stand": "立つ",
+        "walk": "散歩",
+        "sit": "座る"
+      },
+      "poseHints": {
+        "stand": "置いた場所に立ちます。",
+        "walk": "置いた場所の左右を数歩行き来します。床を少し空けておいてください。",
+        "sit": "椅子に座ります。椅子の上に置くか、「デスクに座る」をタップ。"
+      }
+    },
     "page": {
       "title": "3Dルーム · {name} {'|'} Perlink",
       "notFoundTitle": "ページが見つかりません",
@@ -221,6 +264,7 @@
       }
     },
     "categories": {
+      "me": "あなた",
       "furniture": "家具",
       "lighting": "照明",
       "decor": "インテリア",
@@ -290,6 +334,7 @@
       }
     },
     "objects": {
+      "avatar": "あなた",
       "bed": "ベッド",
       "sofa": "ソファ",
       "desk": "デスク",

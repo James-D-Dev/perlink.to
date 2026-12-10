@@ -96,6 +96,7 @@
           :accent="bioPage.themeConfig?.colors?.primary"
           :branding="bioPage.showBranding !== false"
           :source-template="bioPage.sourceTemplate"
+          v-model:clip="clipAsked"
           @switch2d="show2d = true"
           @ready="onViewerMounted"
         />
@@ -264,6 +265,15 @@ function onViewerMounted() {
 }
 function onLoaderFinished() {
   setTimeout(() => (roomLoading.value = false), 100);
+}
+
+// "Record a 10-second clip" in the 2D page's share dialog: to the room, with
+// its clip recorder open (RoomClipRecorder)
+const clipAsked = ref(false);
+provide(ROOM_CLIP_KEY, computed(() => (room.value ? recordRoomClip : null)));
+function recordRoomClip() {
+  clipAsked.value = true;
+  if (show2d.value) open3d();
 }
 
 // Opened as the 2D page: once the browser is idle, fetch the 3D viewer's

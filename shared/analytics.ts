@@ -16,3 +16,11 @@ export const SIGNUP_COOKIE = 'pl_signup'
 
 /** Where a brand-new account lands: the create flow, with a hello (the dashboard would be empty) */
 export const FIRST_SITE_PATH = '/dashboard/new?welcome=1'
+
+/**
+ * The 10-second room clip (docs/room-tour-video.md). Visitors' clips are
+ * counted on the site itself, as visitor actions with these names (people's
+ * sites have no GA): made, then shared or downloaded. The owner's studio
+ * sends its own GA events (room_video_done, room_video_save).
+ */
+export const ROOM_CLIP_EVENTS = { recorded: 'room_clip_recorded', shared: 'room_clip_shared' } as const

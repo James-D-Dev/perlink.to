@@ -619,6 +619,41 @@ export class RoomScene {
     return (obj?.userData.guestId as string) ?? null
   }
 
+  /** The owner's character waves (a visitor tapped it) */
+  greet(id: string) {
+    const entry = this.entries.get(id)
+    if (!entry) return
+    entry.root.traverse((obj) => {
+      if (typeof obj.userData.greet === 'function') obj.userData.greet()
+    })
+    this.markActive()
+  }
+
+  /**
+   * Where above an object's head (the character's) or top it is on screen, in
+   * pixels from the canvas's top left; null when it's behind the camera
+   */
+  screenPoint(id: string): { x: number; y: number } | null {
+    const entry = this.entries.get(id)
+    if (!entry || !entry.root.visible) return null
+    const point = new THREE.Vector3()
+    let head: THREE.Object3D | undefined
+    entry.root.traverse((obj) => {
+      head ??= obj.userData.head as THREE.Object3D | undefined
+    })
+    if (head) {
+      head.updateWorldMatrix(true, false)
+      head.localToWorld(point.set(0, 0.42, 0))
+    } else {
+      const box = boundsOf(entry.root, new THREE.Box3())
+      box.getCenter(point).setY(box.max.y + 0.1)
+    }
+    point.project(this.camera)
+    if (point.z > 1) return null
+    const rect = this.renderer.domElement.getBoundingClientRect()
+    return { x: ((point.x + 1) / 2) * rect.width, y: ((1 - point.y) / 2) * rect.height }
+  }
+
   /** Pause drawing to free the GPU for something else, e.g. recording a video */
   setPaused(paused: boolean) {
     this.paused = paused
@@ -998,7 +1033,7 @@ export class RoomScene {
       seen.add(data.id)
       const product = item.productCard && data.productId ? this.products.get(data.productId) : undefined
       const several = this.productsFor(data, item).map(productSignature).join('~')
-      const signature = `${data.type}|${data.color || ''}|${data.image || ''}|${data.text || ''}|${data.model || ''}|${data.productId || ''}|${productSignature(product)}|${several}`
+      const signature = `${data.type}|${data.color || ''}|${data.image || ''}|${data.text || ''}|${data.model || ''}|${data.productId || ''}|${productSignature(product)}|${several}|${data.avatar ? JSON.stringify(data.avatar) : ''}`
       const existing = this.entries.get(data.id)
       if (existing && existing.signature === signature) {
         existing.data = data
@@ -1024,7 +1059,12 @@ export class RoomScene {
 
   private addEntry(data: RoomObject, item: CatalogItem, signature: string, animate: boolean) {
     const root = new THREE.Group()
-    const model = item.build(data.color || item.defaultColor, { text: data.text })
+    const model = item.build(data.color || item.defaultColor, { text: data.text, avatar: data.avatar })
+    // The owner's character stays on its spot in the editor, and waves now and then in a video
+    if (item.greets) {
+      model.userData.editing = this.options.editable
+      model.userData.showOff = !!this.options.capture
+    }
     root.add(model)
     root.userData.objectId = data.id
 
@@ -1578,7 +1618,7 @@ export class RoomScene {
     const id = this.pickObject(e.clientX, e.clientY)
     const data = id ? this.entries.get(id)?.data : undefined
     const product = this.pickedProduct && this.products.has(this.pickedProduct) ? this.pickedProduct : undefined
-    const clickable = !!(product || data?.link?.url || data?.image || (data?.productId && this.products.has(data.productId)) || (data && (CATALOG_BY_TYPE[data.type]?.opensBlog || CATALOG_BY_TYPE[data.type]?.music)))
+    const clickable = !!(product || data?.link?.url || data?.image || (data?.productId && this.products.has(data.productId)) || (data && (CATALOG_BY_TYPE[data.type]?.opensBlog || CATALOG_BY_TYPE[data.type]?.music || CATALOG_BY_TYPE[data.type]?.greets)))
     const rect = this.renderer.domElement.getBoundingClientRect()
     const guestId = clickable ? null : this.pickGuest(e.clientX, e.clientY)
     if (guestId !== this.hoveredGuest || guestId) {

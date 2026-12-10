@@ -1,5 +1,48 @@
 {
   "room": {
+    "avatar": {
+      "greeting": "인사말",
+      "greetingPlaceholder": "안녕하세요! 제 방에 오신 걸 환영해요 👋",
+      "greetingHint": "방문자가 캐릭터를 탭하면 손을 흔들며 이 말을 해요.",
+      "hair": "헤어",
+      "hairColor": "머리색 {color}",
+      "skin": "피부",
+      "skinTone": "피부색 {color}",
+      "shirt": "셔츠",
+      "accessory": "액세서리",
+      "pose": "자세",
+      "atDesk": "책상에 앉기",
+      "byShelf": "책장 옆",
+      "hairs": {
+        "short": "짧은 머리",
+        "bob": "단발",
+        "long": "긴 머리",
+        "bun": "똥머리",
+        "spiky": "삐죽 머리",
+        "curly": "곱슬",
+        "bald": "없음"
+      },
+      "accessories": {
+        "none": "없음",
+        "glasses": "안경",
+        "headphones": "헤드폰",
+        "cap": "캡모자",
+        "beanie": "비니",
+        "bow": "리본",
+        "flower": "꽃",
+        "crown": "왕관"
+      },
+      "poses": {
+        "stand": "서기",
+        "walk": "산책",
+        "sit": "앉기"
+      },
+      "poseHints": {
+        "stand": "놓은 자리에 서 있어요.",
+        "walk": "놓은 자리 양옆으로 몇 걸음씩 왔다 갔다 해요. 바닥을 조금 비워 두세요.",
+        "sit": "의자에 앉아요. 의자 위에 놓거나 책상에 앉기를 누르세요."
+      }
+    },
     "page": {
       "title": "3D 룸 · {name} {'|'} Perlink",
       "notFoundTitle": "페이지를 찾을 수 없어요",
@@ -221,6 +264,7 @@
       }
     },
     "categories": {
+      "me": "나",
       "furniture": "가구",
       "lighting": "조명",
       "decor": "장식",
@@ -290,6 +334,7 @@
       }
     },
     "objects": {
+      "avatar": "나",
       "bed": "침대",
       "sofa": "소파",
       "desk": "책상",
