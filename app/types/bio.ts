@@ -306,7 +306,8 @@ export type BlockName =
   | 'timeline'
   | 'letter'
   | 'event'
-  | 'question';
+  | 'question'
+  | 'open-to-work';
 
 export interface BaseBlock {
   /** Unique per page, so a page can hold several blocks of one type. Older pages get one on load */
@@ -593,6 +594,26 @@ export interface QuestionBlock extends BaseBlock {
   };
 }
 
+// Looking for work: the role wanted, where, from when, a CV and a way to get
+// in touch. Shown on the page and as a pill in the 3D room
+export type WorkMode = 'remote' | 'onsite' | 'hybrid';
+
+export interface OpenToWorkBlock extends BaseBlock {
+  name: 'open-to-work';
+  data: {
+    /** e.g. "3D generalist" */
+    role: string;
+    location?: string;
+    workMode?: WorkMode;
+    /** YYYY-MM-DD; unset or past reads "Available now" */
+    availableFrom?: string;
+    cvUrl?: string;
+    /** An email address (opens mail) or a link (LinkedIn, a form…) */
+    contact?: string;
+    note?: string;
+  };
+}
+
 export interface TestimonialsBlock extends BaseBlock {
   name: 'testimonials';
   data: {
@@ -678,7 +699,8 @@ export type BioBlock =
   | TimelineBlock
   | LetterBlock
   | EventBlock
-  | QuestionBlock;
+  | QuestionBlock
+  | OpenToWorkBlock;
 
 export const DEFAULT_OPENING_DAYS: OpeningDay[] = [1, 2, 3, 4, 5, 6, 0].map(day => ({
   day,

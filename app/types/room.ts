@@ -72,6 +72,10 @@ export interface RoomObject {
   productIds?: string[];
   /** Its own words (neon sign, sale banner, promo screen headline) */
   text?: string;
+  /** Model pedestal: the owner's uploaded .glb (a /media/rooms/ path) */
+  model?: string;
+  /** Its picture, shown instead on phones too weak to draw the model */
+  modelThumb?: string;
 }
 
 export interface RoomMusic {

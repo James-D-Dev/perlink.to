@@ -19,27 +19,42 @@
 
     <!-- Profile (tap to switch to the 2D page) + controls -->
     <div class="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3 sm:p-4">
-      <UTooltip :text="t('switchTo2d')" :content="{ side: 'bottom', align: 'start' }">
-        <button
-          type="button"
-          class="group pointer-events-auto flex min-w-0 max-w-[16rem] items-center gap-2.5 rounded-2xl bg-black/30 p-1.5 pr-3 text-left text-white shadow-lg ring-1 ring-white/15 backdrop-blur-xl transition hover:bg-black/40"
-          :class="{ 'py-2 pl-3': !avatarUrl }"
-          :aria-label="t('switchTo2d')"
-          @click="emit('switch2d')"
-        >
-          <img
-            v-if="avatarUrl"
-            :src="avatarUrl"
-            :alt="title"
-            class="size-9 shrink-0 rounded-full object-cover ring-1 ring-white/20"
+      <div class="flex min-w-0 flex-col items-start gap-2">
+        <UTooltip :text="t('switchTo2d')" :content="{ side: 'bottom', align: 'start' }">
+          <button
+            type="button"
+            class="group pointer-events-auto flex min-w-0 max-w-[16rem] items-center gap-2.5 rounded-2xl bg-black/30 p-1.5 pr-3 text-left text-white shadow-lg ring-1 ring-white/15 backdrop-blur-xl transition hover:bg-black/40"
+            :class="{ 'py-2 pl-3': !avatarUrl }"
+            :aria-label="t('switchTo2d')"
+            @click="emit('switch2d')"
           >
-          <div class="min-w-0 flex-1">
-            <h1 class="truncate text-sm font-semibold">{{ title }}</h1>
-            <p v-if="bio" class="truncate text-[11px] text-white/70">{{ bio }}</p>
-          </div>
-          <UIcon name="i-lucide-layout-list" class="size-4 shrink-0 text-white/60 transition group-hover:text-white" />
+            <img
+              v-if="avatarUrl"
+              :src="avatarUrl"
+              :alt="title"
+              class="size-9 shrink-0 rounded-full object-cover ring-1 ring-white/20"
+            >
+            <div class="min-w-0 flex-1">
+              <h1 class="truncate text-sm font-semibold">{{ title }}</h1>
+              <p v-if="bio" class="truncate text-[11px] text-white/70">{{ bio }}</p>
+            </div>
+            <UIcon name="i-lucide-layout-list" class="size-4 shrink-0 text-white/60 transition group-hover:text-white" />
+          </button>
+        </UTooltip>
+        <!-- Open to work: under the profile, clear of the buttons on the right -->
+        <button
+          v-if="openToWork"
+          type="button"
+          class="pointer-events-auto flex max-w-[16rem] items-center gap-2 rounded-full bg-emerald-600/90 py-1.5 pl-2.5 pr-3 text-xs font-semibold text-white shadow-lg ring-1 ring-white/20 backdrop-blur-xl transition hover:bg-emerald-600"
+          @click="workOpen = true"
+        >
+          <span class="relative flex size-2 shrink-0">
+            <span class="absolute inline-flex size-full animate-ping rounded-full bg-white opacity-70 motion-reduce:hidden" />
+            <span class="relative inline-flex size-2 rounded-full bg-white" />
+          </span>
+          <span class="truncate">{{ t('openToWork') }} · {{ openToWork.role }}</span>
         </button>
-      </UTooltip>
+      </div>
 
       <div class="pointer-events-auto flex items-center gap-2">
         <!-- Guestbook -->
@@ -173,6 +188,18 @@
       :can-transfer="canTransfer"
       :accent="accent"
     />
+
+    <!-- Open to work: the same card as on the page -->
+    <AppSheet v-if="openToWork" v-model:open="workOpen" :title="t('openToWork')" :ui="{ content: 'sm:max-w-sm' }">
+      <template #content>
+        <div class="relative text-gray-900">
+          <BioOpenToWorkDisplay :data="openToWork" :accent-style="{ backgroundColor: accent, color: '#ffffff' }" />
+          <button type="button" class="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full bg-black/[0.06] text-gray-600 hover:bg-black/10" aria-label="Close" @click="workOpen = false">
+            <UIcon name="i-lucide-x" class="size-4" />
+          </button>
+        </div>
+      </template>
+    </AppSheet>
 
     <!-- A gift's message -->
     <AppSheet v-model:open="noteOpen" :title="noteShown ? t('guestbookFrom', { name: noteShown.name }) : undefined" :ui="{ content: 'sm:max-w-sm' }">
@@ -331,7 +358,7 @@ import { getDaylight } from '~/utils/room/daylight'
 import { setRoomLoadStep } from '~/utils/room/loadProgress'
 import { MUSIC_BY_ID, ROOM_MUSIC_ENABLED } from '~/data/roomMusic'
 import { GUEST_GIFTS, GUEST_GIFT_EMOJI, GUESTBOOK_LIMITS, type GuestbookEntry, type GuestGiftType } from '#shared/guestbook'
-import type { BioBlock, ProductItem, ProductsBlock } from '~/types/bio'
+import type { BioBlock, OpenToWorkBlock, ProductItem, ProductsBlock } from '~/types/bio'
 import { formatVnd } from '#shared/plans'
 import { createReusableTemplate, useMediaQuery } from '@vueuse/core'
 
@@ -565,6 +592,12 @@ function orderFromStand() {
   shopItem.value = null
 }
 
+// ---------- Open to work ----------
+
+/** The page's "Open to work" block, shown as a pill in the room that opens its card */
+const openToWork = computed(() => (props.blocks ?? []).find((b): b is OpenToWorkBlock => b.name === 'open-to-work' && !b.hidden && !!b.data?.role?.trim())?.data)
+const workOpen = ref(false)
+
 // ---------- Guestbook ----------
 
 const GIFT_LABEL: Record<GuestGiftType, SiteMessageKey> = {
@@ -656,6 +689,7 @@ function onKeydown(event: KeyboardEvent) {
   shopItem.value = null
   note.value = null
   guestbookPanel.value = false
+  workOpen.value = false
 }
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))

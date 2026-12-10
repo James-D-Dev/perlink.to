@@ -18,6 +18,15 @@ export function safeWebUrl(url: string) {
   return /^https?:\/\//i.test(url) ? url : `https://${url.replace(/^[a-z]+:/i, '')}`
 }
 
+/** Where an "Open to work" contact goes: mail for an email address, else a web link */
+export function contactHref(contact: string | undefined) {
+  const value = contact?.trim()
+  if (!value) return ''
+  if (/^mailto:/i.test(value)) return value
+  if (/^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/.test(value)) return `mailto:${value}`
+  return safeWebUrl(value)
+}
+
 /** Map link for a contact block: its own link, or a Google Maps search for the address */
 export function contactMapHref(data: { mapUrl?: string; address?: string }) {
   if (data.mapUrl) return safeWebUrl(data.mapUrl)
@@ -69,6 +78,7 @@ export function emptyBlockData(name: BlockName): BioBlock['data'] {
     case 'letter': return { body: '', sealed: true, paper: 'cream' }
     case 'event': return { date: '' }
     case 'question': return { question: '', playful: true }
+    case 'open-to-work': return { role: '' }
     case 'products': return { layout: 'grid', items: [], ordering: true, askAddress: true, payment: 'both' }
     default: return {} as BioBlock['data']
   }

@@ -1,4 +1,4 @@
-import { BRANDING_FOR_ALL, CUSTOM_DOMAINS_LIVE, PLAN_LIMITS, type PlanId } from '#shared/plans'
+import { BRANDING_FOR_ALL, CUSTOM_DOMAINS_LIVE, MAX_ROOM_MODELS, PLAN_LIMITS, type PlanId } from '#shared/plans'
 
 // vue-i18n's t, which has several overloads
 type Translate = (...args: any[]) => string
@@ -28,6 +28,9 @@ export function planFeatures(plan: PlanId, t: Translate) {
   if (limits.protect) list.push(f('protect'))
   if (limits.orders) list.push(f('orders'))
   if (limits.cleanVideo) list.push(f('cleanVideo'))
+  // Your own .glb models in the room; "no limit" still stops at MAX_ROOM_MODELS
+  const models = Math.min(limits.models, MAX_ROOM_MODELS)
+  list.push(f('models', { n: models }, models))
   // Only what works today: domains are listed once they can be connected
   if (limits.customDomain && CUSTOM_DOMAINS_LIVE) list.push(f('customDomains', { n: limits.domains }, limits.domains))
   if (limits.removeBranding && !BRANDING_FOR_ALL) list.push(f('removeBranding'))

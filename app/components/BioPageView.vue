@@ -371,6 +371,15 @@
             :accent-style="solidButtonStyle"
             :heading-style="headingStyle"
           />
+          <!-- Looking for work -->
+          <BioOpenToWorkDisplay
+            v-if="block.name === 'open-to-work' && block.data?.role"
+            :id="blockDomId(block)"
+            :data="block.data"
+            :card-style="panelStyle"
+            :accent-style="solidButtonStyle"
+            :heading-style="headingStyle"
+          />
           <!-- A question with a yes -->
           <BioQuestionDisplay
             v-if="block.name === 'question' && block.data?.question"
@@ -769,6 +778,7 @@ function hasContent(block: BioBlock): boolean {
     case "letter": return !!d?.body;
     case "event": return !!d?.date;
     case "question": return !!d?.question;
+    case "open-to-work": return !!d?.role;
     default: return true;
   }
 }

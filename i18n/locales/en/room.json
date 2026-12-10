@@ -73,6 +73,25 @@
       "linkLabel": "Label, e.g. My Instagram",
       "duplicate": "Duplicate"
     },
+    "model": {
+      "title": "Your 3D model",
+      "upload": "Upload .glb",
+      "replace": "Upload another",
+      "hint": "A .glb file up to 15 MB; Draco and meshopt compression work. It turns slowly on the pedestal, and phones with little memory see a picture of it.",
+      "library": "Your models",
+      "count": "{used} of {limit} models",
+      "empty": "No model yet. Upload one, or pick one you uploaded before.",
+      "use": "Show {name}",
+      "delete": "Delete {name}",
+      "deleteTitle": "Delete this model?",
+      "deleteText": "“{name}” is removed from your account and from every room that shows it.",
+      "tooBig": "The file is larger than 15 MB. Try Draco compression when you export it from Blender.",
+      "notGlb": "Choose a .glb file (binary glTF).",
+      "unreadable": "This model could not be opened. Export it again as a single .glb with its textures included.",
+      "heavy": "This model has {n} triangles and may run slowly on phones. A version under 300,000 is smoother.",
+      "failed": "Model upload failed",
+      "deleted": "Model deleted"
+    },
     "camera": {
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
@@ -283,6 +302,7 @@
       "candle": "Candle",
       "wall-lamp": "Wall lamp",
       "string-lights": "String lights",
+      "model-pedestal": "Model pedestal",
       "plant": "Plant",
       "rug": "Rug",
       "rug-plain": "Plain rug",

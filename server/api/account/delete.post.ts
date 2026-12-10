@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { getDB } from '../../utils/db'
 
 // Permanently delete the signed-in account: profile, sites (with their form
-// requests), short links, feedback, analytics and uploaded images.
+// requests), short links, feedback, analytics, uploaded images and 3D models.
 // The user must type their email address to confirm (DELETE for accounts
 // without one, e.g. signed in with TikTok). A POST, not DELETE /api/account:
 // on Cloudflare a DELETE request with a body crashes the worker (error 1101).
@@ -35,7 +35,7 @@ export default defineEventHandler(async (event) => {
   await db.prepare('DELETE FROM profiles WHERE id = ?').bind(user.id).run()
   await db.prepare('DELETE FROM auth_accounts WHERE user_id = ?').bind(user.id).run()
 
-  // Uploaded images (best effort; the account is already gone)
+  // Uploaded images and room models (best effort; the account is already gone)
   const bucket = event.context.cloudflare?.env?.AVATARS_BUCKET as R2Bucket | undefined
   if (bucket) {
     for (const prefix of [`${user.id}/`, `rooms/${user.id}/`]) {

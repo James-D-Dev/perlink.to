@@ -73,6 +73,25 @@
       "linkLabel": "标签，例如：我的 Instagram",
       "duplicate": "复制"
     },
+    "model": {
+      "title": "你的 3D 模型",
+      "upload": "上传 .glb",
+      "replace": "上传其他模型",
+      "hint": ".glb 文件,最大 15 MB,支持 Draco 和 meshopt 压缩。模型会在展台上缓慢旋转;内存较小的手机会看到模型的图片。",
+      "library": "你的模型",
+      "count": "已用 {used}/{limit} 个模型",
+      "empty": "还没有模型。上传一个,或选择之前上传过的模型。",
+      "use": "展示 {name}",
+      "delete": "删除 {name}",
+      "deleteTitle": "删除这个模型?",
+      "deleteText": "“{name}”将从你的账户以及所有展示它的房间中移除。",
+      "tooBig": "文件超过 15 MB。从 Blender 导出时可以开启 Draco 压缩。",
+      "notGlb": "请选择 .glb 文件(二进制 glTF)。",
+      "unreadable": "无法打开这个模型。请重新导出为包含贴图的单个 .glb 文件。",
+      "heavy": "这个模型有 {n} 个三角面,在手机上可能会卡顿。30 万面以下会更流畅。",
+      "failed": "模型上传失败",
+      "deleted": "模型已删除"
+    },
     "camera": {
       "zoomIn": "放大",
       "zoomOut": "缩小",
@@ -283,6 +302,7 @@
       "candle": "蜡烛",
       "wall-lamp": "壁灯",
       "string-lights": "串灯",
+      "model-pedestal": "模型展台",
       "plant": "绿植",
       "rug": "地毯",
       "rug-plain": "素色地毯",

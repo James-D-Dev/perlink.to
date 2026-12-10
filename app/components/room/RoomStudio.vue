@@ -214,6 +214,50 @@
                   <input ref="photoInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" @change="onPhotoPicked">
                 </div>
 
+                <!-- Model pedestal: upload a .glb, or pick one uploaded before -->
+                <div v-if="selectedItem.customModel" class="space-y-2">
+                  <span class="flex items-center justify-between gap-2 text-xs font-medium text-muted">
+                    <span class="flex items-center gap-1.5">
+                      <UIcon name="i-lucide-box" class="size-3.5" />
+                      {{ t('room.model.title') }}
+                    </span>
+                    <span v-if="modelLibrary" class="tabular-nums">{{ t('room.model.count', { used: modelLibrary.used, limit: modelLibrary.limit }) }}</span>
+                  </span>
+                  <UButton size="sm" color="neutral" variant="soft" icon="i-lucide-upload" :loading="modelUploading" block @click="pickModel">
+                    {{ selectedObject.model ? t('room.model.replace') : t('room.model.upload') }}
+                  </UButton>
+                  <p class="text-xs text-muted">{{ t('room.model.hint') }}</p>
+                  <template v-if="modelLibrary">
+                    <p class="text-xs font-medium text-muted">{{ t('room.model.library') }}</p>
+                    <div v-if="modelLibrary.models.length" class="grid grid-cols-4 gap-1.5">
+                      <div v-for="item in modelLibrary.models" :key="item.id" class="group relative">
+                        <button
+                          type="button"
+                          class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg bg-elevated ring-1 transition"
+                          :class="selectedObject.model === item.url ? 'ring-2 ring-perlink-blue' : 'ring-white/10 hover:ring-white/30'"
+                          :title="item.name"
+                          :aria-label="t('room.model.use', { name: item.name })"
+                          :aria-pressed="selectedObject.model === item.url"
+                          @click="updateSelected({ model: item.url, modelThumb: item.thumb ?? undefined })"
+                        >
+                          <img v-if="item.thumb" :src="item.thumb" :alt="item.name" class="size-full object-contain">
+                          <UIcon v-else name="i-lucide-box" class="size-5 text-dimmed" />
+                        </button>
+                        <button
+                          type="button"
+                          class="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-default text-muted shadow ring-1 ring-white/10 transition hover:text-error focus:opacity-100 lg:opacity-0 lg:group-hover:opacity-100"
+                          :aria-label="t('room.model.delete', { name: item.name })"
+                          @click="deleteModel(item)"
+                        >
+                          <UIcon name="i-lucide-x" class="size-3" />
+                        </button>
+                      </div>
+                    </div>
+                    <p v-else class="text-xs text-muted">{{ t('room.model.empty') }}</p>
+                  </template>
+                  <input ref="modelInput" type="file" accept=".glb,model/gltf-binary" class="hidden" @change="onModelPicked">
+                </div>
+
                 <div v-if="!selectedItem.fromModel && !(selectedItem.photo && selectedObject.image)" class="space-y-2">
                   <div class="flex items-center justify-between">
                     <span class="text-xs font-medium text-muted">{{ t('room.detail.color') }}</span>
@@ -671,6 +715,7 @@ import { ROOM_STYLE_PRESETS } from '~/data/roomPresets'
 import { ROOM_MUSIC, MUSIC_BY_ID, ROOM_MUSIC_ENABLED } from '~/data/roomMusic'
 import { LANDS } from '~/utils/room/lands'
 import type { RoomSceneStats } from '~/utils/room/RoomScene'
+import { MAX_MODEL_BYTES, MAX_ROOM_MODELS, minPlanFor } from '#shared/plans'
 
 // Pinch zooms the camera, never the page
 usePreventPageZoom()
@@ -1130,6 +1175,95 @@ async function onPhotoPicked(event: Event) {
   } finally {
     photoUploading.value = false
   }
+}
+
+// ---------- Your own 3D models (model pedestals) ----------
+
+interface RoomModel { id: string; url: string; thumb: string | null; name: string; size: number }
+
+const modelInput = ref<HTMLInputElement | null>(null)
+const modelUploading = ref(false)
+/** The account's uploaded models and how many the plan keeps, once a pedestal is picked */
+const modelLibrary = ref<{ models: RoomModel[]; used: number; limit: number } | null>(null)
+const upgrade = useUpgradePrompt()
+const confirmDialog = useConfirm()
+
+watch(() => !!selectedItem.value?.customModel, async (pedestal) => {
+  if (!pedestal || modelLibrary.value) return
+  try {
+    modelLibrary.value = await $fetch('/api/room-models')
+  } catch {
+    // Uploading still works; the list fills in after it
+  }
+}, { immediate: true })
+
+/** A full plan asks for an upgrade before the file is picked, not after it uploads */
+function pickModel() {
+  const library = modelLibrary.value
+  if (library && library.used >= library.limit && library.limit < MAX_ROOM_MODELS) {
+    upgrade.open('models', minPlanFor('models', library.used + 1))
+    return
+  }
+  modelInput.value?.click()
+}
+
+function modelError(title: string, description?: string) {
+  toast.add({ title, description, color: 'error' })
+}
+
+async function onModelPicked(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  const targetId = selectedId.value
+  if (!file || !targetId) return
+  if (!/\.glb$/i.test(file.name)) return modelError(t('room.model.failed'), t('room.model.notGlb'))
+  if (file.size > MAX_MODEL_BYTES) return modelError(t('room.model.failed'), t('room.model.tooBig'))
+  modelUploading.value = true
+  try {
+    // Opened here first: a file three.js can't read is caught before it
+    // uploads, and its picture is drawn for weak phones
+    const { inspectModelFile } = await import('~/utils/room/customModels')
+    let inspected: Awaited<ReturnType<typeof inspectModelFile>>
+    try {
+      inspected = await inspectModelFile(file)
+    } catch {
+      return modelError(t('room.model.failed'), t('room.model.unreadable'))
+    }
+    if (inspected.triangles > 300_000) {
+      toast.add({ title: t('room.model.heavy', { n: inspected.triangles.toLocaleString() }), color: 'warning' })
+    }
+    const body = new FormData()
+    body.append('file', file)
+    if (inspected.thumb) body.append('thumb', new File([inspected.thumb], 'thumb', { type: inspected.thumb.type }))
+    const { model } = await $fetch<{ model: RoomModel }>('/api/upload/room-model', { method: 'POST', body })
+    if (modelLibrary.value) modelLibrary.value = { ...modelLibrary.value, models: [model, ...modelLibrary.value.models], used: modelLibrary.value.used + 1 }
+    // On the pedestal that was selected when the upload started
+    setObjects(room.value.objects.map(o => (o.id === targetId ? { ...o, model: model.url, modelThumb: model.thumb ?? undefined } : o)))
+    useAnalytics().track('room_model_uploaded', { size: file.size, triangles: inspected.triangles })
+  } catch (error) {
+    if (upgrade.fromError(error)) return
+    const message = (error as { data?: { statusMessage?: string } })?.data?.statusMessage || (error as Error).message
+    modelError(t('room.model.failed'), message)
+  } finally {
+    modelUploading.value = false
+  }
+}
+
+/** Gone from the account; pedestals in this room that showed it go back to empty */
+async function deleteModel(model: RoomModel) {
+  const ok = await confirmDialog({ title: t('room.model.deleteTitle'), description: t('room.model.deleteText', { name: model.name }), confirmLabel: t('common.delete'), color: 'error' })
+  if (!ok) return
+  try {
+    await $fetch(`/api/room-models/${model.id}`, { method: 'DELETE' })
+  } catch (error) {
+    return modelError(t('room.model.failed'), (error as Error).message)
+  }
+  if (modelLibrary.value) modelLibrary.value = { ...modelLibrary.value, models: modelLibrary.value.models.filter(m => m.id !== model.id), used: Math.max(0, modelLibrary.value.used - 1) }
+  if (room.value.objects.some(o => o.model === model.url)) {
+    setObjects(room.value.objects.map(o => (o.model === model.url ? { ...o, model: undefined, modelThumb: undefined } : o)))
+  }
+  toast.add({ title: t('room.model.deleted') })
 }
 
 function updateLink(patch: Partial<RoomObjectLink>) {

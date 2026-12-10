@@ -295,6 +295,10 @@
         "question": {
           "label": "質問",
           "description": "「バレンタインになってくれる？」「いいえ」ボタンは逃げていき、「はい」でハートが舞います。"
+        },
+        "openToWork": {
+          "label": "求職中",
+          "description": "希望職種、勤務地、勤務開始日、履歴書、連絡ボタン。3D ルームにも表示されます。"
         }
       },
       "searchPlaceholder": "リンクを貼り付けるか、ブロックを検索…",
@@ -533,6 +537,29 @@
       "idea2": "結婚してくれますか？",
       "idea3": "許してくれる？",
       "idea4": "今週の土曜日、一緒にディナーはどう？"
+    },
+    "openToWork": {
+      "title": "求職中",
+      "role": "希望職種",
+      "rolePlaceholder": "3D ジェネラリスト",
+      "location": "所在地",
+      "locationPlaceholder": "東京",
+      "workMode": "働き方",
+      "modes": {
+        "remote": "リモート",
+        "onsite": "出社",
+        "hybrid": "ハイブリッド"
+      },
+      "anyMode": "指定なし",
+      "availableFrom": "勤務開始可能日",
+      "availableHelp": "空欄または過去の日付にすると「すぐに勤務可能」と表示されます。",
+      "cvUrl": "履歴書のリンク",
+      "contact": "連絡先",
+      "contactPlaceholder": "you@email.com またはリンク",
+      "contactHelp": "メールアドレスなら訪問者のメールアプリが開き、リンク（LinkedIn、フォーム）なら新しいタブで開きます。",
+      "note": "メモ",
+      "notePlaceholder": "フリーランス・正社員どちらも可、転居可",
+      "roomNote": "3D ルームでは「求職中」ボタンが表示され、これらの情報を開けます。"
     }
   }
 }

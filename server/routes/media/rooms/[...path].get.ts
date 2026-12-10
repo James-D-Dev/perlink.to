@@ -1,8 +1,9 @@
-// Serves room photos from R2 on the site's own origin, so the 3D scene can
-// load them as textures without CORS. Only keys under rooms/ are exposed.
+// Serves room photos and the owners' .glb models from R2 on the site's own
+// origin, so the 3D scene can load them without CORS. Only keys under rooms/
+// are exposed.
 export default defineEventHandler(async (event) => {
   const path = getRouterParam(event, 'path') || ''
-  if (!/^[\w-]+\/[\w-]+\.(jpg|png|webp)$/.test(path)) {
+  if (!/^[\w-]+\/[\w-]+\.(jpg|png|webp|glb)$/.test(path)) {
     throw createError({ statusCode: 404, statusMessage: 'Not found' })
   }
 

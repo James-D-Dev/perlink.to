@@ -44,15 +44,15 @@ export async function getAccountPlan(event: H3Event, userId: string): Promise<Ac
  * Stops a request the plan doesn't cover, with a 402 the app turns into an
  * upgrade prompt ({ code: 'PLAN_REQUIRED', feature, plan: cheapest plan that has it })
  */
-export function planRequired(feature: PlanFeature, sites = 0): never {
+export function planRequired(feature: PlanFeature, count = 0): never {
   throw createError({
     statusCode: 402,
     statusMessage: 'Upgrade required',
-    data: { code: 'PLAN_REQUIRED', feature, plan: minPlanFor(feature, sites) },
+    data: { code: 'PLAN_REQUIRED', feature, plan: minPlanFor(feature, count) },
   })
 }
 
-export async function requirePlanFeature(event: H3Event, userId: string, feature: Exclude<PlanFeature, 'sites'>) {
+export async function requirePlanFeature(event: H3Event, userId: string, feature: Exclude<PlanFeature, 'sites' | 'models'>) {
   const { plan } = await getAccountPlan(event, userId)
   if (!PLAN_LIMITS[plan][feature]) planRequired(feature)
   return plan

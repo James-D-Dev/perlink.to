@@ -34,15 +34,17 @@ export interface PlanLimits {
   cleanVideo: boolean
   /** Which guests opened their invitation link, and a message when they do */
   guestTracking: boolean
+  /** Your own .glb models for the 3D room, per account (Infinity: up to MAX_ROOM_MODELS) */
+  models: number
 }
 
 export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
-  free: { sites: 1, customDomain: false, domains: 0, proThemes: false, removeBranding: false, analyticsDays: 30, posts: 15, tracking: false, protect: false, orders: false, cleanVideo: false, guestTracking: false },
-  starter: { sites: 3, customDomain: false, domains: 0, proThemes: true, removeBranding: false, analyticsDays: 90, posts: 100, tracking: true, protect: true, orders: true, cleanVideo: true, guestTracking: true },
-  plus: { sites: 10, customDomain: true, domains: 3, proThemes: true, removeBranding: true, analyticsDays: 365, posts: Infinity, tracking: true, protect: true, orders: true, cleanVideo: true, guestTracking: true },
+  free: { sites: 1, customDomain: false, domains: 0, proThemes: false, removeBranding: false, analyticsDays: 30, posts: 15, tracking: false, protect: false, orders: false, cleanVideo: false, guestTracking: false, models: 1 },
+  starter: { sites: 3, customDomain: false, domains: 0, proThemes: true, removeBranding: false, analyticsDays: 90, posts: 100, tracking: true, protect: true, orders: true, cleanVideo: true, guestTracking: true, models: 5 },
+  plus: { sites: 10, customDomain: true, domains: 3, proThemes: true, removeBranding: true, analyticsDays: 365, posts: Infinity, tracking: true, protect: true, orders: true, cleanVideo: true, guestTracking: true, models: Infinity },
   // Max: room for agencies and chains, every 3D room pack and priority
   // support (planFeatures)
-  max: { sites: 50, customDomain: true, domains: 20, proThemes: true, removeBranding: true, analyticsDays: 1095, posts: Infinity, tracking: true, protect: true, orders: true, cleanVideo: true, guestTracking: true },
+  max: { sites: 50, customDomain: true, domains: 20, proThemes: true, removeBranding: true, analyticsDays: 1095, posts: Infinity, tracking: true, protect: true, orders: true, cleanVideo: true, guestTracking: true, models: Infinity },
 }
 
 /**
@@ -128,15 +130,20 @@ export const PRO_THEME_IDS = new Set([
   'latte', 'sunset-mesh', 'meadow', 'cotton-candy', 'cyber', 'lixi', 'party',
 ])
 
-export type PlanFeature = 'sites' | 'customDomain' | 'proThemes' | 'removeBranding' | 'tracking' | 'protect' | 'orders' | 'cleanVideo' | 'guestTracking'
+export type PlanFeature = 'sites' | 'customDomain' | 'proThemes' | 'removeBranding' | 'tracking' | 'protect' | 'orders' | 'cleanVideo' | 'guestTracking' | 'models'
+
+/** Plans with no model limit still stop here, so one account can't fill the bucket */
+export const MAX_ROOM_MODELS = 50
+/** Largest .glb a room takes */
+export const MAX_MODEL_BYTES = 15 * 1024 * 1024
 
 export function isPlanId(value: unknown): value is PlanId {
   return typeof value === 'string' && (PLAN_ORDER as string[]).includes(value)
 }
 
-/** The cheapest plan that has a feature (or room for this many sites) */
-export function minPlanFor(feature: PlanFeature, sites = 0): PlanId {
-  return PLAN_ORDER.find(id => feature === 'sites' ? PLAN_LIMITS[id].sites >= sites : PLAN_LIMITS[id][feature]) ?? 'plus'
+/** The cheapest plan that has a feature (or room for this many sites or models) */
+export function minPlanFor(feature: PlanFeature, count = 0): PlanId {
+  return PLAN_ORDER.find(id => feature === 'sites' || feature === 'models' ? PLAN_LIMITS[id][feature] >= count : PLAN_LIMITS[id][feature]) ?? 'plus'
 }
 
 /** The plan that counts right now: a paid plan past its end date is free again */

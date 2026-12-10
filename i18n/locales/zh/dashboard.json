@@ -962,7 +962,8 @@
         "orders": "订单跟踪（新订单、已确认、已发货）",
         "cleanVideo": "无水印 3D 房间视频",
         "everythingPlus": "包含 Plus 的全部功能",
-        "allPacks": "包含全部 3D 房间包"
+        "allPacks": "包含全部 3D 房间包",
+        "models": "{n} 个自己的 3D 模型"
       },
       "monthly": "按月",
       "annual": "按年",
@@ -1095,6 +1096,10 @@
         "analytics": {
           "title": "{plan} 包含一年的数据分析",
           "text": "回顾整整一年：访问量、访客来源，以及大家点了什么。"
+        },
+        "models": {
+          "title": "你的 3D 模型数量已用完",
+          "text": "升级到 {plan} 可以上传更多自己的模型,还有 Pro 主题等功能。也可以删除不再展示的模型。"
         }
       },
       "history": "付款记录",

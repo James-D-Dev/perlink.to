@@ -295,6 +295,10 @@
         "question": {
           "label": "Câu hỏi",
           "description": "“Làm người yêu anh nhé?” Nút Không chạy trốn, nút Có làm tim bay."
+        },
+        "openToWork": {
+          "label": "Đang tìm việc",
+          "description": "Vị trí bạn muốn, nơi ở, ngày bắt đầu, CV và nút liên hệ. Hiện cả trong phòng 3D."
         }
       },
       "searchPlaceholder": "Dán link hoặc tìm khối…",
@@ -533,6 +537,29 @@
       "idea2": "Lấy anh nhé?",
       "idea3": "Tha thứ cho anh nhé?",
       "idea4": "Thứ Bảy này đi ăn tối với anh nhé?"
+    },
+    "openToWork": {
+      "title": "Đang tìm việc",
+      "role": "Vị trí",
+      "rolePlaceholder": "3D generalist",
+      "location": "Nơi ở",
+      "locationPlaceholder": "TP. Hồ Chí Minh",
+      "workMode": "Hình thức làm việc",
+      "modes": {
+        "remote": "Làm từ xa",
+        "onsite": "Tại văn phòng",
+        "hybrid": "Kết hợp"
+      },
+      "anyMode": "Không ghi",
+      "availableFrom": "Sẵn sàng từ ngày",
+      "availableHelp": "Để trống, hoặc chọn ngày đã qua, sẽ hiện “Sẵn sàng ngay”.",
+      "cvUrl": "Link CV",
+      "contact": "Liên hệ",
+      "contactPlaceholder": "ban@email.com hoặc một đường link",
+      "contactHelp": "Email sẽ mở ứng dụng mail của khách; đường link (LinkedIn, form) mở trong tab mới.",
+      "note": "Ghi chú",
+      "notePlaceholder": "Nhận freelance hoặc toàn thời gian, sẵn sàng chuyển nơi ở",
+      "roomNote": "Trong phòng 3D, khách sẽ thấy nút “Đang tìm việc” mở các thông tin này."
     }
   }
 }

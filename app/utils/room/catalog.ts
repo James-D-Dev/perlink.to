@@ -57,6 +57,12 @@ export interface CatalogItem {
   customText?: { default: string; max: number }
   /** Clicking it in the room opens the site's blog */
   opensBlog?: boolean
+  /**
+   * Shows the owner's uploaded .glb model (./customModels), fitted so its
+   * largest side is `size` metres, standing at height `top`, turning slowly.
+   * Parts tagged `placeholder` hide once the model is in.
+   */
+  customModel?: { top: number; size: number }
   /** Premium: comes in this pack (shared/roomPacks), bought once or with Max */
   pack?: string
   /** Clicking it in the room plays this track (from the room music library), e.g. the grand piano */
@@ -588,6 +594,30 @@ export const ROOM_CATALOG: CatalogItem[] = [
   },
 
   // Decor
+  {
+    // A gallery plinth for the owner's own 3D model (a sculpt, a character, a
+    // product); until one is picked, a faceted gem stands in for it
+    type: 'model-pedestal',
+    name: 'Model pedestal',
+    icon: 'i-lucide-box',
+    category: 'decor',
+    defaultColor: '#f4f1ec',
+    customModel: { top: 0.86, size: 0.62 },
+    build: (color) => {
+      const ink = mat('#26262b', { roughness: 0.6 })
+      const oak = mat('#b8875a', { roughness: 0.55 })
+      const gem = mat('#8fb3ff', { roughness: 0.25, metalness: 0.1, flatShading: true })
+      const stand = mesh(new THREE.IcosahedronGeometry(0.16, 0), gem, 0, 0.86 + 0.16, 0)
+      stand.userData.placeholder = true
+      return group(
+        rbox(0.44, 0.05, 0.44, 0.01, ink, 0, 0),
+        rbox(0.5, 0.76, 0.5, 0.025, mat(color, { roughness: 0.6 }), 0, 0.045),
+        box(0.482, 0.006, 0.482, ink, 0, 0.8),
+        rbox(0.54, 0.05, 0.54, 0.012, oak, 0, 0.81),
+        stand,
+      )
+    },
+  },
   {
     type: 'plant',
     name: 'Plant',

@@ -962,7 +962,8 @@
         "orders": "Theo dõi đơn hàng (mới, đã xác nhận, đang giao)",
         "cleanVideo": "Video phòng 3D không watermark",
         "everythingPlus": "Mọi thứ của gói Plus",
-        "allPacks": "Có sẵn mọi gói món 3D cao cấp"
+        "allPacks": "Có sẵn mọi gói món 3D cao cấp",
+        "models": "{n} mô hình 3D của riêng bạn"
       },
       "monthly": "Theo tháng",
       "annual": "Theo năm",
@@ -1095,6 +1096,10 @@
         "analytics": {
           "title": "Thống kê cả năm có từ gói {plan}",
           "text": "Xem lại cả năm: lượt xem, khách đến từ đâu và họ bấm vào gì."
+        },
+        "models": {
+          "title": "Bạn đã dùng hết lượt mô hình 3D",
+          "text": "Gói {plan} cho tải lên thêm mô hình của riêng bạn, cùng theme Pro và nhiều thứ khác. Hoặc xoá một mô hình bạn không còn trưng bày."
         }
       },
       "history": "Lịch sử thanh toán",
