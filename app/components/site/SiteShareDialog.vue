@@ -13,7 +13,7 @@
       title: 'text-base font-semibold text-neutral-900',
       body: 'px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-4',
     }"
-    :close="{ color: 'neutral', variant: 'ghost', class: 'text-neutral-500 hover:bg-black/5', 'aria-label': siteT(lang, 'fromSiteClose') }"
+    :close="{ color: 'neutral', variant: 'ghost', class: 'text-neutral-500 hover:bg-black/5' }"
   >
     <template #body>
       <div class="grid grid-cols-4 gap-x-1 gap-y-3">
