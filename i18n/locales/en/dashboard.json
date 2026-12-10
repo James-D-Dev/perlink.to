@@ -721,6 +721,10 @@
       "skincare-shop": {
         "name": "Skincare brand",
         "description": "A soft, glowing pastel page for a skincare brand: products and bundles, a morning routine, reviews and a free skin consult."
+      },
+      "commission-sheet": {
+        "name": "Commission sheet",
+        "description": "For illustrators and VTuber artists: open or closed with slots left, a price list, recent work, terms and a request form."
       }
     },
     "categories": {
@@ -1549,6 +1553,13 @@
       "title": "People are visiting: {n} view so far | People are visiting: {n} views so far",
       "text": "Make it yours: put it on your own domain, use a Pro theme and see a full year of visits.",
       "dismiss": "Close"
+    },
+    "commission": {
+      "title": "Commission status",
+      "lead": "Saved straight to your live page, no publishing needed.",
+      "save": "Save",
+      "saved": "Updated on your page",
+      "failed": "Couldn’t update"
     }
   }
 }

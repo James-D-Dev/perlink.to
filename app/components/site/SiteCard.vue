@@ -64,12 +64,33 @@
         </UDropdownMenu>
       </div>
     </div>
+
+    <!-- An artist's commissions, open or closed, switched right here -->
+    <button
+      v-if="commission"
+      type="button"
+      class="relative z-20 mx-3 mb-3 -mt-1 flex items-center gap-2 rounded-xl bg-sand px-3 py-2 text-left text-xs font-medium text-ink ring-1 ring-line transition hover:bg-line sm:mx-4 sm:mb-4"
+      @click="commissionOpen = true"
+    >
+      <span class="size-2 shrink-0 rounded-full" :class="commission.status === 'open' ? 'bg-emerald-500' : commission.status === 'waitlist' ? 'bg-amber-500' : 'bg-ink-faint'" />
+      <span class="min-w-0 flex-1 truncate">
+        {{ t(`blocks.commission.${commission.status ?? 'open'}`) }}<template v-if="commissionSlotCount.total"> · {{ commissionSlotCount.free }}/{{ commissionSlotCount.total }}</template>
+      </span>
+      <UIcon name="i-lucide-sliders-horizontal" class="size-3.5 shrink-0 text-ink-muted" />
+    </button>
+    <SiteCommissionSheet
+      v-if="commission"
+      v-model:open="commissionOpen"
+      :username="site.username"
+      :data="commission"
+      @saved="savedCommission = $event"
+    />
   </article>
 </template>
 
 <script setup lang="ts">
 import { useElementSize, useIntersectionObserver } from '@vueuse/core'
-import type { BioData } from '~/types/bio'
+import type { BioBlock, BioData, CommissionBlock } from '~/types/bio'
 import { queueSnapshot, snapshotPage } from '~/composables/useSiteSnapshot'
 
 const props = defineProps<{
@@ -129,6 +150,16 @@ watch(onScreen, async (visible) => {
 })
 
 const editTo = computed(() => `/dashboard/site/${props.site.username}`)
+
+// The site's commission status block, if it has one (with what was just saved)
+const commissionOpen = ref(false)
+const savedCommission = ref<CommissionBlock['data'] | null>(null)
+const commission = computed<CommissionBlock['data'] | null>(() => {
+  if (savedCommission.value) return savedCommission.value
+  const block = (props.site.blocks as BioBlock[] | undefined)?.find(b => b.name === 'commission' && !b.hidden)
+  return block?.name === 'commission' ? block.data : null
+})
+const commissionSlotCount = computed(() => commissionSlots(commission.value ?? {}))
 
 const bioData = computed<BioData>(() => ({
   title: props.site.title || '',

@@ -106,6 +106,8 @@ const MONO_ICONS: Record<string, string> = {
   tiktokshop: 'i-simple-icons-tiktok',
   grabfood: 'i-simple-icons-grab',
   shopeefood: 'i-lucide-utensils',
+  kakaotalk: 'i-ri-kakao-talk-fill',
+  vgen: 'i-thesvg-vgen',
 }
 
 function getSocialIcon(provider: string): string {

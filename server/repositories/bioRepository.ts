@@ -57,7 +57,7 @@ export interface LinkAnalytics {
 }
 
 /** Visitor actions that are counted (see /api/bio/[username]/count) */
-export const VISITOR_ACTIONS = ['call', 'map', 'zalo', 'whatsapp', 'telegram', 'book', 'email', 'form'] as const
+export const VISITOR_ACTIONS = ['call', 'map', 'zalo', 'whatsapp', 'telegram', 'line', 'kakaotalk', 'messenger', 'book', 'email', 'form'] as const
 
 export interface BioPage {
   id: string

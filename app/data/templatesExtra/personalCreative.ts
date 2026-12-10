@@ -24,6 +24,12 @@ function priced(sections: { name: string; items: [string, string, string?, strin
   }))
 }
 
+/** A dollar price and its đồng, kept to the template being built (never shared) */
+function dollars(usd: string, dong: string) {
+  noteCopy(usd, dong)
+  return usd
+}
+
 /** The questions every owner answers again and again, as one card */
 const faq = (title: string, content: string) => ({ name: 'text' as const, data: { title, content, align: 'left' as const, style: 'card' as const } })
 
@@ -292,6 +298,51 @@ export const PERSONAL_CREATIVE_TEMPLATES: PageTemplate[] = [
   },
 
   // ─── Creative ───────────────────────────────────────────────────────────
+  {
+    // The page an illustrator or VTuber artist links from their bio when
+    // commissions open: status and slots first, then prices, work, terms
+    // and the request form (requests land in the inbox, with CSV export)
+    id: 'commission-sheet',
+    name: 'Commission sheet',
+    category: 'creative',
+    description: 'For illustrators and VTuber artists: open or closed with slots left, a price list, recent work, terms and a request form.',
+    icon: 'i-lucide-palette',
+    preview: { bg: '#FFF6EC', accent: '#FF6F91' },
+    build: () => ({
+      title: s('Mochi Draws ✦', 'Mochi Vẽ ✦'),
+      bio: s('Illustrator · cute characters, chibis and VTuber art. Commissions through the form below ✿', 'Họa sĩ · nhân vật dễ thương, chibi và tranh VTuber. Đặt vẽ qua form bên dưới ✿'),
+      avatarUrl: photo('creator-avatar'),
+      themeConfig: {
+        ...look({
+          bg: '#FFF6EC', text: '#3B2A3F', accent: '#FF6F91', onAccent: '#FFFFFF', surface: '#FFFFFF', border: '#F3D9C9', radius: 22, shadow: 'md',
+          nameFont: 'Pacifico, cursive', nameWeight: '400', nameSize: '2.2rem', headingFont: 'Quicksand, sans-serif', bodyFont: 'Quicksand, sans-serif',
+          header: 'banner-circle', banner: photo('creator-cover'), link: 'centered', social: 'soft', gap: 'relaxed',
+        }),
+        background: { type: 'solid', color: '#FFF6EC', pattern: { id: 'dots', color: '#FF6F91' } },
+        music: { trackId: 'cozy-love-lofi' },
+      },
+      blocks: withIndex([
+        { name: 'commission', data: { title: s('Commissions', 'Nhận commission'), status: 'open', slots: 5, free: 3, note: s('Slots go in order of payment. Next round opens in March.', 'Slot tính theo thứ tự thanh toán. Đợt sau mở vào tháng 3.') } },
+        { name: 'image-album', data: { title: s('Recent commissions', 'Tranh vẽ gần đây'), images: album('creator-art-1', 'creator-art-2', 'creator-art-3', 'creator-art-4'), layout: 'grid' } },
+        { name: 'menu', data: { title: s('Price list', 'Bảng giá'), currency: '$', layout: 'cards', sections: menu([
+          { name: s('Illustration', 'Tranh minh họa'), items: [
+            [s('Headshot', 'Chân dung (headshot)'), dollars('25', '250,000'), s('Shoulders up, flat colour background', 'Từ vai trở lên, nền một màu')],
+            [s('Half body', 'Nửa người'), dollars('45', '450,000'), s('Waist up, simple background', 'Từ eo trở lên, nền đơn giản'), s('Most chosen', 'Được chọn nhiều')],
+            [s('Full body', 'Toàn thân'), dollars('70', '700,000'), s('Full character, simple background', 'Cả nhân vật, nền đơn giản')],
+            [s('VTuber model art (front view)', 'Tranh model VTuber (mặt trước)'), dollars('180', '1,800,000'), s('Layered PSD ready for rigging', 'File PSD tách lớp, sẵn sàng để rig')],
+          ] },
+          { name: s('Extras', 'Thêm'), items: [
+            [s('Extra character', 'Thêm một nhân vật'), dollars('20', '200,000'), s('Per character, same pose size', 'Mỗi nhân vật, cùng khổ')],
+            [s('Detailed background', 'Nền chi tiết'), dollars('30', '300,000')],
+          ] },
+        ]) } },
+        faq(s('Terms of service', 'Điều khoản'), s('✓ I draw: OCs, fan art, chibis, pets, light mecha\n✗ I don’t draw: NSFW, gore, hate, heavy realism\n💳 Full payment before I start (half up front for orders over $100)\n✏️ Sketch sent for your approval, 2 free changes at that stage\n🕐 Finished in 2–4 weeks from payment\n↩️ Full refund before the sketch, half after\n© Personal use only; commercial use by agreement', '✓ Mình vẽ: OC, fan art, chibi, thú cưng, mecha nhẹ\n✗ Mình không vẽ: NSFW, máu me, nội dung thù ghét, hiện thực nặng\n💳 Thanh toán đủ trước khi vẽ (đơn trên 1.000.000 ₫ cọc một nửa)\n✏️ Gửi bản phác để bạn duyệt, sửa miễn phí 2 lần ở bước này\n🕐 Xong trong 2–4 tuần kể từ khi thanh toán\n↩️ Hoàn đủ tiền trước bản phác, hoàn một nửa sau đó\n© Chỉ dùng cá nhân; dùng thương mại cần thỏa thuận')),
+        { name: 'form', data: { title: s('Request a commission', 'Đặt commission'), description: s('Pick a package and tell me about your character. References help a lot. I reply within 3 days.', 'Chọn gói và kể mình nghe về nhân vật của bạn. Có ảnh tham khảo thì càng tốt. Mình trả lời trong 3 ngày.'), kind: 'contact', fields: { phone: false, email: true, date: false, time: false, guests: false, message: true, service: true }, serviceLabel: s('Package', 'Gói'), submitLabel: s('Send request', 'Gửi yêu cầu') } },
+        { name: 'social', data: { links: social('kofi', 'vgen', 'paypal', 'twitter', 'instagram') } },
+      ] as Blocks),
+      room: studioRoom('#fff6ec', '#e8c9a8', '#ff6f91', s('Request a commission', 'Đặt commission')),
+    }),
+  },
   {
     id: 'photographer',
     name: 'Photographer',

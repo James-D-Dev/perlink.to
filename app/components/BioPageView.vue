@@ -411,6 +411,16 @@
             :accent-style="solidButtonStyle"
             :heading-style="headingStyle"
           />
+          <!-- Commissions open or closed, and the slots left -->
+          <BioCommissionDisplay
+            v-if="block.name === 'commission' && block.data?.status"
+            :id="blockDomId(block)"
+            :data="block.data"
+            :form-href="formHref"
+            :card-style="panelStyle"
+            :accent-style="solidButtonStyle"
+            :heading-style="headingStyle"
+          />
           <!-- Menu Block -->
           <BioMenuDisplay
             v-if="block.name === 'menu' && block.data?.sections?.length"
@@ -567,7 +577,6 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref, watch, onMounted, onBeforeUnmount } from "vue";
 import type { BioData, BioLink, SocialLink, ThemeConfig, BioBlock, BlockSide } from "~/types/bio";
-import { SOCIAL_PROVIDERS } from "~/types/bio";
 import { useBioTheme } from "~/composables/useBioTheme";
 import { getEffectBgClass } from "~/utils/effectUtils";
 import { googleFontsUrlFor } from "~/composables/useGoogleFonts";
@@ -800,6 +809,7 @@ function hasContent(block: BioBlock): boolean {
     case "open-to-work": return !!d?.role;
     case "press": return !!d?.items?.some((i: any) => i.name || i.logoUrl);
     case "book-call": return !!schedulingLink(d?.url);
+    case "commission": return !!d?.status;
     default: return true;
   }
 }
@@ -825,6 +835,12 @@ const solidButtonStyle = computed(() => {
   return { borderRadius: radius, backgroundColor: t.colors.primary, color: t.button.textColor || "#ffffff", border: "none" };
 });
 
+// The page's form, where the commission block's button leads
+const formHref = computed(() => {
+  const form = sortedBlocks.value.find((b) => b.name === "form");
+  return form ? `#${blockDomId(form)}` : "";
+});
+
 // Sticky Call / Directions / chat buttons, switched on in the contact block
 const quickActions = computed(() => {
   // Not on the small pictures of a page (site cards, template thumbnails)
@@ -844,12 +860,14 @@ const quickActions = computed(() => {
     { provider: "zalo", label: "Zalo", icon: "i-lucide-message-circle" },
     { provider: "whatsapp", label: "WhatsApp", icon: "i-simple-icons-whatsapp" },
     { provider: "telegram", label: "Telegram", icon: "i-simple-icons-telegram" },
+    { provider: "line", label: "LINE", icon: "i-simple-icons-line" },
+    { provider: "kakaotalk", label: "KakaoTalk", icon: "i-ri-kakao-talk-fill" },
+    { provider: "messenger", label: "Messenger", icon: "i-simple-icons-messenger" },
   ];
   for (const chat of chats) {
     const social = socials.find((s) => s.provider === chat.provider && s.url?.trim());
     if (!social) continue;
-    const prefix = SOCIAL_PROVIDERS.find((p) => p.key === chat.provider)?.prefix;
-    const href = prefix && !/^https?:/i.test(social.url) ? prefix + social.url : safeWebUrl(social.url);
+    const href = socialHref(social);
     actions.push({ key: chat.provider, label: chat.label, icon: chat.icon, href, external: true });
   }
   if (data.bookingUrl) {

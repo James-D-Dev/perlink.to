@@ -38,7 +38,12 @@ const LOOKS: Record<string, { icon: string; background: string; glyph?: string }
   reddit: { icon: 'i-simple-icons-reddit', background: '#FF4500' },
   zalo: { icon: 'i-simple-icons-zalo', background: '#0068FF' },
   messenger: { icon: 'i-simple-icons-messenger', background: 'linear-gradient(135deg, #00B2FF 0%, #006AFF 50%, #A033FF 100%)' },
+  line: { icon: 'i-simple-icons-line', background: '#06C755' },
+  kakaotalk: { icon: 'i-ri-kakao-talk-fill', background: '#FFCD00', glyph: '#3C1E1E' },
   behance: { icon: 'i-simple-icons-behance', background: '#1769FF' },
+  kofi: { icon: 'i-simple-icons-kofi', background: '#FF5E5B' },
+  paypal: { icon: 'i-simple-icons-paypal', background: '#003087' },
+  vgen: { icon: 'i-thesvg-vgen', background: '#111111', glyph: '#B8FF26' },
   // Stores, food delivery and maps
   shopee: { icon: 'i-simple-icons-shopee', background: '#EE4D2D' },
   lazada: { icon: 'i-lucide-shopping-bag', background: 'linear-gradient(135deg, #FFA800 0%, #F53D6B 55%, #6F3CF6 100%)' },

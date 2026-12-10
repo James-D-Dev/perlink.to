@@ -207,6 +207,13 @@ const SOCIAL_HOSTS: Record<string, string> = {
   'youtube.com': 'youtube',
   'pinterest.com': 'pinterest',
   'spotify.com': 'spotify',
+  'line.me': 'line',
+  'lin.ee': 'line',
+  'pf.kakao.com': 'kakaotalk',
+  'kakao.com': 'kakaotalk',
+  'ko-fi.com': 'kofi',
+  'paypal.me': 'paypal',
+  'vgen.co': 'vgen',
 }
 
 const pasted = computed<{ block: string; seed: BlockSeed; url: string; label: string; icon: string } | null>(() => {

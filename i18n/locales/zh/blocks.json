@@ -307,6 +307,10 @@
         "bookCall": {
           "label": "预约通话",
           "description": "一个按钮，打开你的 Cal.com、Calendly 或其他预约页面。"
+      },
+        "commission": {
+          "label": "约稿状态",
+          "description": "开放、候补或关闭，剩余名额（5 个剩 3 个）和备注。用手机就能切换。"
         }
       },
       "searchPlaceholder": "粘贴链接或搜索区块…",
@@ -602,6 +606,24 @@
       "inline": "在页面上显示日历",
       "inlineHint": "访客无需离开你的页面即可选择时间。",
       "inlineOnly": "适用于 Cal.com 和 Calendly 链接。其他链接会在新标签页打开。"
+  },
+    "commission": {
+      "title": "约稿状态",
+      "status": "状态",
+      "open": "开放中",
+      "waitlist": "候补",
+      "closed": "已关闭",
+      "free": "剩余名额",
+      "slots": "本轮名额",
+      "less": "减一个",
+      "more": "加一个",
+      "slotsHint": "访客看到每个名额一个圆点，已约的是实心。名额用完时显示为候补。",
+      "noSlotsHint": "不计名额：访客只看到开放、候补或关闭。",
+      "note": "备注",
+      "notePlaceholder": "下一轮 3 月开放 · 候补 4 人",
+      "heading": "标题",
+      "headingPlaceholder": "约稿",
+      "quickHint": "不想打开编辑器时，在控制台里点这个网站卡片上的约稿状态即可修改，页面立刻更新。页面上的按钮会跳到你的表单。"
     }
   }
 }

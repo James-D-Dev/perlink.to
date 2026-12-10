@@ -38,7 +38,12 @@ export type SocialProvider =
   | "reddit"
   | "zalo"
   | "messenger"
+  | "line"
+  | "kakaotalk"
   | "behance"
+  | "kofi"
+  | "paypal"
+  | "vgen"
   | "shopee"
   | "lazada"
   | "tiktokshop"
@@ -309,7 +314,8 @@ export type BlockName =
   | 'question'
   | 'open-to-work'
   | 'press'
-  | 'book-call';
+  | 'book-call'
+  | 'commission';
 
 export interface BaseBlock {
   /** Unique per page, so a page can hold several blocks of one type. Older pages get one on load */
@@ -616,6 +622,25 @@ export interface OpenToWorkBlock extends BaseBlock {
   };
 }
 
+export type CommissionStatus = 'open' | 'waitlist' | 'closed';
+
+// Whether an artist takes commissions right now: open, a waitlist or closed,
+// with the slots left this round (e.g. 3 of 5). The owner flips it from the
+// dashboard's site card on a phone (SiteCommissionSheet), live at once
+export interface CommissionBlock extends BaseBlock {
+  name: 'commission';
+  data: {
+    title?: string;
+    status: CommissionStatus;
+    /** Slots this round; 0 or unset: not counted */
+    slots?: number;
+    /** Of those, still free */
+    free?: number;
+    /** e.g. "Next opening: March" or "4 people in the queue" */
+    note?: string;
+  };
+}
+
 // "As featured in": the press, podcasts and companies that wrote about the
 // owner, each a logo (or the name, without one) linking to the story
 export interface PressItem {
@@ -743,7 +768,8 @@ export type BioBlock =
   | QuestionBlock
   | OpenToWorkBlock
   | PressBlock
-  | BookCallBlock;
+  | BookCallBlock
+  | CommissionBlock;
 
 export const DEFAULT_OPENING_DAYS: OpeningDay[] = [1, 2, 3, 4, 5, 6, 0].map(day => ({
   day,
@@ -984,6 +1010,22 @@ export const SOCIAL_PROVIDERS: SocialProviderInfo[] = [
     placeholder: "username",
     prefix: "https://m.me/",
   },
+  // LINE and KakaoTalk IDs become links that open the chat in the app
+  // (utils/socialHref.ts)
+  {
+    key: "line",
+    label: "LINE",
+    icon: "i-thesvg-color-line",
+    color: "#06C755",
+    placeholder: "@lineid",
+  },
+  {
+    key: "kakaotalk",
+    label: "KakaoTalk",
+    icon: "i-thesvg-color-kakaotalk",
+    color: "#FFCD00",
+    placeholder: "https://pf.kakao.com/_channel",
+  },
   {
     key: "behance",
     label: "Behance",
@@ -991,6 +1033,31 @@ export const SOCIAL_PROVIDERS: SocialProviderInfo[] = [
     color: "#1769FF",
     placeholder: "username",
     prefix: "https://www.behance.net/",
+  },
+  // Where artists take tips and commissions
+  {
+    key: "kofi",
+    label: "Ko-fi",
+    icon: "i-thesvg-color-ko-fi",
+    color: "#FF5E5B",
+    placeholder: "username",
+    prefix: "https://ko-fi.com/",
+  },
+  {
+    key: "paypal",
+    label: "PayPal",
+    icon: "i-logos-paypal",
+    color: "#003087",
+    placeholder: "username",
+    prefix: "https://paypal.me/",
+  },
+  {
+    key: "vgen",
+    label: "VGen",
+    icon: "i-thesvg-vgen",
+    color: "#B8FF26",
+    placeholder: "username",
+    prefix: "https://vgen.co/",
   },
   // Where people buy, order food or find the place: shown as buttons
   {
