@@ -1600,7 +1600,8 @@
       "unlockedText": "Press Publish again to put your site live.",
       "done": "Got it",
       "noPayment": "Payments aren’t available right now. Please try again later.",
-      "badge": "{price} · one-time"
+      "badge": "{price} · one-time",
+      "orPlan": "Or a paid plan: every template included"
     }
   }
 }

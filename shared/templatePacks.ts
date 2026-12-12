@@ -4,8 +4,9 @@
  * them is free for everyone; publishing a site made from one needs its pack.
  *
  * Only accounts created from TEMPLATE_PACKS_SINCE are asked: everyone who
- * signed up before keeps every template free. Max includes every pack
- * (like the 3D room packs). The Wedding and Birthday passes are separate.
+ * signed up before keeps every template free. Every paid plan (Starter,
+ * Plus, Max, and so the Wedding and Birthday passes while they last)
+ * includes every pack.
  */
 export type TemplatePackId = 'wedding' | 'birthday' | 'love' | 'tet' | 'events'
 

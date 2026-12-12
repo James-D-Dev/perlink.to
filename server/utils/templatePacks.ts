@@ -1,13 +1,12 @@
 import type { H3Event } from 'h3'
 import { getDB } from './db'
 import { getAccountPlan } from './plan'
-import { PLANS_WITH_ALL_PACKS } from '#shared/roomPacks'
 import { TEMPLATE_PACK_IDS, TEMPLATE_PACKS_SINCE, templatePackOf, type TemplatePackId } from '#shared/templatePacks'
 
 export interface TemplatePackAccess {
   /** Signed up before template packs: every template stays free */
   earlyAccount: boolean
-  /** On Max: every pack */
+  /** On any paid plan (Starter, Plus, Max): every pack */
   all: boolean
   packs: Set<TemplatePackId>
 }
@@ -19,7 +18,7 @@ export async function templatePackAccess(event: H3Event, userId: string): Promis
   // No date: an old account
   const earlyAccount = !profile?.created_at || profile.created_at < TEMPLATE_PACKS_SINCE
   const { plan } = await getAccountPlan(event, userId)
-  const all = earlyAccount || PLANS_WITH_ALL_PACKS.has(plan)
+  const all = earlyAccount || plan !== 'free'
   if (all) return { earlyAccount, all, packs: new Set(TEMPLATE_PACK_IDS) }
   const rows = await db.prepare('SELECT pack_id FROM template_packs WHERE user_id = ?').bind(userId)
     .all<{ pack_id: TemplatePackId }>()

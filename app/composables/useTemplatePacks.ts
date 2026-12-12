@@ -4,7 +4,7 @@ export interface TemplatePackState {
   signedIn: boolean
   /** Signed up before template packs: every template stays free */
   earlyAccount: boolean
-  /** Every pack (an early account, or Max) */
+  /** Every pack (an early account, or a paid plan) */
   all: boolean
   card: boolean
   bank: boolean

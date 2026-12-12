@@ -1600,7 +1600,8 @@
       "unlockedText": "Bấm Xuất bản lần nữa để trang lên sóng.",
       "done": "Đã hiểu",
       "noPayment": "Hiện chưa thanh toán được. Bạn thử lại sau nhé.",
-      "badge": "{price} · mua 1 lần"
+      "badge": "{price} · mua 1 lần",
+      "orPlan": "Hoặc gói trả phí: có sẵn mọi mẫu"
     }
   }
 }

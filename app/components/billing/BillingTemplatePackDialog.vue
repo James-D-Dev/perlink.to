@@ -64,6 +64,7 @@
             />
             <p v-if="state && !state.bank && !state.card" class="text-sm text-ink-muted">{{ t('dashboard.templatePacks.noPayment') }}</p>
             <p class="text-xs text-ink-faint">{{ t('dashboard.templatePacks.oneTime') }}</p>
+            <UButton block color="neutral" variant="outline" icon="i-lucide-gem" :label="t('dashboard.templatePacks.orPlan')" to="/dashboard/upgrade" @click="close" />
             <UButton block color="neutral" variant="ghost" :label="t('dashboard.templatePacks.later')" @click="close" />
           </div>
         </div>

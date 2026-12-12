@@ -21,8 +21,8 @@ export function planFeatures(plan: PlanId, t: Translate) {
   const list = [
     f('sites', { n: limits.sites }, limits.sites),
     f('basics'),
-    // The occasion templates are sold once per pack (shared/templatePacks)
-    f('templatePacks'),
+    // The occasion templates: sold once per pack on Free, all of them on a paid plan (shared/templatePacks)
+    plan === 'free' ? f('templatePacks') : f('allTemplatePacks'),
   ]
   if (limits.room) list.push(f('room'))
   list.push(Number.isFinite(limits.posts) ? f('posts', { n: limits.posts }) : f('postsUnlimited'))

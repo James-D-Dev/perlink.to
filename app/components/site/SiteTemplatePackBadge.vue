@@ -22,7 +22,7 @@ const { state, ensure } = useTemplatePacks()
 
 const pack = computed(() => templatePackOf(props.templateId))
 // Shown once the account is known to need it: not before it loads, not for
-// accounts that keep every template (signed up earlier, Max) or own the pack
+// accounts that keep every template (signed up earlier, a paid plan) or own the pack
 const locked = computed(() => !!state.value?.signedIn && !state.value.all && !state.value.packs.find(p => p.id === pack.value)?.owned)
 const price = computed(() => {
   const info = pack.value ? TEMPLATE_PACK_BY_ID[pack.value] : null
