@@ -82,12 +82,12 @@
           <UButton :to="nextStep" color="neutral" variant="link" trailing-icon="i-lucide-arrow-right" :label="t('dashboard.upgrade.next')" />
         </div>
 
-        <!-- Paid once, for an occasion's site (Wedding, Birthday) -->
-        <div class="mb-8 space-y-4">
+        <MarketingMkPricing :highlight="highlight" />
+
+        <!-- Paid once, for an occasion's site (Wedding, Birthday): under the plans -->
+        <div class="mt-12 space-y-4">
           <BillingPass v-for="product in PRODUCTS" :key="product" :product="product" :auto-open="route.query.pass === product" />
         </div>
-
-        <MarketingMkPricing :highlight="highlight" />
 
         <!-- Payments -->
         <section v-if="info?.payments.length" class="mt-12">
