@@ -38,8 +38,14 @@
           </div>
           <h2 class="mt-4 text-lg font-semibold text-ink">{{ t('dashboard.templatePacks.title', { name: packName }) }}</h2>
           <p class="mt-2 text-sm text-ink-muted">{{ t('dashboard.templatePacks.text', { n: info.templates.length }) }}</p>
-          <ul class="mt-4 flex flex-wrap justify-center gap-1.5">
-            <li v-for="id in info.templates" :key="id" class="rounded-full bg-sand px-2.5 py-1 text-xs text-ink-soft">{{ t(`dashboard.templates.${id}.name`) }}</li>
+          <!-- The pack's templates, swiped sideways: a small preview of each -->
+          <ul class="-mx-6 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-6 px-6 pb-2 text-left [scrollbar-width:thin]">
+            <li v-for="template in packTemplates" :key="template.id" class="w-28 shrink-0 snap-start">
+              <div class="relative aspect-[3/4] overflow-hidden rounded-xl bg-white ring-1 ring-line">
+                <SiteTemplateThumbnail lazy :template="template" :scale="0.3" />
+              </div>
+              <p class="mt-1.5 line-clamp-2 text-xs leading-snug text-ink-soft">{{ t(`dashboard.templates.${template.id}.name`) }}</p>
+            </li>
           </ul>
           <div class="mt-6 flex flex-col gap-2">
             <UButton
@@ -75,6 +81,7 @@
 
 <script setup lang="ts">
 import { TEMPLATE_PACK_BY_ID } from '#shared/templatePacks'
+import { PAGE_TEMPLATES } from '~/data/pageTemplates'
 import { formatUsd, formatVnd } from '#shared/plans'
 
 // Publishing a site made from an occasion template (a wedding, love, Tết…)
@@ -89,6 +96,7 @@ const { pack, close: closePrompt } = useTemplatePackPrompt()
 const { state, opening, refresh, ensure, payByCard } = useTemplatePacks()
 
 const info = computed(() => (pack.value ? TEMPLATE_PACK_BY_ID[pack.value] : null))
+const packTemplates = computed(() => (info.value?.templates ?? []).map(id => PAGE_TEMPLATES.find(item => item.id === id)).filter(item => !!item))
 const packName = computed(() => (pack.value ? t(`dashboard.templatePacks.names.${pack.value}`) : ''))
 
 const starting = ref(false)
