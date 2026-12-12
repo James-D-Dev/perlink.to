@@ -254,6 +254,9 @@ real colours.
 .admin-theme.dark .text-sky-600:not(.pl-site *), .admin-theme.dark .text-sky-700:not(.pl-site *), .admin-theme.dark .text-sky-800:not(.pl-site *) {
   color: #7dd3fc;
 }
+.admin-theme.dark .text-sky-900:not(.pl-site *), .admin-theme.dark .text-sky-950:not(.pl-site *) {
+  color: #e0f2fe;
+}
 .admin-theme.dark .bg-red-50:not(.pl-site *), .admin-theme.dark .bg-red-100:not(.pl-site *), .admin-theme.dark .bg-red-50\/40:not(.pl-site *), .admin-theme.dark .bg-red-50\/90:not(.pl-site *) {
   background-color: rgb(239 68 68 / 0.13);
 }

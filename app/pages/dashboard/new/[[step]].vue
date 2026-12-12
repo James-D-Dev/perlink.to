@@ -34,9 +34,9 @@
         <p class="mt-2 text-ink-muted">{{ text.goal.lead }}</p>
 
         <!-- No room left on the plan: say so before they fill anything in -->
-        <div v-if="atSiteLimit" class="mt-6 flex flex-wrap items-center gap-3 rounded-2xl bg-sky-50 p-4 ring-1 ring-sky-200">
-          <UIcon name="i-lucide-info" class="size-5 shrink-0 text-sky-700" />
-          <p class="min-w-0 flex-1 text-sm text-sky-900">{{ text.limit(billing!.limits.sites) }}</p>
+        <div v-if="atSiteLimit" class="mt-6 flex flex-wrap items-center gap-3 rounded-2xl bg-sky-50 p-4 ring-1 ring-sky-200 dark:bg-sky-400/10 dark:ring-sky-300/25">
+          <UIcon name="i-lucide-info" class="size-5 shrink-0 text-sky-700 dark:text-sky-300" />
+          <p class="min-w-0 flex-1 text-sm text-sky-900 dark:text-sky-100">{{ text.limit(billing!.limits.sites) }}</p>
           <UButton size="sm" :icon="billing?.canTrial ? 'i-lucide-sparkles' : undefined" :label="plansLabel" @click="openPlans" />
         </div>
 
@@ -139,9 +139,9 @@
         <p class="mt-2 text-ink-muted">{{ text.address.lead }}</p>
 
         <!-- A full plan: the last step is where it matters -->
-        <div v-if="atSiteLimit" class="mt-6 flex flex-wrap items-center gap-3 rounded-2xl bg-sky-50 p-4 ring-1 ring-sky-200">
-          <UIcon name="i-lucide-info" class="size-5 shrink-0 text-sky-700" />
-          <p class="min-w-0 flex-1 text-sm text-sky-900">{{ text.limit(billing!.limits.sites) }}</p>
+        <div v-if="atSiteLimit" class="mt-6 flex flex-wrap items-center gap-3 rounded-2xl bg-sky-50 p-4 ring-1 ring-sky-200 dark:bg-sky-400/10 dark:ring-sky-300/25">
+          <UIcon name="i-lucide-info" class="size-5 shrink-0 text-sky-700 dark:text-sky-300" />
+          <p class="min-w-0 flex-1 text-sm text-sky-900 dark:text-sky-100">{{ text.limit(billing!.limits.sites) }}</p>
           <UButton size="sm" :icon="billing?.canTrial ? 'i-lucide-sparkles' : undefined" :label="plansLabel" @click="openPlans" />
         </div>
 
@@ -206,7 +206,7 @@
     <!-- Back and Continue, always at hand -->
     <footer v-if="stepIndex >= 0" class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/90 pb-[env(safe-area-inset-bottom)] backdrop-blur">
       <p v-if="atSiteLimit" class="flex items-center gap-1.5 border-b border-line px-4 py-2 text-xs text-ink-muted sm:hidden">
-        <UIcon name="i-lucide-info" class="size-3.5 shrink-0 text-sky-600" />
+        <UIcon name="i-lucide-info" class="size-3.5 shrink-0 text-sky-600 dark:text-sky-300" />
         <span class="min-w-0 flex-1">{{ text.limitShort(billing!.limits.sites) }}</span>
         <button type="button" class="shrink-0 font-medium text-ink underline underline-offset-2" @click="openPlans">{{ plansLabel }}</button>
       </p>
@@ -215,7 +215,7 @@
         <span v-else />
         <!-- A full plan, said where the button is -->
         <p v-if="atSiteLimit" class="hidden min-w-0 flex-1 items-center justify-end gap-1.5 text-right text-xs text-ink-muted sm:flex">
-          <UIcon name="i-lucide-info" class="size-3.5 shrink-0 text-sky-600" />
+          <UIcon name="i-lucide-info" class="size-3.5 shrink-0 text-sky-600 dark:text-sky-300" />
           <span class="truncate">{{ text.limitShort(billing!.limits.sites) }}</span>
           <button type="button" class="shrink-0 font-medium text-ink underline underline-offset-2" @click="openPlans">{{ plansLabel }}</button>
         </p>
