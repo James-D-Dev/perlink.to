@@ -1597,7 +1597,8 @@
       "unlocked": "Đã mở khóa gói mẫu {name}",
       "unlockedText": "Bấm Xuất bản lần nữa để trang lên sóng.",
       "done": "Đã hiểu",
-      "noPayment": "Hiện chưa thanh toán được. Bạn thử lại sau nhé."
+      "noPayment": "Hiện chưa thanh toán được. Bạn thử lại sau nhé.",
+      "badge": "{price} · mua 1 lần"
     }
   }
 }

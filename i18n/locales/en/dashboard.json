@@ -1597,7 +1597,8 @@
       "unlocked": "{name} templates unlocked",
       "unlockedText": "Press Publish again to put your site live.",
       "done": "Got it",
-      "noPayment": "Payments aren’t available right now. Please try again later."
+      "noPayment": "Payments aren’t available right now. Please try again later.",
+      "badge": "{price} · one-time"
     }
   }
 }

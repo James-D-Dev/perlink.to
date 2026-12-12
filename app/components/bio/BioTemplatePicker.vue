@@ -14,6 +14,7 @@
       <div class="relative h-40 border-b border-gray-200 dark:border-white/10">
         <SiteTemplateThumbnail lazy :template="template" :scale="0.36" />
         <SiteTemplatePreviewButton :template-id="template.id" />
+        <SiteTemplatePackBadge :template-id="template.id" compact />
       </div>
       <div class="space-y-1 p-3">
         <p class="text-sm font-semibold text-gray-900 dark:text-white">{{ t(`dashboard.templates.${template.id}.name`) }}</p>
