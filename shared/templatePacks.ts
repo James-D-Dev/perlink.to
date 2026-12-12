@@ -39,7 +39,7 @@ export const TEMPLATE_PACK_IDS = TEMPLATE_PACKS.map(p => p.id)
 export const TEMPLATE_PACK_BY_ID = Object.fromEntries(TEMPLATE_PACKS.map(p => [p.id, p])) as Record<TemplatePackId, TemplatePack>
 
 /** Accounts created from this moment (UTC ISO, as profiles.created_at; set to the release) need the packs */
-export const TEMPLATE_PACKS_SINCE = '2026-12-12T03:00:00.000Z'
+export const TEMPLATE_PACKS_SINCE = '2026-12-12T02:21:00.000Z'
 
 export const isTemplatePackId = (value: unknown): value is TemplatePackId =>
   typeof value === 'string' && TEMPLATE_PACK_IDS.includes(value as TemplatePackId)
