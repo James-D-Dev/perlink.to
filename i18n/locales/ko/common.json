@@ -44,7 +44,13 @@
     "darkMode": "다크 모드",
     "lightMode": "라이트 모드",
     "earn": "수익 얻기",
-    "roomPacks": "3D 룸 팩"
+    "roomPacks": "3D 룸 팩",
+    "proHeadline": "모든 페이지를 더 특별하게",
+    "proPerks": {
+      "sites": "더 많은 공개 사이트",
+      "room": "나만의 3D 룸",
+      "templates": "모든 템플릿, 팩 구매 불필요"
+    }
   },
   "report": {
     "title": "사이트 신고",

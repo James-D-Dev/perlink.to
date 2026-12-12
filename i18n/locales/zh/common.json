@@ -44,7 +44,13 @@
     "darkMode": "深色模式",
     "lightMode": "浅色模式",
     "earn": "赚取收益",
-    "roomPacks": "3D 房间包"
+    "roomPacks": "3D 房间包",
+    "proHeadline": "让每个页面都更出彩",
+    "proPerks": {
+      "sites": "更多上线网站",
+      "room": "专属 3D 房间",
+      "templates": "全部模板，无需购买模板包"
+    }
   },
   "report": {
     "title": "举报网站",

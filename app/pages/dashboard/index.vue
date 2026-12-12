@@ -39,6 +39,8 @@
       <DashboardGreeting v-if="!sitesLoaded || sites.length" :title="greeting.hello" :name="greeting.name" :subtitle="t('dashboard.home.newSiteLine')" width="max-w-[75rem]" />
       <div class="mx-auto w-full max-w-6xl space-y-10 py-2 sm:py-4">
         <SiteClaimForm v-if="!sitesLoaded || sites.length" class="w-full lg:max-w-xl" quiet :initial-slug="initialSlug" :autofocus="!!initialSlug" />
+        <!-- Phones: the side menu (and its upgrade card) is tucked away -->
+        <BillingUpgradeCard wide class="lg:hidden" />
         <!-- The sites they already have (most recently edited first) -->
         <section v-if="sites.length" class="space-y-5">
           <div class="flex flex-wrap items-end justify-between gap-3">

@@ -44,7 +44,13 @@
     "darkMode": "Chế độ tối",
     "lightMode": "Chế độ sáng",
     "earn": "Kiếm tiền",
-    "roomPacks": "Gói phòng 3D"
+    "roomPacks": "Gói phòng 3D",
+    "proHeadline": "Nâng tầm mọi trang của bạn",
+    "proPerks": {
+      "sites": "Thêm nhiều trang chạy",
+      "room": "Phòng 3D của riêng bạn",
+      "templates": "Mọi mẫu, không cần mua gói"
+    }
   },
   "report": {
     "title": "Báo cáo trang vi phạm",

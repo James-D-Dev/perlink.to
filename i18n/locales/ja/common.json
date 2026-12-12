@@ -44,7 +44,13 @@
     "darkMode": "ダークモード",
     "lightMode": "ライトモード",
     "earn": "報酬を得る",
-    "roomPacks": "3Dルームパック"
+    "roomPacks": "3Dルームパック",
+    "proHeadline": "すべてのページをもっと特別に",
+    "proPerks": {
+      "sites": "公開できるサイトを追加",
+      "room": "あなただけの3Dルーム",
+      "templates": "すべてのテンプレートが使い放題"
+    }
   },
   "report": {
     "title": "サイトを報告",
