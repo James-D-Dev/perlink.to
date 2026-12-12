@@ -1575,6 +1575,29 @@
       "see": "See the showcase",
       "on": "Your site can now appear on the showcase",
       "off": "Your site is off the showcase"
+    },
+    "templatePacks": {
+      "names": {
+        "wedding": "Wedding",
+        "birthday": "Birthday",
+        "love": "Love",
+        "tet": "Lunar New Year",
+        "events": "Event invitations"
+      },
+      "title": "Unlock the {name} templates",
+      "text": "Publish this site with the {n} templates in the pack, and use them for as many sites as you like.",
+      "payBank": "Bank transfer · {price}",
+      "payCard": "Pay by card · {price}",
+      "oneTime": "Paid once, yours to keep. Nothing renews.",
+      "later": "Later",
+      "bankTitle": "Transfer {price}",
+      "sent": "I’ve sent it",
+      "waiting": "Waiting for your transfer… This usually takes under a minute.",
+      "back": "Back",
+      "unlocked": "{name} templates unlocked",
+      "unlockedText": "Press Publish again to put your site live.",
+      "done": "Got it",
+      "noPayment": "Payments aren’t available right now. Please try again later."
     }
   }
 }

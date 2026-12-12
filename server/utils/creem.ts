@@ -2,6 +2,7 @@ import type { H3Event } from 'h3'
 import { isSuperadmin } from './superadmin'
 import { PAID_PLANS, PASSES, PLAN_PRICES_USD, PRODUCTS, type BillingPeriod, type PaidPlanId, type Product } from '#shared/plans'
 import { ROOM_PACKS, type RoomPackId } from '#shared/roomPacks'
+import { TEMPLATE_PACKS, type TemplatePackId } from '#shared/templatePacks'
 
 // Creem sells online (card, Apple Pay, Google Pay) as Merchant of Record:
 // the plans as subscriptions, the room packs and the Wedding pass once. Each
@@ -54,6 +55,7 @@ export async function creemApi<T>(event: H3Event, path: string, init: { method?:
 export const planKey = (plan: PaidPlanId, period: BillingPeriod) => `plan-${plan}-${period}`
 export const packKey = (pack: RoomPackId) => `pack-${pack}`
 export const passKey = (product: Product) => `${product}-pass`
+export const templatePackKey = (pack: TemplatePackId) => `template-pack-${pack}`
 
 export interface CreemProduct {
   id: string
@@ -73,6 +75,8 @@ interface Catalog {
   plans: Record<string, { plan: PaidPlanId; period: BillingPeriod }>
   /** product id → room pack */
   packs: Record<string, RoomPackId>
+  /** product id → template pack */
+  templatePacks: Record<string, TemplatePackId>
   /** pass → product id */
   passIds: Partial<Record<Product, string>>
   /** product id → pass */
@@ -101,7 +105,7 @@ export async function creemCatalog(event: H3Event, fresh = false): Promise<Catal
   const ttl = catalog?.complete ? 10 * 60 * 1000 : 30 * 1000
   if (!fresh && catalog && catalog.key === key && Date.now() - catalog.at < ttl) return catalog.value
   const products = await listCreemProducts(event)
-  const value: Catalog = { byKey: {}, plans: {}, packs: {}, passIds: {}, passes: {}, products }
+  const value: Catalog = { byKey: {}, plans: {}, packs: {}, templatePacks: {}, passIds: {}, passes: {}, products }
   for (const product of products) {
     const key = product.external_id
     if (!key || product.status === 'archived') continue
@@ -113,6 +117,8 @@ export async function creemCatalog(event: H3Event, fresh = false): Promise<Catal
     }
     const pack = ROOM_PACKS.find(p => key === packKey(p.id))
     if (pack) value.packs[product.id] = pack.id
+    const templatePack = TEMPLATE_PACKS.find(p => key === templatePackKey(p.id))
+    if (templatePack) value.templatePacks[product.id] = templatePack.id
     const pass = PRODUCTS.find(p => key === passKey(p))
     if (pass) {
       value.passIds[pass] = product.id
@@ -169,6 +175,23 @@ export function wantedProducts(siteUrl: string) {
   const PASS_TEXT: Record<Product, string> = {
     wedding: 'Everything for your wedding invitation site, paid once: a year of Perlink Starter and the Wedding 3D room pack to keep. Nothing renews.',
     birthday: 'Everything for a birthday site, paid once: three months of Perlink Starter and the Birthday 3D room pack to keep. Nothing renews.',
+  }
+  const TEMPLATE_PACK_TEXT: Record<TemplatePackId, { name: string; text: string }> = {
+    wedding: { name: 'Wedding Templates', text: 'Every Perlink wedding invitation template, to publish as many wedding sites as you like. Paid once, yours to keep.' },
+    birthday: { name: 'Birthday Templates', text: 'Every Perlink birthday template (birthday pages, gifts and kids\' party invitations), paid once, yours to keep.' },
+    love: { name: 'Love Templates', text: 'Every Perlink love template: Valentine\'s, anniversaries, open-when letters, long distance and sorry pages. Paid once, yours to keep.' },
+    tet: { name: 'Lunar New Year Templates', text: 'Every Perlink Lunar New Year (Tết) template: family greetings and year-end cards. Paid once, yours to keep.' },
+    events: { name: 'Event Invitation Templates', text: 'Every Perlink event invitation template: grand openings, year-end parties, class reunions and events. Paid once, yours to keep.' },
+  }
+  for (const pack of TEMPLATE_PACKS) {
+    list.push({
+      external_id: templatePackKey(pack.id),
+      name: TEMPLATE_PACK_TEXT[pack.id].name,
+      description: TEMPLATE_PACK_TEXT[pack.id].text,
+      price: pack.priceUsd * 100,
+      billing_type: 'onetime',
+      image_url: cover('plan-starter'),
+    })
   }
   for (const product of PRODUCTS) {
     list.push({

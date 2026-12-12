@@ -288,6 +288,8 @@ export interface ThemeConfig {
   /** On a page that opens in 2D: a "3D room" button that opens the room */
   roomButton?: boolean;
   room?: RoomConfig;
+  /** The template applied last (pageTemplates id): an occasion template needs its pack to publish (shared/templatePacks) */
+  fromTemplate?: string;
   /** Background music on the page (the 3D room has its own); plays from the visitor's first tap */
   music?: { trackId: string | null };
 }

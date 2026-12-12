@@ -1575,6 +1575,29 @@
       "see": "Xem trang showcase",
       "on": "Trang của bạn giờ có thể hiện trên showcase",
       "off": "Đã gỡ trang của bạn khỏi showcase"
+    },
+    "templatePacks": {
+      "names": {
+        "wedding": "Đám cưới",
+        "birthday": "Sinh nhật",
+        "love": "Tình yêu",
+        "tet": "Tết",
+        "events": "Thiệp mời sự kiện"
+      },
+      "title": "Mở khóa gói mẫu {name}",
+      "text": "Xuất bản trang này với {n} mẫu trong gói, và dùng chúng cho bao nhiêu trang tùy bạn.",
+      "payBank": "Chuyển khoản · {price}",
+      "payCard": "Thanh toán thẻ · {price}",
+      "oneTime": "Mua một lần, dùng mãi. Không gia hạn.",
+      "later": "Để sau",
+      "bankTitle": "Chuyển khoản {price}",
+      "sent": "Tôi đã chuyển khoản",
+      "waiting": "Đang chờ tiền về… Thường chưa tới một phút.",
+      "back": "Quay lại",
+      "unlocked": "Đã mở khóa gói mẫu {name}",
+      "unlockedText": "Bấm Xuất bản lần nữa để trang lên sóng.",
+      "done": "Đã hiểu",
+      "noPayment": "Hiện chưa thanh toán được. Bạn thử lại sau nhé."
     }
   }
 }

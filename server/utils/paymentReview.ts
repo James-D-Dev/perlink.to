@@ -1,3 +1,5 @@
+import { templatePackFromProduct } from '#shared/templatePacks'
+import { grantTemplatePack } from './templatePacks'
 import type { H3Event } from 'h3'
 import { getDB } from './db'
 import { escapeHtml } from './email'
@@ -73,6 +75,12 @@ export async function approvePayment(event: H3Event, id: string, providerRef?: s
     .bind(providerRef ?? (payment.tx_hash ? `tx:${payment.network}:${payment.tx_hash}` : `manual:${payment.id}`), id)
     .run()
   if (!(marked.meta as { changes?: number }).changes) return { ok: false as const, reason: 'already-paid' }
+  // A template pack: added to the account, no plan or end date
+  const templatePack = templatePackFromProduct(payment.product)
+  if (templatePack) {
+    await grantTemplatePack(event, payment.user_id, templatePack, 'bank', `payment:${payment.id}`, null)
+    return { ok: true as const, payment, expiresAt: undefined as string | undefined }
+  }
   const expiresAt = isProduct(payment.product)
     ? await grantPass(event, payment.user_id, payment.product, `payment:${payment.id}`)
     : await grantPlan(event, payment.user_id, payment.plan, { period: payment.period })
@@ -180,7 +188,9 @@ export function paymentSummary(payment: PaymentRow, lang: AdminLanguage = 'en') 
     `${c.title} · ${c.method[payment.method]}`,
     '',
     `<b>${c.account}:</b> ${escapeHtml(payment.email ?? payment.user_id)}`,
-    isProduct(payment.product)
+    templatePackFromProduct(payment.product)
+      ? `<b>${c.plan}:</b> Template pack · ${templatePackFromProduct(payment.product)}`
+      : isProduct(payment.product)
       ? `<b>${c.plan}:</b> ${c.passes[payment.product]}`
       : `<b>${c.plan}:</b> ${payment.plan.toUpperCase()} · ${c.period[payment.period]}`,
   ]
@@ -225,6 +235,8 @@ export async function notifyPaymentSubmitted(event: H3Event, payment: PaymentRow
 
 /** Tells the payer on Telegram (if they connected it) what was decided, in their language */
 export async function notifyPayer(event: H3Event, payment: PaymentRow, approved: boolean, expiresAt?: string) {
+  // A template pack: the sheet in the app says it's unlocked; the plan email would be wrong
+  if (templatePackFromProduct(payment.product)) return
   const row = await getDB(event).prepare('SELECT telegram_chat_id, language FROM profiles WHERE id = ?').bind(payment.user_id).first<{ telegram_chat_id: string | null; language: string | null }>()
   if (!row?.telegram_chat_id) return
   const c = PAYER_COPY[toAppLanguage(row.language)]

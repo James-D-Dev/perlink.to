@@ -102,6 +102,7 @@
     <slot />
     <BillingUpgradeDialog />
     <BillingPackDialog />
+    <BillingTemplatePackDialog />
     <BillingCelebration />
     <SitePublishedSheet />
     <BillingCancelSheet />

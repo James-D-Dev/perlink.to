@@ -1575,6 +1575,29 @@
       "see": "查看展示页",
       "on": "你的网站现在可以出现在展示页上了",
       "off": "你的网站已从展示页移除"
+    },
+    "templatePacks": {
+      "names": {
+        "wedding": "婚礼",
+        "birthday": "生日",
+        "love": "爱情",
+        "tet": "农历新年",
+        "events": "活动邀请"
+      },
+      "title": "解锁{name}模板包",
+      "text": "用包内的 {n} 个模板发布这个网站，想做多少个网站都可以。",
+      "payBank": "银行转账 · {price}",
+      "payCard": "银行卡支付 · {price}",
+      "oneTime": "一次付费，永久使用，不会续费。",
+      "later": "以后再说",
+      "bankTitle": "转账 {price}",
+      "sent": "我已转账",
+      "waiting": "正在等待到账…通常不到一分钟。",
+      "back": "返回",
+      "unlocked": "已解锁{name}模板包",
+      "unlockedText": "再次点击“发布”即可上线。",
+      "done": "知道了",
+      "noPayment": "暂时无法付款，请稍后再试。"
     }
   }
 }

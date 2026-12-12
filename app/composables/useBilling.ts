@@ -87,6 +87,11 @@ export function useUpgradePrompt() {
       usePackPrompt().open(data.packs)
       return true
     }
+    // An occasion template: its pack's purchase sheet (BillingTemplatePackDialog)
+    if (data?.code === 'TEMPLATE_PACK_REQUIRED' && data.pack) {
+      useTemplatePackPrompt().open(data.pack)
+      return true
+    }
     if (data?.code !== 'PLAN_REQUIRED') return false
     reason.value = { feature: data.feature, plan: data.plan }
     return true

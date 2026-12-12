@@ -1594,6 +1594,7 @@ const applyTemplate = async (templateId: string) => {
     showShare: bioData.themeConfig.showShare,
     pageMode: bioData.themeConfig.pageMode || "2d",
     room: content.room,
+    fromTemplate: template.id,
   };
   templatePickerDismissed.value = true;
   // Show the result: back to the content tab, first block open

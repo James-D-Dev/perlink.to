@@ -102,7 +102,7 @@ async function handlePaymentButton(event: Parameters<typeof telegramApi>[0], que
     } else {
       await answer(c.answers.approved)
       await notifyPayer(event, payment, true, result.expiresAt)
-      const until = new Date(result.expiresAt).toLocaleDateString(c.dateLocale)
+      const until = result.expiresAt ? new Date(result.expiresAt).toLocaleDateString(c.dateLocale) : '—'
       await markTelegramDecision(event, chatId, query.message.message_id, `${paymentSummary(payment, lang)}\n\n${c.approved(payment.plan.toUpperCase(), until)}`)
     }
   } else {

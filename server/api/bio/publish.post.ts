@@ -1,3 +1,4 @@
+import { requireTemplatePackAllowed } from '../../utils/templatePacks'
 import { BioRepository } from '../../repositories/bioRepository'
 import { requireRoomPacksAllowed } from '../../utils/roomPacks'
 import { requireRoomAllowed, requireRoomToPublish, requireThemeAllowed } from '../../utils/plan'
@@ -28,6 +29,7 @@ export default defineEventHandler(async (event) => {
   await requireThemeAllowed(event, user.id, (existing.draft?.themeConfig ?? existing.themeConfig) as { presetId?: string }, existing.isPublished ? existing.themeConfig as { presetId?: string } : null)
   await requireRoomPacksAllowed(event, user.id, (existing.draft?.themeConfig ?? existing.themeConfig) as any, existing.isPublished ? existing.themeConfig as any : null)
   await requireRoomAllowed(event, user.id, (existing.draft?.themeConfig ?? existing.themeConfig) as any, existing)
+  await requireTemplatePackAllowed(event, user.id, existing)
   const bioPage = await bioRepo.publish(existing.id)
 
   return {

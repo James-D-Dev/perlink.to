@@ -79,6 +79,7 @@ export function useCreateSite() {
             pageMode: room ? content.themeConfig.pageMode ?? '2d' : '2d',
             roomButton: room ? content.themeConfig.roomButton : false,
             room: content.room,
+            fromTemplate: template.id,
             ...(tempAddress ? { tempAddress: true } : {}),
           },
         },

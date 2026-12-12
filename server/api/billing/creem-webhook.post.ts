@@ -1,3 +1,5 @@
+import { isTemplatePackId } from '#shared/templatePacks'
+import { grantTemplatePack } from '../../utils/templatePacks'
 import { getDB } from '../../utils/db'
 import { creemCatalog, idOf, verifyCreemSignature, type CreemSubscription } from '../../utils/creem'
 import { PASSES, PLAN_ORDER, isProduct, type BillingPeriod, type PaidPlanId, type PlanId } from '#shared/plans'
@@ -11,7 +13,7 @@ import { isRoomPackId } from '#shared/roomPacks'
 // so it shows in the account's history and the "you're upgraded" screen.
 // Room packs and the Wedding pass are one-time orders (checkout.completed).
 
-type Metadata = { user_id?: string; plan?: string; period?: string; pack?: string; product?: string } | null | undefined
+type Metadata = { user_id?: string; plan?: string; period?: string; pack?: string; product?: string; template_pack?: string } | null | undefined
 
 interface Transaction { id: string; amount_paid?: number; amount?: number; status?: string; order?: string | null; subscription?: string | null }
 interface Order { id: string; amount_paid?: number; amount?: number; status: string; type: 'onetime' | 'recurring'; product: string | { id: string } }
@@ -139,6 +141,12 @@ export default defineEventHandler(async (event) => {
         await setPaymentProduct(event, id, passProduct).catch(() => {})
         await grantPass(event, meta.user_id, passProduct, ref)
       }
+      return { ok: true }
+    }
+    // A template pack (shared/templatePacks), once per account
+    const templatePack = isTemplatePackId(meta.template_pack) ? meta.template_pack : catalog?.templatePacks[productId]
+    if (templatePack) {
+      await grantTemplatePack(event, meta.user_id, templatePack, 'creem', ref, usd(order.amount_paid ?? order.amount))
       return { ok: true }
     }
     const pack = isRoomPackId(meta.pack) ? meta.pack : catalog?.packs[productId]
