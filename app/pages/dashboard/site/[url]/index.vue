@@ -451,7 +451,7 @@
 
             <div class="flex items-start justify-between gap-4 rounded-3xl bg-paper ring-1 ring-line p-4 sm:p-5">
               <div>
-                <p class="text-sm font-medium text-highlighted">{{ t('dashboard.editor.room.showFirst') }}</p>
+                <p class="flex items-center gap-2 text-sm font-medium text-highlighted">{{ t('dashboard.editor.room.showFirst') }}<UBadge v-if="roomLocked" color="primary" variant="soft" size="sm" :label="t('dashboard.editor.room.planBadge', { plan: t(`dashboard.billing.plans.${minPlanFor('room')}.name`) })" /></p>
                 <p class="mt-0.5 text-sm text-muted">
                   {{ pageMode === '3d'
                     ? t('dashboard.editor.room.modeOn')
@@ -465,7 +465,7 @@
                  (3D-first pages always have one, to come back from the page) -->
             <div v-if="pageMode !== '3d'" class="flex items-start justify-between gap-4 rounded-3xl bg-paper ring-1 ring-line p-4 sm:p-5">
               <div>
-                <p class="text-sm font-medium text-highlighted">{{ t('dashboard.editor.room.button') }}</p>
+                <p class="flex items-center gap-2 text-sm font-medium text-highlighted">{{ t('dashboard.editor.room.button') }}<UBadge v-if="roomLocked" color="primary" variant="soft" size="sm" :label="t('dashboard.editor.room.planBadge', { plan: t(`dashboard.billing.plans.${minPlanFor('room')}.name`) })" /></p>
                 <p class="mt-0.5 text-sm text-muted">{{ t('dashboard.editor.room.buttonText') }}</p>
               </div>
               <USwitch :model-value="!!bioData.themeConfig.roomButton" @update:model-value="setRoomButton" />
@@ -860,6 +860,7 @@ import { DEFAULT_THEME } from "~/types/bio";
 import { PAGE_TEMPLATES } from "~/data/pageTemplates";
 import { localizeTemplateContent } from "~/data/templateCopyVi";
 import { createDefaultRoom, normalizeRoom, type PageMode, type RoomConfig } from "~/types/room";
+import { PLAN_LIMITS, minPlanFor } from "#shared/plans";
 import { useBioBlock } from "~/composables/useBioBlock";
 import { isSampleBlock, isSampleTitle, sampleBlocks } from "~/utils/sampleContent";
 import { BLOCK_CATALOG, blockLook } from "~/utils/blockCatalog";
@@ -1650,7 +1651,19 @@ const openRoomEditor = async (mode: "edit" | "video" = "edit") => {
   navigateTo({ path: `/dashboard/room/${existingBio.value.username}`, query: mode === "video" ? { record: "1" } : {} });
 };
 
+// The 3D room is for paid plans; sites that opened in 3D before keep it
+const billing = useBilling();
+onMounted(() => { billing.ensure(); });
+const roomLocked = computed(() => !existingBio.value?.roomKept && !!billing.info.value && !PLAN_LIMITS[billing.info.value.plan].room);
+/** Turning the room on for visitors without a plan for it: the upgrade prompt instead */
+const roomNeedsPlan = () => {
+  if (!roomLocked.value) return false;
+  upgradePrompt.open("room", minPlanFor("room"));
+  return true;
+};
+
 const setRoomButton = (on: boolean) => {
+  if (on && roomNeedsPlan()) return;
   bioData.themeConfig = {
     ...bioData.themeConfig,
     roomButton: on,
@@ -1659,6 +1672,7 @@ const setRoomButton = (on: boolean) => {
 };
 
 const setPageMode = (mode: PageMode) => {
+  if (mode === "3d" && roomNeedsPlan()) return;
   bioData.themeConfig = {
     ...bioData.themeConfig,
     pageMode: mode,

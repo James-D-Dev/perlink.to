@@ -1,5 +1,6 @@
 import { PAGE_TEMPLATES } from '~/data/pageTemplates'
 import { localizeTemplateContent } from '~/data/templateCopyVi'
+import { PLAN_LIMITS } from '#shared/plans'
 
 const ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789'
 
@@ -34,6 +35,7 @@ async function temporaryAddress(base: string) {
  */
 export function useCreateSite() {
   const { locale } = useI18n()
+  const billing = useBilling()
   const { upload } = useAvatarUpload()
 
   async function createSite(options: {
@@ -61,6 +63,10 @@ export function useCreateSite() {
     if (template) {
       // Vietnamese users get Vietnamese sample content and site language
       const content = localizeTemplateContent(template.build(), locale.value)
+      // The 3D room is for paid plans: on Free a 3D template opens as its
+      // page, its room kept for when they upgrade (the editor offers it)
+      const plan = (await billing.ensure().catch(() => null))?.plan ?? 'free'
+      const room = PLAN_LIMITS[plan].room
       await $fetch(`/api/admin/bio/${username}`, {
         method: 'PUT' as const,
         body: {
@@ -68,7 +74,13 @@ export function useCreateSite() {
           bio: personal ? options.bio ?? '' : content.bio,
           avatarUrl: personal ? avatarUrl ?? '' : content.avatarUrl,
           blocks: content.blocks,
-          themeConfig: { ...content.themeConfig, pageMode: content.themeConfig.pageMode ?? '2d', room: content.room, ...(tempAddress ? { tempAddress: true } : {}) },
+          themeConfig: {
+            ...content.themeConfig,
+            pageMode: room ? content.themeConfig.pageMode ?? '2d' : '2d',
+            roomButton: room ? content.themeConfig.roomButton : false,
+            room: content.room,
+            ...(tempAddress ? { tempAddress: true } : {}),
+          },
         },
       })
     } else if (tempAddress) {

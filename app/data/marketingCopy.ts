@@ -125,7 +125,7 @@ const en = {
   faq: {
     title: 'Questions',
     items: [
-      { q: 'Is Perlink free?', a: 'Yes. You can create and publish a site and a 3D world for free. Paid plans add more pages and extras.' },
+      { q: 'Is Perlink free?', a: 'Yes. You can create and publish a site for free. The 3D world comes with paid plans (from Starter), along with more pages and extras.' },
       { q: 'Do I need to know how to code?', a: 'No. Everything is drag and drop: pick a template, edit the blocks and arrange your 3D room.' },
       { q: 'Can customers book or contact me from my site?', a: 'Yes. Add a booking or contact form; requests land in your inbox, and quick buttons let visitors call, get directions or message you on Zalo or WhatsApp.' },
       { q: 'Does the 3D world work on phones?', a: 'Yes. It runs in the browser on phones, tablets and computers, and adjusts its quality to the device.' },
@@ -364,7 +364,7 @@ const vi: MarketingCopy = {
   faq: {
     title: 'Câu hỏi thường gặp',
     items: [
-      { q: 'Perlink có miễn phí không?', a: 'Có. Bạn có thể tạo và xuất bản một trang web cùng thế giới 3D miễn phí. Các gói trả phí có thêm trang và tiện ích.' },
+      { q: 'Perlink có miễn phí không?', a: 'Có. Bạn có thể tạo và xuất bản một trang web miễn phí. Thế giới 3D có trong các gói trả phí (từ Starter), cùng thêm trang và tiện ích.' },
       { q: 'Tôi có cần biết lập trình không?', a: 'Không. Mọi thứ đều kéo thả: chọn mẫu, sửa các khối và sắp xếp phòng 3D.' },
       { q: 'Khách có thể đặt chỗ hoặc liên hệ qua trang của tôi không?', a: 'Có. Thêm form đặt chỗ hoặc liên hệ, yêu cầu sẽ vào Hộp thư của bạn. Các nút nhanh giúp khách gọi điện, chỉ đường hoặc nhắn Zalo, WhatsApp.' },
       { q: 'Thế giới 3D có chạy trên điện thoại không?', a: 'Có. Nó chạy ngay trên trình duyệt của điện thoại, máy tính bảng và máy tính, tự điều chỉnh chất lượng theo thiết bị.' },
@@ -601,7 +601,7 @@ const zh: MarketingCopy = {
   faq: {
     title: '常见问题',
     items: [
-      { q: 'Perlink 免费吗？', a: '免费。你可以免费创建并发布一个网站和一个 3D 世界。付费套餐可以增加更多页面和额外功能。' },
+      { q: 'Perlink 免费吗？', a: '免费。你可以免费创建并发布一个网站。3D 世界包含在付费方案中（Starter 起），还有更多页面和额外功能。' },
       { q: '需要会写代码吗？', a: '不需要。一切都靠拖拽完成：选模板、编辑内容块、布置你的 3D 房间。' },
       { q: '顾客能通过我的网站预约或联系我吗？', a: '可以。添加预约或联系表单，请求会直接进入你的收件箱；快捷按钮还能让访客一键拨号、查看路线，或通过 WhatsApp、Telegram 给你发消息。' },
       { q: '3D 世界在手机上能用吗？', a: '能用。它直接在手机、平板和电脑的浏览器中运行，并会根据设备自动调整画质。' },
@@ -838,7 +838,7 @@ const ja: MarketingCopy = {
   faq: {
     title: 'よくある質問',
     items: [
-      { q: 'Perlink は無料ですか？', a: 'はい。サイトと3Dワールドを無料で作成・公開できます。有料プランでは、ページ数や機能が増えます。' },
+      { q: 'Perlink は無料ですか？', a: 'はい。サイトは無料で作成・公開できます。3Dワールドは有料プラン（Starterから）で使え、ページ数や機能も増えます。' },
       { q: 'プログラミングの知識は必要ですか？', a: 'いいえ。すべてドラッグ＆ドロップです。テンプレートを選び、ブロックを編集し、3Dルームを並べるだけです。' },
       { q: 'お客様がサイトから予約や問い合わせをできますか？', a: 'はい。予約フォームや問い合わせフォームを追加すると、リクエストが受信箱に届きます。電話、道案内、WhatsApp や Telegram でのメッセージにはクイックボタンも使えます。' },
       { q: '3Dワールドはスマホでも動きますか？', a: 'はい。スマホ、タブレット、パソコンのブラウザで動き、端末に合わせて画質を自動で調整します。' },
@@ -1075,7 +1075,7 @@ const ko: MarketingCopy = {
   faq: {
     title: '자주 묻는 질문',
     items: [
-      { q: 'Perlink는 무료인가요?', a: '네. 사이트와 3D 월드를 무료로 만들고 공개할 수 있어요. 유료 요금제에서는 더 많은 페이지와 추가 기능을 쓸 수 있어요.' },
+      { q: 'Perlink는 무료인가요?', a: '네. 사이트는 무료로 만들고 공개할 수 있어요. 3D 월드는 유료 요금제(Starter부터)에서 쓸 수 있고, 더 많은 페이지와 추가 기능도 함께예요.' },
       { q: '코딩을 할 줄 알아야 하나요?', a: '아니요. 모든 게 드래그 앤 드롭이에요. 템플릿을 고르고 블록을 편집하고 3D 룸을 배치하면 돼요.' },
       { q: '고객이 사이트에서 예약하거나 연락할 수 있나요?', a: '네. 예약이나 문의 폼을 추가하면 요청이 받은편지함으로 와요. 빠른 버튼으로 방문자가 전화하거나 길을 찾거나 WhatsApp, Telegram으로 메시지를 보낼 수도 있어요.' },
       { q: '3D 월드가 휴대폰에서도 작동하나요?', a: '네. 휴대폰, 태블릿, 컴퓨터의 브라우저에서 바로 실행되고, 기기에 맞춰 품질을 조절해요.' },

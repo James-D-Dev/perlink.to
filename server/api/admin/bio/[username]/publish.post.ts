@@ -1,7 +1,7 @@
 import { pingIndexNow } from '../../../../utils/indexNow'
 import { BioRepository, type CreateBioPageInput } from '../../../../repositories/bioRepository'
 import { requireRoomPacksAllowed } from '../../../../utils/roomPacks'
-import { requireRoomToPublish, requireThemeAllowed } from '../../../../utils/plan'
+import { requireRoomAllowed, requireRoomToPublish, requireThemeAllowed } from '../../../../utils/plan'
 import { requireNotRemoved } from '../../../../utils/moderation'
 
 export default defineEventHandler(async (event) => {
@@ -50,6 +50,7 @@ export default defineEventHandler(async (event) => {
   // What goes live is the draft's theme, or the current one
   await requireThemeAllowed(event, user.id, (bioPage.draft?.themeConfig ?? bioPage.themeConfig) as { presetId?: string }, bioPage.isPublished ? bioPage.themeConfig as { presetId?: string } : null)
   await requireRoomPacksAllowed(event, user.id, (bioPage.draft?.themeConfig ?? bioPage.themeConfig) as any, bioPage.isPublished ? bioPage.themeConfig as any : null)
+  await requireRoomAllowed(event, user.id, (bioPage.draft?.themeConfig ?? bioPage.themeConfig) as any, bioPage)
 
   try {
     // Publishing applies any saved draft to the live site

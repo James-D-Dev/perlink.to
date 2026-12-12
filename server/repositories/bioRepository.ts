@@ -85,6 +85,8 @@ export interface BioPage {
   roomThumbnailUrl: string | null
   /** The template it was made from (app/data/pageTemplates id); null for blank and older sites */
   sourceTemplate?: string | null
+  /** Opened in 3D before the room went paid: keeps it on any plan */
+  roomKept?: boolean
   createdAt: string
   updatedAt: string
 }
@@ -177,6 +179,7 @@ export class BioRepository {
       thumbnailUrl: row.thumbnail_url ?? null,
       roomThumbnailUrl: row.room_thumbnail_url ?? null,
       sourceTemplate: row.source_template ?? null,
+      roomKept: !!row.room_kept_at,
       createdAt: row.created_at,
       updatedAt: row.updated_at
     }

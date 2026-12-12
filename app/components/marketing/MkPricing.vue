@@ -225,6 +225,7 @@ const compareRows = computed(() => {
   const years = (days: number) => Math.round(days / 365)
   return [
     { key: 'sites', label: t('dashboard.billing.compare.liveSites'), cell: (p: PlanId) => String(PLAN_LIMITS[p].sites) },
+    { key: 'room', label: t('dashboard.billing.compare.room'), cell: (p: PlanId) => PLAN_LIMITS[p].room },
     { key: 'proThemes', label: t('dashboard.billing.compare.proThemes'), cell: (p: PlanId) => PLAN_LIMITS[p].proThemes },
     { key: 'password', label: t('dashboard.billing.compare.password'), cell: (p: PlanId) => PLAN_LIMITS[p].protect },
     {

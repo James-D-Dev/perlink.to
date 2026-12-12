@@ -1,7 +1,7 @@
 import { BioRepository, publicBioPage } from '../../repositories/bioRepository'
 import { AnalyticsRepository } from '../../repositories/analyticsRepository'
 import { getAccountPlan } from '../../utils/plan'
-import { PLAN_LIMITS, showsBranding } from '#shared/plans'
+import { PLAN_LIMITS, roomAllowed, showsBranding } from '#shared/plans'
 import { cleanTracking } from '#shared/tracking'
 import { gatedBioPage, siteGate } from '../../utils/siteAccess'
 import { siteIndexable } from '../../utils/siteIndexing'
@@ -52,6 +52,12 @@ export default defineEventHandler(async (event) => {
   // Pixels and Google tags run while the plan has them, and only as valid IDs
   const tracking = ownerPlan && PLAN_LIMITS[ownerPlan.plan].tracking ? cleanTracking(bioPage.themeConfig?.tracking) : null
   bioPage.themeConfig = { ...bioPage.themeConfig, tracking: tracking ?? undefined }
+  // The 3D room is for paid plans (and sites that opened in 3D before): the
+  // others show their page only, e.g. after a paid plan ends
+  if (!roomAllowed(ownerPlan?.plan, bioPage.roomKept)) {
+    bioPage.themeConfig = { ...bioPage.themeConfig, pageMode: '2d', roomButton: false, room: undefined } as typeof bioPage.themeConfig
+    bioPage.roomThumbnailUrl = null
+  }
   // Template sample photos saved as JPG (sites made before their WebP
   // versions) go out as the WebP ones, a third of the size
   // Thin or untouched-template sites ask search engines not to index them (utils/siteIndexing)

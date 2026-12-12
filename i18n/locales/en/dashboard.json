@@ -120,7 +120,8 @@
         "shareVideo": "Share your room",
         "fab": "3D room",
         "button": "\"3D room\" button on the page",
-        "buttonText": "A button in the corner that takes visitors into your 3D room."
+        "buttonText": "A button in the corner that takes visitors into your 3D room.",
+        "planBadge": "{plan}"
       },
       "settings": {
         "addressHeading": "Site address",
@@ -1111,6 +1112,10 @@
         "models": {
           "title": "You’ve used your 3D models",
           "text": "Upload more of your own models with {plan}, plus Pro themes and more. Or delete a model you no longer show."
+        },
+        "room": {
+          "title": "The 3D room comes with {plan}",
+          "text": "Let visitors walk into your page as a 3D room, first or behind a button. Your room stays saved, so you can keep designing it."
         }
       },
       "history": "Payment history",
@@ -1275,7 +1280,8 @@
         "yes": "Included",
         "no": "Not included",
         "days": "{n} days",
-        "years": "{n} year | {n} years"
+        "years": "{n} year | {n} years",
+        "room": "3D room"
       },
       "nudge": {
         "tryFree": "Try free"

@@ -120,7 +120,8 @@
         "shareVideo": "Chia sẻ phòng của bạn",
         "fab": "Phòng 3D",
         "button": "Nút Phòng 3D trên trang",
-        "buttonText": "Một nút ở góc dưới để khách vào xem Phòng 3D của bạn."
+        "buttonText": "Một nút ở góc dưới để khách vào xem Phòng 3D của bạn.",
+        "planBadge": "{plan}"
       },
       "settings": {
         "addressHeading": "Địa chỉ trang",
@@ -1111,6 +1112,10 @@
         "models": {
           "title": "Bạn đã dùng hết lượt mô hình 3D",
           "text": "Gói {plan} cho tải lên thêm mô hình của riêng bạn, cùng theme Pro và nhiều thứ khác. Hoặc xoá một mô hình bạn không còn trưng bày."
+        },
+        "room": {
+          "title": "Phòng 3D có từ gói {plan}",
+          "text": "Cho khách bước vào trang của bạn như một căn phòng 3D, mở đầu tiên hoặc qua một nút bấm. Phòng của bạn vẫn được lưu, bạn cứ tiếp tục trang trí."
         }
       },
       "history": "Lịch sử thanh toán",
@@ -1275,7 +1280,8 @@
         "yes": "Có",
         "no": "Không có",
         "days": "{n} ngày",
-        "years": "{n} năm"
+        "years": "{n} năm",
+        "room": "Phòng 3D"
       },
       "nudge": {
         "tryFree": "Dùng thử miễn phí"

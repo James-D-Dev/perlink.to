@@ -1732,7 +1732,7 @@ export const USE_CASES: UseCase[] = [
     en: {
       label: '3D profile page',
       metaTitle: '3D Profile Page: Your Link in Bio as a 3D Room | Perlink',
-      metaDescription: 'Make a 3D profile page free: your photo, bio and links, plus a 3D room visitors can walk around, with your photos on the walls. No code, works on phones.',
+      metaDescription: 'Make a 3D profile page: your photo, bio and links, plus a 3D room visitors can walk around, with your photos on the walls. No code, works on phones.',
       eyebrow: '3D profile page',
       title: 'A profile page people walk into, not just scroll past',
       intro: 'Your photo, a short bio and every link in one clean page, and behind it a small 3D room that is yours: your photos on the walls, your links on the objects, music if you like. Visitors look around on their phone or computer. One address: perlink.to/you.',
@@ -1767,8 +1767,8 @@ export const USE_CASES: UseCase[] = [
     },
     vi: {
       label: 'Trang cá nhân 3D',
-      metaTitle: 'Tạo trang cá nhân 3D miễn phí, link bio có phòng 3D | Perlink',
-      metaDescription: 'Tạo trang cá nhân 3D miễn phí: ảnh, giới thiệu, các link của bạn và một căn phòng 3D để mọi người dạo quanh, treo ảnh của bạn. Không cần code.',
+      metaTitle: 'Tạo trang cá nhân 3D, link bio có phòng 3D | Perlink',
+      metaDescription: 'Tạo trang cá nhân 3D: ảnh, giới thiệu, các link của bạn và một căn phòng 3D để mọi người dạo quanh, treo ảnh của bạn. Không cần code.',
       eyebrow: 'Trang cá nhân 3D',
       title: 'Trang cá nhân để người ta bước vào, không chỉ lướt qua',
       intro: 'Ảnh, vài dòng giới thiệu và mọi link của bạn trong một trang gọn gàng, phía sau là một căn phòng 3D của riêng bạn: ảnh treo tường, link gắn trên đồ vật, có cả nhạc nền nếu muốn. Mọi người xem trên điện thoại hay máy tính đều được. Chỉ một địa chỉ: perlink.to/ten-ban.',

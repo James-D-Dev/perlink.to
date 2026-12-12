@@ -1,6 +1,6 @@
 import type { H3Event } from 'h3'
 import { getDB } from './db'
-import { PERIOD_MONTHS, PLAN_LIMITS, PRO_THEME_IDS, effectivePlan, minPlanFor, type BillingPeriod, type PaidPlanId, type PlanFeature, type PlanId } from '#shared/plans'
+import { PERIOD_MONTHS, PLAN_LIMITS, PRO_THEME_IDS, effectivePlan, minPlanFor, showsRoom, type BillingPeriod, type PaidPlanId, type PlanFeature, type PlanId } from '#shared/plans'
 
 export interface AccountPlan {
   plan: PlanId
@@ -115,4 +115,15 @@ export async function requireThemeAllowed(event: H3Event, userId: string, next: 
   const presetId = next?.presetId
   if (!presetId || !PRO_THEME_IDS.has(presetId) || live?.presetId === presetId) return
   await requirePlanFeature(event, userId, 'proThemes')
+}
+
+type RoomTheme = { pageMode?: string; roomButton?: boolean } | null | undefined
+
+/**
+ * Before publishing: the 3D room (first, or behind its button) needs a paid
+ * plan. Sites that opened in 3D before it went paid keep it (roomKept)
+ */
+export async function requireRoomAllowed(event: H3Event, userId: string, next: RoomTheme, site: { roomKept?: boolean }) {
+  if (!showsRoom(next) || site.roomKept) return
+  await requirePlanFeature(event, userId, 'room')
 }

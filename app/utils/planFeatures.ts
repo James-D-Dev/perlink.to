@@ -20,8 +20,8 @@ export function planFeatures(plan: PlanId, t: Translate) {
   const list = [
     f('sites', { n: limits.sites }, limits.sites),
     f('basics'),
-    f('room'),
   ]
+  if (limits.room) list.push(f('room'))
   list.push(Number.isFinite(limits.posts) ? f('posts', { n: limits.posts }) : f('postsUnlimited'))
   if (limits.proThemes) list.push(f('proThemes'))
   if (limits.tracking) list.push(f('tracking'))
@@ -30,7 +30,7 @@ export function planFeatures(plan: PlanId, t: Translate) {
   if (limits.cleanVideo) list.push(f('cleanVideo'))
   // Your own .glb models in the room; "no limit" still stops at MAX_ROOM_MODELS
   const models = Math.min(limits.models, MAX_ROOM_MODELS)
-  list.push(f('models', { n: models }, models))
+  if (limits.room) list.push(f('models', { n: models }, models))
   // Only what works today: domains are listed once they can be connected
   if (limits.customDomain && CUSTOM_DOMAINS_LIVE) list.push(f('customDomains', { n: limits.domains }, limits.domains))
   if (limits.removeBranding && !BRANDING_FOR_ALL) list.push(f('removeBranding'))
