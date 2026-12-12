@@ -957,7 +957,7 @@
       },
       "features": {
         "sites": "{n} live site, unlimited drafts | {n} live sites, unlimited drafts",
-        "basics": "Every template and 50 themes",
+        "basics": "60+ templates and 50 themes",
         "room": "A 3D world for your page",
         "proThemes": "20 Pro themes (glass, luxe, bold)",
         "removeBranding": "Remove “Made with Perlink”",
@@ -975,7 +975,9 @@
         "cleanVideo": "3D room videos without watermark",
         "everythingPlus": "Everything in Plus",
         "allPacks": "Every 3D room pack included",
-        "models": "{n} 3D model of your own | {n} 3D models of your own"
+        "models": "{n} 3D model of your own | {n} 3D models of your own",
+        "templatePacks": "Wedding, birthday, love, Lunar New Year and event templates: $3 a pack, paid once",
+        "allTemplatePacks": "Every template pack"
       },
       "monthly": "Monthly",
       "annual": "Annually",

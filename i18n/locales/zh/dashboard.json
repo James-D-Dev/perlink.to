@@ -957,7 +957,7 @@
       },
       "features": {
         "sites": "{n} 个在线网站，草稿不限 | {n} 个在线网站，草稿不限",
-        "basics": "全部模板和 50 个主题",
+        "basics": "60 多个模板和 50 个主题",
         "room": "为你的页面打造的 3D 世界",
         "proThemes": "20 个 Pro 主题（玻璃、奢华、醒目）",
         "removeBranding": "去除“Made with Perlink”",
@@ -975,7 +975,9 @@
         "cleanVideo": "无水印 3D 房间视频",
         "everythingPlus": "包含 Plus 的全部功能",
         "allPacks": "包含全部 3D 房间包",
-        "models": "{n} 个自己的 3D 模型"
+        "models": "{n} 个自己的 3D 模型",
+        "templatePacks": "婚礼、生日、爱情、农历新年和活动模板：每包 $3，一次付费",
+        "allTemplatePacks": "全部模板包"
       },
       "monthly": "按月",
       "annual": "按年",

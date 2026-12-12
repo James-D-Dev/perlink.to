@@ -957,7 +957,7 @@
       },
       "features": {
         "sites": "公開サイト {n} 件、下書きは無制限 | 公開サイト {n} 件、下書きは無制限",
-        "basics": "すべてのテンプレートと50種類のテーマ",
+        "basics": "60種類以上のテンプレートと50種類のテーマ",
         "room": "ページ用の3Dワールド",
         "proThemes": "20種類の Pro テーマ（グラス、ラグジュアリー、ボールド）",
         "removeBranding": "「Made with Perlink」を非表示",
@@ -975,7 +975,9 @@
         "cleanVideo": "透かしなしの3Dルーム動画",
         "everythingPlus": "Plus のすべての機能",
         "allPacks": "すべての3Dルームパック付き",
-        "models": "自分の 3D モデル {n} 個"
+        "models": "自分の 3D モデル {n} 個",
+        "templatePacks": "ウェディング・誕生日・ラブ・旧正月・イベントのテンプレート：1パック$3の買い切り",
+        "allTemplatePacks": "すべてのテンプレートパック"
       },
       "monthly": "月払い",
       "annual": "年払い",

@@ -957,7 +957,7 @@
       },
       "features": {
         "sites": "{n} trang hiển thị, nháp không giới hạn | {n} trang hiển thị, nháp không giới hạn",
-        "basics": "Mọi mẫu trang và 50 theme",
+        "basics": "Hơn 60 mẫu trang và 50 theme",
         "room": "Thế giới 3D cho trang",
         "proThemes": "20 theme Pro (kính, ánh kim, cá tính)",
         "removeBranding": "Gỡ dòng “Tạo bằng Perlink”",
@@ -975,7 +975,9 @@
         "cleanVideo": "Video phòng 3D không watermark",
         "everythingPlus": "Mọi thứ của gói Plus",
         "allPacks": "Có sẵn mọi gói món 3D cao cấp",
-        "models": "{n} mô hình 3D của riêng bạn"
+        "models": "{n} mô hình 3D của riêng bạn",
+        "templatePacks": "Mẫu cưới, sinh nhật, tình yêu, Tết, sự kiện: 59.000đ/gói, mua 1 lần",
+        "allTemplatePacks": "Mọi gói mẫu trang"
       },
       "monthly": "Theo tháng",
       "annual": "Theo năm",
