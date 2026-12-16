@@ -40,6 +40,14 @@ export default defineEventHandler(async (event) => {
   if (input.slug !== undefined && input.slug.trim()) slug = await uniqueSlug(event, site.id, slugify(input.slug), id)
   else if (status === 'draft' && row.status === 'draft' && title && row.slug.startsWith('draft-')) slug = await uniqueSlug(event, site.id, slugify(title), id)
 
+  // Hidden by the content scan (utils/contentScan): only an admin can put it back
+  if (status === 'published' && (row as PostRow & { removed_at?: string | null }).removed_at) {
+    throw createError({
+      statusCode: 403,
+      statusMessage: 'This post was hidden for breaking the Terms of Service. Remove the links or wording we emailed you about, then contact support.',
+      data: { code: 'POST_REMOVED' },
+    })
+  }
   if (status === 'published' && row.status !== 'published') {
     if (!title) throw createError({ statusCode: 400, statusMessage: 'Give the post a title before publishing' })
     await requirePostRoom(event, site.userId)

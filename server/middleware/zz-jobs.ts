@@ -1,6 +1,7 @@
 import { getDB } from '../utils/db'
 import { runNudges } from '../utils/nudges'
 import { runOccasionReminders } from '../utils/occasionReminders'
+import { runContentScan } from '../utils/contentScan'
 
 // Background jobs without a cron: Pages has no scheduled triggers, so any
 // request may start the hourly jobs after its response. Each worker instance
@@ -29,4 +30,6 @@ async function runHourly(event: Parameters<typeof runNudges>[0]) {
   if (!(claim.meta as { changes?: number }).changes) return
   await runNudges(event)
   await runOccasionReminders(event).catch(error => console.error('[jobs] occasion reminders failed', error))
+  // Weekly scan in batches, and the 2-day deadlines of what it flagged
+  await runContentScan(event).catch(error => console.error('[jobs] content scan failed', error))
 }

@@ -28,13 +28,21 @@ export default defineEventHandler(async (event) => {
       ])
       break
     case 'dismiss':
-      await db.prepare(`UPDATE reports SET status = 'dismissed', resolved_at = datetime('now') WHERE id = ?`).bind(id).run()
+      await db.batch([
+        db.prepare(`UPDATE reports SET status = 'dismissed', resolved_at = datetime('now') WHERE id = ?`).bind(id),
+        // A scan flag behind it was a false alarm: the scan won't raise those matches for that item again
+        db.prepare(`UPDATE content_flags SET status = 'dismissed', resolved_at = datetime('now') WHERE report_id = ? AND status IN ('open', 'hidden')`).bind(id),
+      ])
       break
     case 'restore':
       // Back to the owner: unremoved but still unpublished, they publish it again
-      await db.prepare('UPDATE bio_pages SET removed_at = NULL, removed_reason = NULL, updated_at = CURRENT_TIMESTAMP WHERE id = ?')
-        .bind(report.bio_page_id)
-        .run()
+      await db.batch([
+        db.prepare('UPDATE bio_pages SET removed_at = NULL, removed_reason = NULL, updated_at = CURRENT_TIMESTAMP WHERE id = ?')
+          .bind(report.bio_page_id),
+        // Posts the content scan hid go back to the owner as drafts too
+        db.prepare('UPDATE posts SET removed_at = NULL WHERE bio_page_id = ? AND removed_at IS NOT NULL').bind(report.bio_page_id),
+        db.prepare(`UPDATE content_flags SET status = 'restored', resolved_at = datetime('now') WHERE bio_page_id = ? AND status = 'hidden'`).bind(report.bio_page_id),
+      ])
       break
   }
   return { success: true }
