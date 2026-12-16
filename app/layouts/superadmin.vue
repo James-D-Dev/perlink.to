@@ -125,6 +125,7 @@ const navigationGroups = computed<{ label: string; items: NavigationMenuItem[] }
       { label: "Short Links", icon: "i-lucide-link", to: "/superadmin/links" },
       { label: "QR Codes", icon: "i-lucide-qr-code", to: "/superadmin/qr-codes" },
       { label: "Reports", icon: "i-lucide-flag", to: "/superadmin/reports" },
+      { label: "Content scan", icon: "i-lucide-shield-alert", to: "/superadmin/moderation" },
       { label: "Payments", icon: "i-lucide-wallet", to: "/superadmin/payments" },
       { label: "Emails", icon: "i-lucide-mail", to: "/superadmin/emails", badge: mailbox.value?.unread ? String(mailbox.value.unread) : undefined },
       { label: "Support chat", icon: "i-lucide-message-circle", to: "/superadmin/support", badge: support.value?.unread ? String(support.value.unread) : undefined },
