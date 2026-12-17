@@ -54,6 +54,10 @@ export default defineNuxtConfig({
     // are skipped. Set NUXT_CF_EMAIL_API_TOKEN (and optionally NUXT_EMAIL_FROM)
     // as Cloudflare Pages secrets; the sending domain must be onboarded.
     cfEmailApiToken: "",
+    // The AI site builder (server/utils/aiSite) calls the Claude API with this
+    // key. Empty = the builder is hidden. Set NUXT_ANTHROPIC_API_KEY as a
+    // Cloudflare Pages secret.
+    anthropicApiKey: "",
     cfAccountId: "e12f511fe723c064e1b971cc094a95fd",
     // Custom domains through Cloudflare for SaaS (see docs/custom-domains.md).
     // Empty token = the feature shows as not available yet.

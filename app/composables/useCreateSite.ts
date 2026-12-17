@@ -45,6 +45,9 @@ export function useCreateSite() {
     title?: string
     bio?: string
     avatarFile?: File | null
+    /** The AI builder's own blocks and page language, over the template's samples (its look stays) */
+    blocks?: import('~/types/bio').BioBlock[]
+    language?: string
   }) {
     const template = options.templateId ? PAGE_TEMPLATES.find(t => t.id === options.templateId) : undefined
     const username = options.username || await temporaryAddress(template?.id ?? 'site')
@@ -73,9 +76,10 @@ export function useCreateSite() {
           title: personal ? options.title : content.title,
           bio: personal ? options.bio ?? '' : content.bio,
           avatarUrl: personal ? avatarUrl ?? '' : content.avatarUrl,
-          blocks: content.blocks,
+          blocks: options.blocks ?? content.blocks,
           themeConfig: {
             ...content.themeConfig,
+            ...(options.language ? { language: options.language } : {}),
             pageMode: room ? content.themeConfig.pageMode ?? '2d' : '2d',
             roomButton: room ? content.themeConfig.roomButton : false,
             room: content.room,

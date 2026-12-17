@@ -40,6 +40,23 @@
           <UButton size="sm" :icon="billing?.canTrial ? 'i-lucide-sparkles' : undefined" :label="plansLabel" @click="openPlans" />
         </div>
 
+        <!-- Or let the AI ask and build it (only when the builder is on) -->
+        <NuxtLink
+          v-if="aiOn"
+          to="/dashboard/ai-builder"
+          class="group mt-6 flex items-center gap-3 rounded-2xl bg-gradient-to-r from-violet-50 to-sky-50 p-4 ring-1 ring-violet-200 transition hover:ring-violet-300 dark:from-violet-400/10 dark:to-sky-400/10 dark:ring-violet-300/25"
+          @click="useAnalytics().track('ai_site_entry', { from: 'create_flow' })"
+        >
+          <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-white">
+            <UIcon name="i-lucide-sparkles" class="size-5" />
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block font-semibold">{{ AI_ENTRY[lang].title }}</span>
+            <span class="block text-sm text-ink-muted">{{ AI_ENTRY[lang].text }}</span>
+          </span>
+          <UIcon name="i-lucide-arrow-right" class="size-5 shrink-0 text-ink-muted transition group-hover:translate-x-0.5" />
+        </NuxtLink>
+
         <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <button
             v-for="goal in SITE_GOALS"
@@ -455,6 +472,20 @@ const TEXT: Record<AppLanguage, typeof TEXT_EN> = {
   },
 }
 const text = computed(() => TEXT[lang.value])
+
+// The AI builder, offered on the first step when it's on
+const AI_ENTRY: Record<AppLanguage, { title: string; text: string }> = {
+  en: { title: 'Build it with AI', text: 'Describe your site in a few lines; the AI asks what it needs and builds the page.' },
+  vi: { title: 'Tạo trang bằng AI', text: 'Mô tả vài dòng, AI sẽ hỏi thêm những gì cần và dựng trang cho bạn.' },
+  zh: { title: '用 AI 建站', text: '用几句话描述你的网站，AI 会询问需要的信息并搭建页面。' },
+  ja: { title: 'AI で作る', text: '数行で説明すると、AI が必要なことを質問してページを作ります。' },
+  ko: { title: 'AI로 만들기', text: '몇 줄로 설명하면 AI가 필요한 걸 물어보고 페이지를 만들어요.' },
+}
+const aiOn = ref(false)
+onMounted(async () => {
+  const res = await $fetch<{ enabled: boolean }>('/api/ai-site/status').catch(() => null)
+  aiOn.value = !!res?.enabled
+})
 
 // Arrived right after signing up (see FIRST_SITE_PATH)
 // (read once: the flow then moves to /dashboard/new/goal without the query)
