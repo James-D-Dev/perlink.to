@@ -19,6 +19,10 @@ const TURNS_PER_CHAT = 25
 
 /** Sites built (previews) a day, by plan; paid plans include more */
 export const BUILDS_PER_DAY: Record<string, number> = { free: 3, starter: 15, plus: 25, max: 40 }
+/** Messages a day (questions, answers, off-topic replies included): this many per build allowed */
+const TURNS_PER_BUILD = 8
+/** A plain-text reply is a sentence or two; anything longer is cut */
+const MESSAGE_MAX = 600
 
 type Msg = Anthropic.Beta.BetaMessageParam
 type Block = Anthropic.Beta.BetaContentBlock
@@ -48,10 +52,12 @@ export const aiEnabled = (event: H3Event) => !!useRuntimeConfig(event).anthropic
 
 export async function buildsLeftToday(event: H3Event, userId: string) {
   const { plan } = await getAccountPlan(event, userId).catch(() => ({ plan: 'free' as const }))
-  const row = await getDB(event).prepare(`SELECT COALESCE(SUM(builds), 0) AS n FROM ai_site_chats WHERE user_id = ? AND updated_at >= datetime('now', '-1 day')`)
-    .bind(userId).first<{ n: number }>()
+  const row = await getDB(event).prepare(`SELECT COALESCE(SUM(builds), 0) AS n, COALESCE(SUM(turns), 0) AS t FROM ai_site_chats WHERE user_id = ? AND updated_at >= datetime('now', '-1 day')`)
+    .bind(userId).first<{ n: number; t: number }>()
   const limit = BUILDS_PER_DAY[plan] ?? BUILDS_PER_DAY.free!
-  return { plan, limit, left: Math.max(0, limit - (row?.n ?? 0)) }
+  // Out of builds, or of messages (so the chat can't be used for anything but sites)
+  const turnsLeft = limit * TURNS_PER_BUILD - (row?.t ?? 0)
+  return { plan, limit, left: turnsLeft > 0 ? Math.max(0, limit - (row?.n ?? 0)) : 0 }
 }
 
 const buildInput = z.object({
@@ -130,7 +136,7 @@ export async function runTurn(event: H3Event, chat: ChatRow, input: { text?: str
     try {
       response = await client.beta.messages.stream({
         model: MODEL,
-        max_tokens: 32000,
+        max_tokens: 24000,
         betas: ['server-side-fallback-2026-07-01'],
         fallbacks: 'default',
         thinking: { type: 'adaptive' },
@@ -188,7 +194,7 @@ export async function runTurn(event: H3Event, chat: ChatRow, input: { text?: str
       result = { type: 'ask', ask: { message: String(parsed.message ?? ''), questions: (parsed.questions ?? []).slice(0, 4) } }
     } else {
       const text = response.content.filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === 'text').map(b => b.text).join('\n').trim()
-      result = { type: 'message', text }
+      result = { type: 'message', text: text.length > MESSAGE_MAX ? `${text.slice(0, MESSAGE_MAX).trimEnd()}…` : text }
     }
   }
 
