@@ -38,6 +38,7 @@
             />
             <USelect v-model="statusFilter" :items="statusOptions" placeholder="Status" class="w-36" />
             <USelect v-model="planFilter" :items="planOptions" placeholder="Plan" class="w-36" />
+            <USelect v-model="siteFilter" :items="siteOptions" placeholder="Site" class="w-40" />
             <USelect v-model="sortBy" :items="sortOptions" class="w-44" />
             <UButton
               variant="ghost"
@@ -103,17 +104,21 @@ interface User {
   plan: string
   createdAt: string
   bioCount: number
+  liveCount: number
   linkCount: number
   qrCount: number
   providers: string[]
 }
 
 // How they signed in: a small brand mark on the avatar's corner
-const PROVIDER: Record<string, { label: string; icon: string; color: string }> = {
-  google: { label: 'Google', icon: 'i-simple-icons-google', color: 'text-[#4285F4]' },
-  facebook: { label: 'Facebook', icon: 'i-simple-icons-facebook', color: 'text-[#1877F2]' },
-  tiktok: { label: 'TikTok', icon: 'i-simple-icons-tiktok', color: 'text-black dark:text-white' },
+const PROVIDER: Record<string, { label: string; icon: string }> = {
+  google: { label: 'Google', icon: 'i-logos-google-icon' },
+  facebook: { label: 'Facebook', icon: 'i-logos-facebook' },
+  tiktok: { label: 'TikTok', icon: 'i-logos-tiktok-icon' },
 }
+
+/** Where their sites stand: some live, only drafts, or none yet */
+const siteState = (u: User) => u.liveCount > 0 ? 'live' : u.bioCount > 0 ? 'draft' : 'none'
 
 interface Stats {
   total: number
@@ -157,6 +162,14 @@ const planOptions = PLAN_OPTIONS_WITH_ALL.map(o =>
   (o as { value: unknown }).value === null ? { ...(o as object), label: 'All plans' } : o
 ) as SelectItem[];
 
+const siteFilter = ref<string | null>(null);
+const siteOptions = ref<SelectItem[]>([
+  { label: 'All sites', value: null as unknown as string },
+  { label: 'Has a live site', value: 'live' },
+  { label: 'Drafts only', value: 'draft' },
+  { label: 'No site', value: 'none' },
+]);
+
 const sortOptions = ref<SelectItem[]>([
   { label: 'Newest', value: 'created' },
   { label: 'Oldest', value: 'oldest' },
@@ -194,7 +207,7 @@ const columns: TableColumn<User>[] = [
           ...(user.providers ?? []).slice(0, 1).map(p => h('span', {
             class: 'absolute -bottom-1 -right-1 flex size-4 items-center justify-center rounded-full bg-default ring-2 ring-default',
             title: `Signed in with ${(user.providers ?? []).map(x => PROVIDER[x]?.label ?? x).join(', ')}`,
-          }, [h(UIcon, { name: PROVIDER[p]?.icon ?? 'i-lucide-key-round', class: ['size-2.5', PROVIDER[p]?.color ?? 'text-muted'] })]))
+          }, [h(UIcon, { name: PROVIDER[p]?.icon ?? 'i-lucide-key-round', class: ['size-2.5', PROVIDER[p] ? '' : 'text-muted'] })]))
         ]),
         h('div', { class: 'min-w-0' }, [
           h('p', { class: 'truncate font-medium text-highlighted group-hover:text-primary' }, user.name || 'No name'),
@@ -218,6 +231,20 @@ const columns: TableColumn<User>[] = [
           success: 'bg-success', warning: 'bg-warning', error: 'bg-error', neutral: 'bg-dimmed'
         }[statusColors[status] || 'neutral']] }),
         status
+      ])
+    }
+  },
+  {
+    id: 'site',
+    header: 'Site',
+    cell: ({ row }) => {
+      const u = row.original
+      const state = siteState(u)
+      const drafts = u.bioCount - u.liveCount
+      if (state === 'none') return h('span', { class: 'text-dimmed' }, 'No site')
+      return h('div', { class: 'flex items-center gap-1.5' }, [
+        u.liveCount ? h(UBadge, { variant: 'subtle', color: 'success', size: 'sm', icon: 'i-lucide-globe' }, () => `Live${u.liveCount > 1 ? ` ${u.liveCount}` : ''}`) : null,
+        drafts ? h(UBadge, { variant: 'subtle', color: 'warning', size: 'sm', icon: 'i-lucide-pencil-line' }, () => `Draft${drafts > 1 ? ` ${drafts}` : ''}`) : null,
       ])
     }
   },
@@ -271,6 +298,10 @@ const filteredUsers = computed(() => {
     result = result.filter((u) => u.plan === planFilter.value);
   }
 
+  if (siteFilter.value) {
+    result = result.filter((u) => siteState(u) === siteFilter.value);
+  }
+
   const content = (u: User) => u.bioCount + u.linkCount + u.qrCount;
   const sorters: Record<string, (a: User, b: User) => number> = {
     created: (a, b) => toTime(b.createdAt) - toTime(a.createdAt),
@@ -299,7 +330,7 @@ const paidPercent = computed(() =>
 );
 
 // Reset to first page when filters change
-watch([searchQuery, statusFilter, planFilter, sortBy], () => {
+watch([searchQuery, statusFilter, planFilter, siteFilter, sortBy], () => {
   currentPage.value = 1;
 });
 

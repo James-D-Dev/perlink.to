@@ -21,6 +21,7 @@ export default defineEventHandler(async (event) => {
         p.status,
         p.created_at as createdAt,
         (SELECT COUNT(*) FROM bio_pages b WHERE b.user_id = p.id) as bioCount,
+        (SELECT COUNT(*) FROM bio_pages b WHERE b.user_id = p.id AND b.is_published = 1 AND b.removed_at IS NULL) as liveCount,
         (SELECT COUNT(*) FROM links l WHERE l.user_id = p.id) as linkCount,
         (SELECT COUNT(*) FROM qr_codes q WHERE q.user_id = p.id) as qrCount,
         (SELECT GROUP_CONCAT(DISTINCT a.provider) FROM auth_accounts a WHERE a.user_id = p.id) as providers
@@ -41,6 +42,8 @@ export default defineEventHandler(async (event) => {
       status: u.status || 'active',
       createdAt: u.createdAt,
       bioCount: u.bioCount || 0,
+      // Sites live now; the rest are drafts (or taken down)
+      liveCount: u.liveCount || 0,
       linkCount: u.linkCount || 0,
       qrCount: u.qrCount || 0,
       // Google sign-ins aren't in auth_accounts: an email account with no other provider is Google
