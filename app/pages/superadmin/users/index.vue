@@ -103,6 +103,8 @@ interface User {
   status: 'active' | 'pending' | 'banned' | 'inactive'
   plan: string
   createdAt: string
+  lastActiveAt: string | null
+  lastActiveGuess: boolean
   bioCount: number
   liveCount: number
   linkCount: number
@@ -173,6 +175,7 @@ const siteOptions = ref<SelectItem[]>([
 const sortOptions = ref<SelectItem[]>([
   { label: 'Newest', value: 'created' },
   { label: 'Oldest', value: 'oldest' },
+  { label: 'Recently active', value: 'active' },
   { label: 'Most content', value: 'content' },
   { label: 'Name (A-Z)', value: 'name' },
 ]);
@@ -261,6 +264,23 @@ const columns: TableColumn<User>[] = [
     }
   },
   {
+    accessorKey: 'lastActiveAt',
+    header: 'Last active',
+    cell: ({ row }) => {
+      const u = row.original
+      if (!u.lastActiveAt) return h('span', { class: 'text-dimmed' }, '-')
+      const ago = timeAgo(u.lastActiveAt)
+      const recent = Date.now() - toTime(u.lastActiveAt) < 24 * 60 * 60 * 1000
+      return h('span', {
+        class: ['inline-flex items-center gap-1.5 whitespace-nowrap', recent ? 'text-default' : 'text-muted'],
+        title: `${new Date(u.lastActiveAt).toLocaleString('en-US')}${u.lastActiveGuess ? ' (last site edit or signup; not seen since activity is tracked)' : ''}`,
+      }, [
+        recent && !u.lastActiveGuess ? h('span', { class: 'size-1.5 rounded-full bg-success' }) : null,
+        u.lastActiveGuess ? `~${ago}` : ago,
+      ])
+    }
+  },
+  {
     accessorKey: 'createdAt',
     header: 'Joined',
     cell: ({ row }) => h('span', { class: 'text-muted' }, formatAdminDate(row.original.createdAt))
@@ -306,6 +326,7 @@ const filteredUsers = computed(() => {
   const sorters: Record<string, (a: User, b: User) => number> = {
     created: (a, b) => toTime(b.createdAt) - toTime(a.createdAt),
     oldest: (a, b) => toTime(a.createdAt) - toTime(b.createdAt),
+    active: (a, b) => toTime(b.lastActiveAt) - toTime(a.lastActiveAt),
     content: (a, b) => content(b) - content(a),
     name: (a, b) => (a.name || a.email).localeCompare(b.name || b.email),
   };

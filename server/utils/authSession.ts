@@ -57,9 +57,32 @@ function rememberCountry(event: H3Event, userId: string) {
   if (ctx?.waitUntil) ctx.waitUntil(write)
 }
 
+const ACTIVE_EVERY_MS = 10 * 60 * 1000
+const activeWritten = new Map<string, number>()
+
+/**
+ * Note that the account is in use (profiles.last_active_at), for Superadmin →
+ * Users. At most every 10 minutes per account: remembered in this isolate, and
+ * the UPDATE itself skips a recent value. Never holds up the request.
+ */
+export function rememberActive(event: H3Event, userId: string) {
+  const now = Date.now()
+  if (now - (activeWritten.get(userId) ?? 0) < ACTIVE_EVERY_MS) return
+  activeWritten.set(userId, now)
+  if (activeWritten.size > 5000) activeWritten.clear()
+  const write = getDB(event)
+    .prepare(`UPDATE profiles SET last_active_at = ? WHERE id = ? AND (last_active_at IS NULL OR last_active_at < ?)`)
+    .bind(new Date(now).toISOString(), userId, new Date(now - ACTIVE_EVERY_MS).toISOString())
+    .run()
+    .catch(error => console.error('[auth] last active not saved', error))
+  const ctx = event.context.cloudflare?.context
+  if (ctx?.waitUntil) ctx.waitUntil(write)
+}
+
 /** Start a login session for a user (replaces any previous session cookie) */
 export async function startUserSession(event: H3Event, user: SessionUser) {
   rememberCountry(event, user.id)
+  rememberActive(event, user.id)
   const state = await accountState(event, user.id)
   // Signing in on a device brings the account's language with it
   if (state?.language) setCookie(event, LANGUAGE_COOKIE, toAppLanguage(state.language), { maxAge: 60 * 60 * 24 * 365, sameSite: 'lax', path: '/' })

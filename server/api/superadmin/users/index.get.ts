@@ -20,6 +20,9 @@ export default defineEventHandler(async (event) => {
         p.plan_expires_at as planExpiresAt,
         p.status,
         p.created_at as createdAt,
+        p.last_active_at as lastActiveAt,
+        -- Before last_active_at was kept: the last edit of one of their sites
+        (SELECT MAX(MAX(COALESCE(b.updated_at, ''), COALESCE(b.draft_updated_at, ''))) FROM bio_pages b WHERE b.user_id = p.id) as lastEditAt,
         (SELECT COUNT(*) FROM bio_pages b WHERE b.user_id = p.id) as bioCount,
         (SELECT COUNT(*) FROM bio_pages b WHERE b.user_id = p.id AND b.is_published = 1 AND b.removed_at IS NULL) as liveCount,
         (SELECT COUNT(*) FROM links l WHERE l.user_id = p.id) as linkCount,
@@ -41,6 +44,9 @@ export default defineEventHandler(async (event) => {
       plan: effectivePlan(u.plan, u.planExpiresAt),
       status: u.status || 'active',
       createdAt: u.createdAt,
+      // Seen using the app; else (not seen since it was kept) a guess from their last site edit or signup
+      lastActiveAt: u.lastActiveAt || [u.lastEditAt, u.createdAt].filter(Boolean).sort().at(-1) || null,
+      lastActiveGuess: !u.lastActiveAt,
       bioCount: u.bioCount || 0,
       // Sites live now; the rest are drafts (or taken down)
       liveCount: u.liveCount || 0,

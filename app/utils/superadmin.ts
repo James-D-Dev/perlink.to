@@ -39,3 +39,15 @@ export function formatAdminDate(date: string | Date | null | undefined): string 
 export function toTime(date: string | null | undefined): number {
   return date ? new Date(date).getTime() : 0
 }
+
+/** How long ago, short: "just now", "5m ago", "3h ago", "2d ago", "4mo ago", "1y ago" */
+export function timeAgo(date: string | Date | null | undefined): string {
+  if (!date) return '-'
+  const s = Math.max(0, (Date.now() - new Date(date).getTime()) / 1000)
+  if (s < 60) return 'just now'
+  if (s < 3600) return `${Math.floor(s / 60)}m ago`
+  if (s < 86400) return `${Math.floor(s / 3600)}h ago`
+  if (s < 86400 * 30) return `${Math.floor(s / 86400)}d ago`
+  if (s < 86400 * 365) return `${Math.floor(s / (86400 * 30))}mo ago`
+  return `${Math.floor(s / (86400 * 365))}y ago`
+}
