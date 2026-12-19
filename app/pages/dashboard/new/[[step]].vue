@@ -162,6 +162,8 @@
           <UButton size="sm" :icon="billing?.canTrial ? 'i-lucide-sparkles' : undefined" :label="plansLabel" @click="openPlans" />
         </div>
 
+        <SiteTemplatePackNote :template-id="state.templateId" class="mt-6" />
+
         <div class="mt-8 flex items-center rounded-2xl bg-paper px-4 ring-1 ring-line transition focus-within:ring-2 focus-within:ring-tint">
           <span class="shrink-0 text-lg text-ink-muted">perlink.to/</span>
           <input
@@ -222,6 +224,8 @@
 
     <!-- Back and Continue, always at hand -->
     <footer v-if="stepIndex >= 0" class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/90 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+      <!-- A paid template just picked: its price, next to the button -->
+      <SiteTemplatePackNote v-if="step === 'look'" bar :template-id="state.templateId" />
       <p v-if="atSiteLimit" class="flex items-center gap-1.5 border-b border-line px-4 py-2 text-xs text-ink-muted sm:hidden">
         <UIcon name="i-lucide-info" class="size-3.5 shrink-0 text-sky-600 dark:text-sky-300" />
         <span class="min-w-0 flex-1">{{ text.limitShort(billing!.limits.sites) }}</span>

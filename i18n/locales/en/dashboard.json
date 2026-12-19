@@ -1601,7 +1601,9 @@
       "done": "Got it",
       "noPayment": "Payments aren’t available right now. Please try again later.",
       "badge": "{price} · one-time",
-      "orPlan": "Or a paid plan: every template included"
+      "orPlan": "Or a paid plan: every template included",
+      "selected": "{name} pack · {price}, paid once.",
+      "selectedText": "Free to pick and edit; you pay only to publish."
     }
   }
 }
