@@ -1,116 +1,159 @@
 <template>
   <!-- The editor's AI assistant: a glass button floating over the editor, and
-       a glass panel where they say what to change. Each change is applied to
-       the editor at once and can be undone -->
-  <!-- In <body>, like the editor's bottom bar on phones: the editor slides
+       a sheet (on phones, docked to the bottom like a system sheet; on wide
+       screens, a card at the bottom right) where they say what to change.
+       Each change lands in the editor at once and can be undone.
+       In <body>, like the editor's bottom bar on phones: the editor slides
        its tabs with transforms, which would trap fixed layers under that bar -->
   <Teleport to="body">
   <div v-if="enabled" class="contents">
     <Transition name="ai-fab">
       <button
-        v-if="!open && !props.hidden"
+        v-if="!open && !props.hidden && !overlayOpen"
         type="button"
-        class="ai-fab group fixed bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] lg:bottom-5 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-2.5 rounded-full py-2 pl-2 pr-5 print:hidden"
+        class="ai-fab group fixed bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] lg:bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center rounded-full py-2.5 pl-3.5 print:hidden"
+        :class="compact ? 'is-compact pr-3.5' : 'pr-5'"
+        :aria-label="text.fab"
         @click="openPanel"
       >
         <span class="ai-halo" aria-hidden="true" />
-        <span class="ai-orb size-8" aria-hidden="true"><span /></span>
-        <span class="relative text-[15px] font-semibold tracking-tight text-ink">{{ text.fab }}</span>
+        <svg class="ai-spark relative size-6" viewBox="0 0 24 24" aria-hidden="true"><use href="#ai-spark-shape" /></svg>
+        <span class="ai-fab-label relative overflow-hidden whitespace-nowrap text-[15px] font-semibold tracking-tight text-ink">{{ text.fab }}</span>
       </button>
+    </Transition>
+
+    <!-- The sparkle, defined once -->
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="ai-spark-fill" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4f8cff" />
+          <stop offset="0.45" stop-color="#9b6bff" />
+          <stop offset="0.75" stop-color="#ff5c8a" />
+          <stop offset="1" stop-color="#ffb02e" />
+        </linearGradient>
+        <path id="ai-spark-shape" fill="url(#ai-spark-fill)" d="M12 1.5c.5 5.6 4.9 10 10.5 10.5-5.6.5-10 4.9-10.5 10.5C11.5 16.9 7.1 12.5 1.5 12 7.1 11.5 11.5 7.1 12 1.5Z" />
+      </defs>
+    </svg>
+
+    <Transition name="ai-backdrop">
+      <div v-if="open" class="fixed inset-0 z-[65] bg-black/25 lg:hidden" aria-hidden="true" @click="open = false" />
     </Transition>
 
     <Transition name="ai-panel">
       <section
         v-if="open"
-        class="ai-glass fixed inset-x-2 bottom-[calc(env(safe-area-inset-bottom)+0.5rem)] z-[70] flex h-[min(82dvh,720px)] flex-col overflow-hidden rounded-[34px] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[420px] sm:h-[min(700px,calc(100dvh-6rem))]"
+        class="ai-sheet fixed inset-x-1.5 bottom-[calc(env(safe-area-inset-bottom)+0.375rem)] z-[70] flex h-[min(86dvh,760px)] flex-col overflow-hidden rounded-[36px] lg:inset-x-auto lg:bottom-5 lg:right-5 lg:h-[min(720px,calc(100dvh-6rem))] lg:w-[430px]"
+        :style="dragY ? { transform: `translateY(${dragY}px)`, transition: 'none' } : undefined"
         role="dialog"
         :aria-label="text.title"
         @keydown.esc="open = false"
       >
-        <!-- Header -->
-        <header class="flex shrink-0 items-center gap-3 px-4 pb-2 pt-4">
-          <span class="ai-orb size-9 shrink-0" :class="busy && 'is-busy'" aria-hidden="true"><span /></span>
-          <div class="min-w-0 flex-1">
-            <p class="text-[17px] font-semibold leading-tight tracking-tight text-ink">{{ text.title }}</p>
-            <p class="truncate text-[13px] text-ink-muted">{{ busy ? text.working : text.subtitle }}</p>
-          </div>
-          <button v-if="items.length" type="button" class="ai-chip-btn" :title="text.reset" :aria-label="text.reset" :disabled="busy" @click="reset">
-            <UIcon name="i-lucide-square-pen" class="size-[18px]" />
-          </button>
-          <button type="button" class="ai-chip-btn" :aria-label="text.close" @click="open = false">
-            <UIcon name="i-lucide-x" class="size-[18px]" />
-          </button>
-        </header>
+        <!-- Grab handle (phones: drag down to close) and the top row -->
+        <div
+          class="shrink-0 touch-none select-none"
+          @touchstart.passive="dragStart"
+          @touchmove.passive="dragMove"
+          @touchend="dragEnd"
+        >
+          <div class="flex justify-center pt-2.5 lg:hidden"><span class="h-[5px] w-10 rounded-full bg-ink-muted/35" /></div>
+          <header class="flex items-center gap-3 px-4 pb-1 pt-2 lg:pt-4">
+            <template v-if="items.length">
+              <svg class="ai-spark size-7 shrink-0" :class="busy && 'is-busy'" viewBox="0 0 24 24" aria-hidden="true"><use href="#ai-spark-shape" /></svg>
+              <div class="min-w-0 flex-1">
+                <p class="text-[16px] font-semibold leading-tight tracking-tight text-ink">{{ text.title }}</p>
+                <p class="truncate text-[12.5px] text-ink-muted">{{ busy ? text.working : `perlink.to/${props.username}` }}</p>
+              </div>
+              <button type="button" class="ai-round-btn" :title="text.reset" :aria-label="text.reset" :disabled="busy" @click="reset">
+                <UIcon name="i-lucide-square-pen" class="size-[19px]" />
+              </button>
+            </template>
+            <span v-else class="flex-1" />
+            <button type="button" class="ai-round-btn" :aria-label="text.close" @click="open = false">
+              <UIcon name="i-lucide-x" class="size-[22px]" />
+            </button>
+          </header>
+        </div>
 
         <!-- Thread -->
-        <div ref="scroller" class="ai-scroll min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-3">
-          <!-- Nothing yet: a hello and ideas to start from -->
-          <div v-if="!items.length" class="flex h-full flex-col items-center justify-center gap-5 pb-6 text-center">
-            <span class="ai-orb size-16" aria-hidden="true"><span /></span>
-            <div>
-              <p class="text-[22px] font-semibold tracking-tight text-ink">{{ text.hello }}</p>
-              <p class="mx-auto mt-1 max-w-72 text-[14px] text-ink-muted">{{ text.helloText }}</p>
+        <div ref="scroller" class="ai-scroll min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-3">
+          <!-- Nothing yet: the sparkle, a hello, and ideas to start from -->
+          <div v-if="!items.length" class="flex min-h-full flex-col justify-center pb-4">
+            <div class="flex flex-col items-center text-center">
+              <svg class="ai-spark ai-spark-hero size-14" viewBox="0 0 24 24" aria-hidden="true"><use href="#ai-spark-shape" /></svg>
+              <p class="mt-6 max-w-[19ch] text-[28px] font-medium leading-[1.2] tracking-tight text-ink sm:text-[30px]">{{ hello }}</p>
             </div>
-            <div class="flex flex-wrap justify-center gap-2">
-              <button v-for="idea in text.ideas" :key="idea" type="button" class="ai-suggestion" @click="send(idea)">{{ idea }}</button>
+            <div class="mt-8 flex flex-col items-start gap-2.5">
+              <button
+                v-for="(idea, n) in text.ideas"
+                :key="idea"
+                type="button"
+                class="ai-suggestion"
+                :style="{ animationDelay: `${120 + n * 60}ms` }"
+                @click="send(idea)"
+              >
+                {{ idea }}
+              </button>
             </div>
           </div>
 
           <template v-for="(item, i) in items" :key="i">
             <!-- Them -->
             <div v-if="item.kind === 'you'" class="flex justify-end">
-              <p class="ai-you max-w-[82%] whitespace-pre-wrap rounded-[22px] rounded-br-[8px] px-4 py-2.5 text-[15px] leading-snug">{{ item.text }}</p>
+              <p class="ai-you max-w-[82%] whitespace-pre-wrap rounded-[24px] rounded-br-[8px] px-4 py-2.5 text-[15.5px] leading-snug">{{ item.text }}</p>
             </div>
 
             <!-- A change, applied -->
-            <div v-else-if="item.kind === 'edit'" class="ai-card rounded-[24px] p-3.5">
-              <div class="flex items-start gap-2.5">
-                <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full" :class="item.undone ? 'bg-ink-muted/20 text-ink-muted' : 'bg-gradient-to-br from-emerald-400 to-teal-500 text-white shadow-sm'">
-                  <UIcon :name="item.undone ? 'i-lucide-undo-2' : 'i-lucide-check'" class="size-3.5" />
-                </span>
-                <div class="min-w-0 flex-1">
-                  <p class="text-[13px] font-semibold uppercase tracking-wide" :class="item.undone ? 'text-ink-muted' : 'text-emerald-600 dark:text-emerald-400'">{{ item.undone ? text.undone : text.applied }}</p>
-                  <p class="mt-0.5 text-[15px] leading-snug text-ink">{{ item.text }}</p>
+            <div v-else-if="item.kind === 'edit'" class="flex gap-3">
+              <svg class="ai-spark mt-1 size-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><use href="#ai-spark-shape" /></svg>
+              <div class="min-w-0 flex-1">
+                <p class="text-[15.5px] leading-relaxed text-ink">{{ item.text }}</p>
+                <div class="mt-2 flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] font-semibold" :class="item.undone ? 'bg-ink-muted/15 text-ink-muted' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'">
+                    <UIcon :name="item.undone ? 'i-lucide-undo-2' : 'i-lucide-check'" class="size-3.5" />
+                    {{ item.undone ? text.undone : text.applied }}
+                  </span>
+                  <button v-if="!item.undone && i === lastEditIndex" type="button" class="ai-pill-btn" @click="undo(i)">
+                    <UIcon name="i-lucide-undo-2" class="size-4" />
+                    {{ text.undo }}
+                  </button>
                 </div>
-              </div>
-              <div v-if="!item.undone && i === lastEditIndex" class="mt-3 flex justify-end">
-                <button type="button" class="ai-pill-btn" @click="undo(i)">
-                  <UIcon name="i-lucide-undo-2" class="size-4" />
-                  {{ text.undo }}
-                </button>
               </div>
             </div>
 
             <!-- Questions -->
-            <div v-else-if="item.kind === 'ask'" class="space-y-2">
-              <p v-if="item.text" class="ai-bubble max-w-[88%] rounded-[22px] rounded-bl-[8px] px-4 py-2.5 text-[15px] leading-snug text-ink">{{ item.text }}</p>
-              <div v-if="i === items.length - 1 && !busy" class="ai-card space-y-3 rounded-[24px] p-3.5">
-                <div v-for="q in item.questions" :key="q.id" class="space-y-1.5">
-                  <p class="text-[14px] font-medium text-ink">{{ q.question }}</p>
-                  <div v-if="q.options?.length" class="flex flex-wrap gap-1.5">
-                    <button
-                      v-for="option in q.options"
-                      :key="option"
-                      type="button"
-                      class="ai-option"
-                      :class="picked(q.id, option) && 'is-on'"
-                      @click="pick(q, option)"
-                    >
-                      {{ option }}
-                    </button>
+            <div v-else-if="item.kind === 'ask'" class="flex gap-3">
+              <svg class="ai-spark mt-1 size-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><use href="#ai-spark-shape" /></svg>
+              <div class="min-w-0 flex-1 space-y-3">
+                <p v-if="item.text" class="text-[15.5px] leading-relaxed text-ink">{{ item.text }}</p>
+                <div v-if="i === items.length - 1 && !busy" class="ai-card space-y-3.5 rounded-[24px] p-4">
+                  <div v-for="q in item.questions" :key="q.id" class="space-y-2">
+                    <p class="text-[14.5px] font-medium text-ink">{{ q.question }}</p>
+                    <div v-if="q.options?.length" class="flex flex-wrap gap-1.5">
+                      <button
+                        v-for="option in q.options"
+                        :key="option"
+                        type="button"
+                        class="ai-option"
+                        :class="picked(q.id, option) && 'is-on'"
+                        @click="pick(q, option)"
+                      >
+                        {{ option }}
+                      </button>
+                    </div>
+                    <input v-model="answers[q.id]" type="text" class="ai-field" :placeholder="q.placeholder || text.answer">
                   </div>
-                  <input v-model="answers[q.id]" type="text" class="ai-field" :placeholder="q.placeholder || text.answer">
-                </div>
-                <div class="flex justify-end gap-2 pt-1">
-                  <button type="button" class="ai-pill-btn" @click="sendAnswers(true)">{{ text.skip }}</button>
-                  <button type="button" class="ai-send-pill" @click="sendAnswers(false)">{{ text.send }}</button>
+                  <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" class="ai-pill-btn" @click="sendAnswers(true)">{{ text.skip }}</button>
+                    <button type="button" class="ai-send-pill" @click="sendAnswers(false)">{{ text.send }}</button>
+                  </div>
                 </div>
               </div>
             </div>
 
             <!-- Words from the assistant -->
-            <div v-else-if="item.kind === 'ai'" class="flex">
-              <p class="ai-bubble max-w-[88%] whitespace-pre-wrap rounded-[22px] rounded-bl-[8px] px-4 py-2.5 text-[15px] leading-snug text-ink">{{ item.text }}</p>
+            <div v-else-if="item.kind === 'ai'" class="flex gap-3">
+              <svg class="ai-spark mt-1 size-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><use href="#ai-spark-shape" /></svg>
+              <p class="min-w-0 flex-1 whitespace-pre-wrap text-[15.5px] leading-relaxed text-ink">{{ item.text }}</p>
             </div>
 
             <!-- Something went wrong -->
@@ -122,35 +165,43 @@
           </template>
 
           <!-- Working -->
-          <div v-if="busy" class="flex items-center gap-2.5 pl-1">
-            <span class="ai-dots" aria-hidden="true"><i /><i /><i /></span>
-            <span class="ai-shimmer text-[14px] font-medium">{{ text.working }}</span>
+          <div v-if="busy" class="flex items-center gap-3">
+            <svg class="ai-spark is-busy size-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><use href="#ai-spark-shape" /></svg>
+            <span class="ai-shimmer text-[15px] font-medium">{{ text.working }}</span>
           </div>
         </div>
 
-        <!-- Composer -->
-        <footer class="shrink-0 px-3 pb-3 pt-1">
-          <form class="ai-composer flex items-end gap-2 rounded-[26px] py-1.5 pl-4 pr-1.5" @submit.prevent="send()">
-            <textarea
-              ref="input"
-              v-model="draft"
-              rows="1"
-              maxlength="2000"
-              class="max-h-32 min-h-[36px] flex-1 resize-none bg-transparent py-2 text-[15px] leading-snug text-ink outline-none placeholder:text-ink-muted"
-              :placeholder="text.placeholder"
-              @input="grow"
-              @keydown.enter.exact="onEnter"
-            />
-            <button
-              type="submit"
-              class="ai-send flex size-9 shrink-0 items-center justify-center rounded-full text-white transition"
-              :disabled="busy || !draft.trim()"
-              :aria-label="text.send"
-            >
-              <UIcon name="i-lucide-arrow-up" class="size-5" />
-            </button>
+        <!-- Composer: the site it works on, then the words -->
+        <footer class="ai-dock shrink-0 px-3 pb-3 pt-2">
+          <form class="ai-composer rounded-[30px] p-2.5" @submit.prevent="send()">
+            <div class="mb-1 flex">
+              <span class="ai-context inline-flex max-w-[75%] items-center gap-2 rounded-full py-1.5 pl-2 pr-3.5 text-[14px] text-ink">
+                <UIcon name="i-lucide-globe" class="size-[18px] shrink-0 text-sky-500" />
+                <span class="truncate">perlink.to/{{ props.username }}</span>
+              </span>
+            </div>
+            <div class="flex items-end gap-2 pl-2">
+              <textarea
+                ref="input"
+                v-model="draft"
+                rows="1"
+                maxlength="2000"
+                class="max-h-32 min-h-[44px] flex-1 resize-none bg-transparent py-2.5 text-[16px] leading-snug text-ink outline-none placeholder:text-ink-muted"
+                :placeholder="text.placeholder"
+                @input="grow"
+                @keydown.enter.exact="onEnter"
+              />
+              <button
+                type="submit"
+                class="ai-send flex size-11 shrink-0 items-center justify-center rounded-full transition"
+                :disabled="busy || !draft.trim()"
+                :aria-label="text.send"
+              >
+                <UIcon name="i-lucide-send-horizontal" class="size-5" />
+              </button>
+            </div>
           </form>
-          <p class="mt-1.5 text-center text-[11px] text-ink-muted">{{ text.note }}</p>
+          <p class="mt-2 text-center text-[11px] text-ink-muted dark:text-white/70">{{ text.note }}</p>
         </footer>
       </section>
     </Transition>
@@ -178,14 +229,14 @@ const { locale } = useI18n()
 const lang = computed<AppLanguage>(() => toAppLanguage(locale.value))
 
 const TEXT: Record<AppLanguage, {
-  fab: string; title: string; subtitle: string; hello: string; helloText: string; ideas: string[]; placeholder: string
+  fab: string; title: string; subtitle: string; hello: string; helloName: (name: string) => string; helloText: string; ideas: string[]; placeholder: string
   working: string; applied: string; undone: string; undo: string; send: string; skip: string; answer: string; retry: string
   reset: string; close: string; note: string
   errors: { failed: string; refused: string; blocked: string; limit: string; turns: string }
 }> = {
   vi: {
     fab: 'Nhờ AI sửa trang', title: 'Trợ lý AI', subtitle: 'Nói điều bạn muốn, AI sửa trang giúp bạn',
-    hello: 'Bạn muốn sửa gì?', helloText: 'AI đọc trang của bạn và sửa ngay trong trình chỉnh sửa. Bạn hoàn tác được mọi lúc.',
+    hello: 'Bạn muốn sửa gì trên trang?', helloName: name => `Bạn muốn sửa gì trên trang, ${name}?`, helloText: 'AI đọc trang của bạn và sửa ngay trong trình chỉnh sửa. Bạn hoàn tác được mọi lúc.',
     ideas: ['Viết lại phần giới thiệu hay hơn', 'Thêm form liên hệ', 'Sắp xếp lại các phần cho hợp lý', 'Dịch trang sang tiếng Anh'],
     placeholder: 'Ví dụ: thêm giờ mở cửa 8h–22h…', working: 'Đang sửa trang…', applied: 'Đã sửa trang', undone: 'Đã hoàn tác',
     undo: 'Hoàn tác', send: 'Gửi', skip: 'Bỏ qua', answer: 'Câu trả lời của bạn', retry: 'Thử lại', reset: 'Cuộc trò chuyện mới', close: 'Đóng',
@@ -194,7 +245,7 @@ const TEXT: Record<AppLanguage, {
   },
   en: {
     fab: 'Ask AI to edit', title: 'AI assistant', subtitle: 'Say what you want, AI edits your site',
-    hello: 'What should we change?', helloText: 'AI reads your site and edits it right in the editor. You can undo anytime.',
+    hello: 'What should we change on your site?', helloName: name => `What should we change, ${name}?`, helloText: 'AI reads your site and edits it right in the editor. You can undo anytime.',
     ideas: ['Rewrite my intro to sound better', 'Add a contact form', 'Reorder the sections sensibly', 'Translate the site into Vietnamese'],
     placeholder: 'e.g. add opening hours 8am–10pm…', working: 'Editing your site…', applied: 'Site updated', undone: 'Undone',
     undo: 'Undo', send: 'Send', skip: 'Skip', answer: 'Your answer', retry: 'Try again', reset: 'New chat', close: 'Close',
@@ -203,7 +254,7 @@ const TEXT: Record<AppLanguage, {
   },
   zh: {
     fab: '让 AI 修改页面', title: 'AI 助手', subtitle: '说出你的想法，AI 帮你修改页面',
-    hello: '想改什么？', helloText: 'AI 会读取你的页面并直接在编辑器中修改，随时可以撤销。',
+    hello: '想在页面上改什么？', helloName: name => `${name}，想改点什么？`, helloText: 'AI 会读取你的页面并直接在编辑器中修改，随时可以撤销。',
     ideas: ['把简介改写得更好', '添加联系表单', '合理调整各部分顺序', '把页面翻译成英文'],
     placeholder: '例如：添加营业时间 8:00–22:00…', working: '正在修改页面…', applied: '页面已修改', undone: '已撤销',
     undo: '撤销', send: '发送', skip: '跳过', answer: '你的回答', retry: '重试', reset: '新对话', close: '关闭',
@@ -212,7 +263,7 @@ const TEXT: Record<AppLanguage, {
   },
   ja: {
     fab: 'AIに編集を頼む', title: 'AIアシスタント', subtitle: 'やりたいことを伝えると、AIがページを編集します',
-    hello: '何を変えますか？', helloText: 'AIがページを読み取り、エディタ上で直接編集します。いつでも元に戻せます。',
+    hello: 'ページの何を変えますか？', helloName: name => `${name}さん、何を変えますか？`, helloText: 'AIがページを読み取り、エディタ上で直接編集します。いつでも元に戻せます。',
     ideas: ['自己紹介をもっと魅力的に', 'お問い合わせフォームを追加', 'セクションの順番を整える', 'ページを英語に翻訳'],
     placeholder: '例：営業時間 8:00〜22:00 を追加…', working: 'ページを編集中…', applied: 'ページを更新しました', undone: '元に戻しました',
     undo: '元に戻す', send: '送信', skip: 'スキップ', answer: '回答', retry: 'もう一度', reset: '新しいチャット', close: '閉じる',
@@ -221,7 +272,7 @@ const TEXT: Record<AppLanguage, {
   },
   ko: {
     fab: 'AI에게 수정 요청', title: 'AI 어시스턴트', subtitle: '원하는 것을 말하면 AI가 페이지를 수정해요',
-    hello: '무엇을 바꿀까요?', helloText: 'AI가 페이지를 읽고 에디터에서 바로 수정해요. 언제든 되돌릴 수 있어요.',
+    hello: '페이지에서 무엇을 바꿀까요?', helloName: name => `${name}님, 무엇을 바꿀까요?`, helloText: 'AI가 페이지를 읽고 에디터에서 바로 수정해요. 언제든 되돌릴 수 있어요.',
     ideas: ['소개글을 더 매력적으로', '문의 폼 추가', '섹션 순서 정리', '페이지를 영어로 번역'],
     placeholder: '예: 영업시간 8:00–22:00 추가…', working: '페이지 수정 중…', applied: '페이지를 수정했어요', undone: '되돌렸어요',
     undo: '되돌리기', send: '보내기', skip: '건너뛰기', answer: '답변', retry: '다시 시도', reset: '새 대화', close: '닫기',
@@ -230,6 +281,31 @@ const TEXT: Record<AppLanguage, {
   },
 }
 const text = computed(() => TEXT[lang.value])
+
+// "What should we change, Kim?": their first name when the account has one
+const { user: sessionUser } = useUserSession()
+const firstName = computed(() => {
+  const name = String((sessionUser.value as { name?: string | null } | null)?.name ?? '').trim()
+  if (!name) return ''
+  const parts = name.split(/\s+/)
+  // Vietnamese names end with the given name
+  return lang.value === 'vi' ? parts.at(-1)! : parts[0]!
+})
+const hello = computed(() => (firstName.value ? text.value.helloName(firstName.value) : text.value.hello))
+
+// Phones: drag the sheet down by its handle to close it
+const dragY = ref(0)
+let dragFrom: number | null = null
+function dragStart(event: TouchEvent) { dragFrom = event.touches[0]?.clientY ?? null }
+function dragMove(event: TouchEvent) {
+  if (dragFrom === null) return
+  dragY.value = Math.max(0, (event.touches[0]?.clientY ?? dragFrom) - dragFrom)
+}
+function dragEnd() {
+  if (dragY.value > 110) open.value = false
+  dragY.value = 0
+  dragFrom = null
+}
 
 const enabled = ref(false)
 const open = ref(false)
@@ -247,6 +323,36 @@ const lastEditIndex = computed(() => {
   return -1
 })
 
+// Another sheet open (the menu drawer on phones, a modal): the button steps
+// aside, as those layers carry no z-index to sit above it
+const overlayOpen = ref(false)
+let overlayWatch: MutationObserver | null = null
+onMounted(() => {
+  const check = () => { overlayOpen.value = !!document.querySelector('[role="dialog"][data-state="open"]') }
+  overlayWatch = new MutationObserver(check)
+  overlayWatch.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-state'] })
+  check()
+})
+onBeforeUnmount(() => overlayWatch?.disconnect())
+
+// Scrolling down, the button shrinks to its sparkle (like iOS tab bars);
+// scrolling up, or back at the top, it opens again. The editor scrolls inside
+// its panels, so every scroll on the page is heard
+const compact = ref(false)
+const lastTop = new WeakMap<EventTarget, number>()
+function onScroll(event: Event) {
+  const target = event.target === document ? document.scrollingElement : event.target as Element | null
+  if (!target || !(target instanceof Element) || target.closest('.ai-sheet')) return
+  const top = target.scrollTop
+  const before = lastTop.get(target) ?? top
+  lastTop.set(target, top)
+  if (top < 24) compact.value = false
+  else if (top - before > 6) compact.value = true
+  else if (before - top > 6) compact.value = false
+}
+onMounted(() => document.addEventListener('scroll', onScroll, { capture: true, passive: true }))
+onBeforeUnmount(() => document.removeEventListener('scroll', onScroll, { capture: true }))
+
 onMounted(async () => {
   try {
     const status = await $fetch<{ enabled: boolean }>('/api/ai-site/status')
@@ -259,7 +365,6 @@ const snapshot = (): AiSiteState => JSON.parse(JSON.stringify({ title: props.sit
 function openPanel() {
   open.value = true
   useAnalytics().track('ai_edit_open', { site: props.username })
-  nextTick(() => input.value?.focus())
 }
 
 function grow() {
@@ -387,123 +492,128 @@ watch(() => props.username, reset)
 </script>
 
 <style scoped>
-/* Liquid glass: a light, saturated blur with a bright rim and a soft drop */
-.ai-glass,
+/* The button: liquid glass, with a coloured glow breathing under it */
 .ai-fab {
-  background: linear-gradient(160deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.52));
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.55));
   -webkit-backdrop-filter: blur(30px) saturate(190%);
   backdrop-filter: blur(30px) saturate(190%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.95),
-    inset 0 0 0 1px rgb(255 255 255 / 0.55),
-    inset 0 -1px 0 rgb(0 0 0 / 0.04),
-    0 24px 60px -16px rgb(15 23 42 / 0.35),
-    0 2px 8px rgb(15 23 42 / 0.08);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(255 255 255 / 0.55), 0 18px 40px -14px rgb(15 23 42 / 0.4), 0 2px 8px rgb(15 23 42 / 0.08);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.dark .ai-glass,
 .dark .ai-fab {
-  background: linear-gradient(160deg, rgb(40 40 48 / 0.78), rgb(24 24 30 / 0.6));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.14),
-    inset 0 0 0 1px rgb(255 255 255 / 0.08),
-    0 24px 60px -16px rgb(0 0 0 / 0.6);
+  background: linear-gradient(160deg, rgb(48 48 56 / 0.82), rgb(28 28 34 / 0.66));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 18px 40px -14px rgb(0 0 0 / 0.7);
 }
-
-.ai-fab { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s; }
 .ai-fab:hover { transform: translateY(-2px) scale(1.03); }
+.ai-fab { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), padding 0.35s cubic-bezier(0.32, 1.2, 0.5, 1); }
+.ai-fab-label {
+  max-width: 14rem;
+  margin-left: 0.5rem;
+  opacity: 1;
+  transition: max-width 0.35s cubic-bezier(0.32, 1.2, 0.5, 1), margin 0.35s, opacity 0.2s;
+}
+.ai-fab.is-compact { transform: scale(0.9); }
+.ai-fab.is-compact:hover { transform: scale(0.95); }
+.ai-fab.is-compact .ai-fab-label { max-width: 0; margin-left: 0; opacity: 0; }
 .ai-fab:active { transform: scale(0.96); }
-
-/* The coloured glow under the button, breathing */
 .ai-halo {
   position: absolute;
   inset: -6px;
   z-index: -1;
   border-radius: 9999px;
-  background: conic-gradient(from 0deg, #5ac8fa, #af52de, #ff2d55, #ff9500, #5ac8fa);
+  background: conic-gradient(from 0deg, #4f8cff, #9b6bff, #ff5c8a, #ffb02e, #4f8cff);
   filter: blur(14px);
   opacity: 0.45;
   animation: ai-breathe 3.2s ease-in-out infinite;
 }
 
-/* The orb: Apple-Intelligence-like colours turning, with a glass highlight */
-.ai-orb {
-  position: relative;
-  display: inline-block;
-  border-radius: 9999px;
-  overflow: hidden;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5), 0 4px 14px -4px rgb(175 82 222 / 0.6);
+/* The sheet: the surface, with blue light rising from the bottom behind the composer */
+.ai-sheet {
+  color: var(--ui-text);
+  background:
+    radial-gradient(120% 55% at 50% 112%, rgb(59 130 246 / 0.55), rgb(99 102 241 / 0.18) 45%, transparent 70%),
+    linear-gradient(to bottom, #ffffff, #f6f7fb);
+  box-shadow: 0 -2px 0 rgb(255 255 255 / 0.6) inset, 0 30px 80px -20px rgb(15 23 42 / 0.45), 0 0 0 1px rgb(15 23 42 / 0.06);
+  transition: transform 0.25s ease;
 }
-.ai-orb::before {
-  content: '';
-  position: absolute;
-  inset: -40%;
-  background: conic-gradient(from 0deg, #5ac8fa, #007aff, #af52de, #ff2d55, #ff9500, #ffcc00, #5ac8fa);
-  animation: ai-spin 6s linear infinite;
-  filter: blur(4px);
+.dark .ai-sheet {
+  background:
+    radial-gradient(120% 55% at 50% 112%, rgb(37 99 235 / 0.95), rgb(30 64 175 / 0.45) 42%, transparent 72%),
+    linear-gradient(to bottom, #202124, #1b1c20);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 30px 80px -20px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.06);
 }
-.ai-orb > span {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 42%), radial-gradient(circle at 70% 80%, rgb(255 255 255 / 0.25), transparent 50%);
-}
-.ai-orb.is-busy::before { animation-duration: 1.4s; }
 
-.ai-chip-btn {
+/* The sparkle */
+.ai-spark { filter: drop-shadow(0 2px 6px rgb(155 107 255 / 0.35)); }
+.ai-spark-hero { animation: ai-float 5s ease-in-out infinite; }
+.ai-spark.is-busy { animation: ai-pulse 1.1s ease-in-out infinite; }
+
+.ai-round-btn {
   display: flex;
-  height: 36px;
-  width: 36px;
+  height: 44px;
+  width: 44px;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  color: var(--ui-text-muted);
-  background: rgb(120 120 128 / 0.12);
+  color: var(--ui-text-highlighted);
+  background: rgb(120 120 128 / 0.14);
   transition: background 0.2s, transform 0.2s;
 }
-.ai-chip-btn:hover { background: rgb(120 120 128 / 0.2); }
-.ai-chip-btn:active { transform: scale(0.92); }
+.ai-round-btn:hover { background: rgb(120 120 128 / 0.22); }
+.ai-round-btn:active { transform: scale(0.92); }
+.dark .ai-round-btn { background: rgb(255 255 255 / 0.1); }
 
-.ai-suggestion,
+/* Ideas: big soft pills, one per line, rising in one after another */
+.ai-suggestion {
+  border-radius: 9999px;
+  padding: 12px 20px;
+  font-size: 16px;
+  text-align: left;
+  color: var(--ui-text-highlighted);
+  background: rgb(120 120 128 / 0.12);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+  animation: ai-rise 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.ai-suggestion:hover { background: rgb(120 120 128 / 0.2); }
+.ai-suggestion:active { transform: scale(0.97); }
+.dark .ai-suggestion { background: rgb(255 255 255 / 0.1); }
+.dark .ai-suggestion:hover { background: rgb(255 255 255 / 0.16); }
+
 .ai-option {
   border-radius: 9999px;
-  padding: 8px 14px;
-  font-size: 14px;
+  padding: 7px 13px;
+  font-size: 13.5px;
   color: var(--ui-text-highlighted);
-  background: rgb(255 255 255 / 0.6);
-  box-shadow: inset 0 0 0 1px rgb(120 120 128 / 0.18), 0 1px 2px rgb(0 0 0 / 0.04);
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+  background: rgb(120 120 128 / 0.12);
+  transition: background 0.2s;
 }
-.ai-option { padding: 6px 12px; font-size: 13px; }
-.ai-suggestion:hover,
-.ai-option:hover { background: rgb(255 255 255 / 0.9); transform: translateY(-1px); }
-.ai-option.is-on { color: white; background: linear-gradient(135deg, #0a84ff, #5e5ce6); box-shadow: none; }
-.dark .ai-suggestion,
-.dark .ai-option { background: rgb(255 255 255 / 0.08); }
+.ai-option.is-on { color: white; background: linear-gradient(135deg, #3b82f6, #6366f1); }
+.dark .ai-option { background: rgb(255 255 255 / 0.1); }
 
-.ai-you { color: white; background: linear-gradient(135deg, #0a84ff, #5e5ce6); box-shadow: 0 6px 16px -8px rgb(10 132 255 / 0.7); }
-.ai-bubble { background: rgb(120 120 128 / 0.12); }
-.ai-card { background: rgb(255 255 255 / 0.62); box-shadow: inset 0 0 0 1px rgb(120 120 128 / 0.14), 0 8px 24px -14px rgb(15 23 42 / 0.25); }
-.dark .ai-card { background: rgb(255 255 255 / 0.06); }
+.ai-you { color: white; background: linear-gradient(135deg, #3b82f6, #6366f1); box-shadow: 0 8px 18px -10px rgb(59 130 246 / 0.8); }
+.ai-card { background: rgb(120 120 128 / 0.08); box-shadow: inset 0 0 0 1px rgb(120 120 128 / 0.14); }
+.dark .ai-card { background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
 
 .ai-field {
   width: 100%;
   border-radius: 14px;
-  padding: 8px 12px;
-  font-size: 14px;
+  padding: 9px 12px;
+  font-size: 15px;
   color: var(--ui-text-highlighted);
   background: rgb(120 120 128 / 0.1);
   outline: none;
   transition: box-shadow 0.2s;
 }
-.ai-field:focus { box-shadow: 0 0 0 2px rgb(10 132 255 / 0.5); }
+.ai-field:focus { box-shadow: 0 0 0 2px rgb(59 130 246 / 0.55); }
 
 .ai-pill-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   border-radius: 9999px;
-  padding: 7px 14px;
-  font-size: 14px;
+  padding: 6px 13px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--ui-text-highlighted);
   background: rgb(120 120 128 / 0.14);
@@ -511,42 +621,29 @@ watch(() => props.username, reset)
 }
 .ai-pill-btn:hover { background: rgb(120 120 128 / 0.22); }
 .ai-pill-btn:active { transform: scale(0.95); }
-.ai-send-pill {
-  border-radius: 9999px;
-  padding: 7px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  color: white;
-  background: linear-gradient(135deg, #0a84ff, #5e5ce6);
-  box-shadow: 0 6px 16px -8px rgb(10 132 255 / 0.8);
-}
+.ai-send-pill { border-radius: 9999px; padding: 7px 16px; font-size: 14px; font-weight: 600; color: white; background: linear-gradient(135deg, #3b82f6, #6366f1); }
 
-.ai-composer { background: rgb(255 255 255 / 0.7); box-shadow: inset 0 0 0 1px rgb(120 120 128 / 0.18), 0 4px 16px -8px rgb(15 23 42 / 0.2); }
-.dark .ai-composer { background: rgb(255 255 255 / 0.07); }
-.ai-send { background: linear-gradient(135deg, #0a84ff, #5e5ce6); box-shadow: 0 6px 14px -6px rgb(10 132 255 / 0.8); }
-.ai-send:disabled { background: rgb(120 120 128 / 0.3); box-shadow: none; }
+/* The composer: a solid card sitting in the blue light */
+.ai-composer {
+  background: #ffffff;
+  box-shadow: 0 10px 30px -12px rgb(30 64 175 / 0.45), 0 0 0 1px rgb(15 23 42 / 0.06);
+}
+.dark .ai-composer { background: #1f1f23; box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.06); }
+.ai-context { background: rgb(120 120 128 / 0.1); }
+.dark .ai-context { background: rgb(255 255 255 / 0.08); }
+.ai-send { color: white; background: linear-gradient(135deg, #3b82f6, #6366f1); box-shadow: 0 6px 14px -6px rgb(59 130 246 / 0.9); }
+.ai-send:disabled { color: var(--ui-text-muted); background: rgb(120 120 128 / 0.14); box-shadow: none; }
 .ai-send:not(:disabled):active { transform: scale(0.9); }
 
-/* The thread fades out under the header and above the composer */
+/* The thread fades out under the header */
 .ai-scroll {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, black 14px, black calc(100% - 14px), transparent);
-  mask-image: linear-gradient(to bottom, transparent, black 14px, black calc(100% - 14px), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 16px, black calc(100% - 10px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 16px, black calc(100% - 10px), transparent);
   scrollbar-width: none;
 }
 
-.ai-dots { display: inline-flex; gap: 4px; }
-.ai-dots i {
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #0a84ff, #af52de);
-  animation: ai-dot 1.2s ease-in-out infinite;
-}
-.ai-dots i:nth-child(2) { animation-delay: 0.15s; }
-.ai-dots i:nth-child(3) { animation-delay: 0.3s; }
-
 .ai-shimmer {
-  background: linear-gradient(90deg, var(--ui-text-muted) 0%, var(--ui-text-highlighted) 45%, #af52de 50%, var(--ui-text-highlighted) 55%, var(--ui-text-muted) 100%);
+  background: linear-gradient(90deg, var(--ui-text-muted) 0%, var(--ui-text-highlighted) 45%, #9b6bff 50%, var(--ui-text-highlighted) 55%, var(--ui-text-muted) 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -555,22 +652,30 @@ watch(() => props.username, reset)
 }
 
 /* Springs in and out */
-.ai-panel-enter-active { transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.32, 1.4, 0.52, 1); }
-.ai-panel-leave-active { transition: opacity 0.2s ease, transform 0.25s ease-in; }
+.ai-panel-enter-active { transition: opacity 0.25s ease, transform 0.55s cubic-bezier(0.32, 1.25, 0.5, 1); }
+.ai-panel-leave-active { transition: opacity 0.2s ease, transform 0.28s ease-in; }
 .ai-panel-enter-from,
-.ai-panel-leave-to { opacity: 0; transform: translateY(24px) scale(0.92); }
-.ai-panel-enter-from { transform-origin: bottom center; }
+.ai-panel-leave-to { opacity: 0; transform: translateY(60%); }
+@media (min-width: 1024px) {
+  .ai-panel-enter-from,
+  .ai-panel-leave-to { transform: translateY(24px) scale(0.94); }
+}
+.ai-backdrop-enter-active,
+.ai-backdrop-leave-active { transition: opacity 0.3s; }
+.ai-backdrop-enter-from,
+.ai-backdrop-leave-to { opacity: 0; }
 .ai-fab-enter-active { transition: opacity 0.3s, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .ai-fab-leave-active { transition: opacity 0.15s, transform 0.15s; }
 .ai-fab-enter-from,
 .ai-fab-leave-to { opacity: 0; transform: translateY(16px) scale(0.85); }
 
-@keyframes ai-spin { to { transform: rotate(360deg); } }
 @keyframes ai-breathe { 0%, 100% { opacity: 0.35; transform: scale(0.96); } 50% { opacity: 0.6; transform: scale(1.04); } }
-@keyframes ai-dot { 0%, 80%, 100% { transform: translateY(0); opacity: 0.5; } 40% { transform: translateY(-5px); opacity: 1; } }
+@keyframes ai-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(8deg); } }
+@keyframes ai-pulse { 0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.7; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+@keyframes ai-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes ai-sweep { from { background-position: 100% 0; } to { background-position: -150% 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .ai-orb::before, .ai-halo, .ai-dots i, .ai-shimmer { animation: none; }
+  .ai-halo, .ai-spark-hero, .ai-spark.is-busy, .ai-shimmer, .ai-suggestion { animation: none; }
 }
 </style>
