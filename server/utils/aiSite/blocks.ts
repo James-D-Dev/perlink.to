@@ -171,27 +171,30 @@ export const BLOCK_GUIDE: Record<AiBlockName, string> = {
   commission: 'Artist commission status: { title?, status: open|waitlist|closed, slots?, free?, note? }.',
 }
 
+/** Ids (and order) on everything in a block's data that needs them; ids already there stay */
+export function withIds(name: AiBlockName, input: Record<string, any>) {
+  const id = () => nanoid(8)
+  const data: Record<string, any> = structuredClone(input)
+  switch (name) {
+    case 'links':
+      data.items = data.items.map((item: any, order: number) => ({ ...item, id: item.id || id(), order, isActive: item.isActive ?? true }))
+      break
+    case 'social':
+      data.links = data.links.map((link: any, i: number) => ({ ...link, id: link.id || id(), index: i }))
+      break
+    case 'menu':
+      data.sections = data.sections.map((s: any) => ({ ...s, id: s.id || id(), items: s.items.map((item: any) => ({ ...item, id: item.id || id() })) }))
+      break
+    case 'testimonials':
+    case 'products':
+    case 'timeline':
+      data.items = data.items.map((item: any) => ({ ...item, id: item.id || id() }))
+      break
+  }
+  return data
+}
+
 /** Pads an id onto everything that needs one, and turns the model's blocks into the page's */
 export function toBlocks(blocks: { name: AiBlockName; data: Record<string, any> }[]) {
-  const id = () => nanoid(8)
-  return blocks.map((block, index) => {
-    const data: Record<string, any> = structuredClone(block.data)
-    switch (block.name) {
-      case 'links':
-        data.items = data.items.map((item: any, order: number) => ({ id: id(), ...item, order, isActive: true }))
-        break
-      case 'social':
-        data.links = data.links.map((link: any, i: number) => ({ id: id(), ...link, index: i }))
-        break
-      case 'menu':
-        data.sections = data.sections.map((s: any) => ({ id: id(), ...s, items: s.items.map((item: any) => ({ id: id(), ...item })) }))
-        break
-      case 'testimonials':
-      case 'products':
-      case 'timeline':
-        data.items = data.items.map((item: any) => ({ id: id(), ...item }))
-        break
-    }
-    return { id: `${block.name}-${id()}`, name: block.name, index, hidden: false, data }
-  })
+  return blocks.map((block, index) => ({ id: `${block.name}-${nanoid(8)}`, name: block.name, index, hidden: false, data: withIds(block.name, block.data) }))
 }

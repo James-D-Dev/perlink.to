@@ -12,17 +12,17 @@ import { ASK_TOOL, BUILD_TOOL, SYSTEM_PROMPT, TEMPLATE_IDS } from './prompt'
 // page is one turn: what they wrote, then Claude until it asks, builds or
 // answers. The conversation is kept in ai_site_chats.
 
-const MODEL = 'claude-opus-5-5'
+export const MODEL = 'claude-opus-5-5'
 /** A build the checks reject is sent back to fix, this many times */
 const FIX_ATTEMPTS = 2
-const TURNS_PER_CHAT = 25
+export const TURNS_PER_CHAT = 25
 
 /** Sites built (previews) a day, by plan; paid plans include more */
 export const BUILDS_PER_DAY: Record<string, number> = { free: 3, starter: 15, plus: 25, max: 40 }
 /** Messages a day (questions, answers, off-topic replies included): this many per build allowed */
 const TURNS_PER_BUILD = 8
 /** A plain-text reply is a sentence or two; anything longer is cut */
-const MESSAGE_MAX = 600
+export const MESSAGE_MAX = 600
 
 type Msg = Anthropic.Beta.BetaMessageParam
 type Block = Anthropic.Beta.BetaContentBlock
@@ -58,6 +58,15 @@ export async function buildsLeftToday(event: H3Event, userId: string) {
   // Out of builds, or of messages (so the chat can't be used for anything but sites)
   const turnsLeft = limit * TURNS_PER_BUILD - (row?.t ?? 0)
   return { plan, limit, left: turnsLeft > 0 ? Math.max(0, limit - (row?.n ?? 0)) : 0 }
+}
+
+/** Messages left today, for the editor's assistant (which builds no new sites) */
+export async function turnsLeftToday(event: H3Event, userId: string) {
+  const { plan } = await getAccountPlan(event, userId).catch(() => ({ plan: 'free' as const }))
+  const row = await getDB(event).prepare(`SELECT COALESCE(SUM(turns), 0) AS t FROM ai_site_chats WHERE user_id = ? AND updated_at >= datetime('now', '-1 day')`)
+    .bind(userId).first<{ t: number }>()
+  const limit = (BUILDS_PER_DAY[plan] ?? BUILDS_PER_DAY.free!) * TURNS_PER_BUILD
+  return { plan, limit, left: Math.max(0, limit - (row?.t ?? 0)) }
 }
 
 const buildInput = z.object({
@@ -202,7 +211,7 @@ export async function runTurn(event: H3Event, chat: ChatRow, input: { text?: str
   return result ?? { type: 'error', code: 'failed' }
 }
 
-async function save(event: H3Event, id: string, messages: Msg[] | null, spec: SiteSpec | null, usage: { input: number; output: number }, builds: number) {
+export async function save(event: H3Event, id: string, messages: Msg[] | null, spec: SiteSpec | null, usage: { input: number; output: number }, builds: number) {
   await getDB(event).prepare(`UPDATE ai_site_chats SET
       messages = COALESCE(?, messages), spec = COALESCE(?, spec), turns = turns + 1, builds = builds + ?,
       input_tokens = input_tokens + ?, output_tokens = output_tokens + ?, updated_at = datetime('now')

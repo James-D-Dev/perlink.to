@@ -841,6 +841,15 @@
           class="fixed bottom-5 right-5 z-50 hidden pr-4 shadow-[0_8px_24px_-6px_rgb(0_102_214/0.45)] lg:inline-flex print:hidden"
           @click="activeTab = 'room'"
         />
+
+        <!-- Ask the AI to change the site; its changes land here, undoable -->
+        <SiteAiAssistant
+          v-if="step === 'edit' && existingBio?.username"
+          :username="existingBio.username"
+          :site="bioData"
+          :hidden="previewOpen"
+          @apply="applyAiEdit"
+        />
       </div>
     </template>
   </UDashboardPanel>
@@ -967,6 +976,13 @@ function addFromPage() {
 }
 
 const qrOpen = ref(false);
+
+// The AI assistant's change (or its undo): saved like any edit
+function applyAiEdit(site: { title: string; bio: string; blocks: BioBlock[] }) {
+  bioData.title = site.title;
+  bioData.bio = site.bio;
+  bioData.blocks = site.blocks;
+}
 
 type EditorTab = "content" | "header" | "design" | "room" | "blog" | "settings";
 const EDITOR_TABS: EditorTab[] = ["content", "header", "design", "room", "blog", "settings"];
