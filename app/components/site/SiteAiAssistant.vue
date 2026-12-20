@@ -11,14 +11,14 @@
       <button
         v-if="!open && !props.hidden && !overlayOpen"
         type="button"
-        class="ai-fab group fixed bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] lg:bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center rounded-full py-2.5 pl-3.5 print:hidden"
-        :class="compact ? 'is-compact pr-3.5' : 'pr-5'"
+        class="ai-fab group fixed bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] lg:bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center rounded-full px-3.5 py-2.5 print:hidden"
+        :class="compact && 'is-compact'"
         :aria-label="text.fab"
         @click="openPanel"
       >
         <span class="ai-halo" aria-hidden="true" />
         <svg class="ai-spark relative size-6" viewBox="0 0 24 24" aria-hidden="true"><use href="#ai-spark-shape" /></svg>
-        <span class="ai-fab-label relative overflow-hidden whitespace-nowrap text-[15px] font-semibold tracking-tight text-ink">{{ text.fab }}</span>
+        <span class="ai-fab-label relative" :aria-hidden="compact"><span class="min-w-0 overflow-hidden"><span class="block whitespace-nowrap pl-2 pr-1.5 text-[15px] font-semibold tracking-tight text-ink">{{ text.fab }}</span></span></span>
       </button>
     </Transition>
 
@@ -340,15 +340,24 @@ onBeforeUnmount(() => overlayWatch?.disconnect())
 // its panels, so every scroll on the page is heard
 const compact = ref(false)
 const lastTop = new WeakMap<EventTarget, number>()
+// How far they've gone one way since the last turn: the state changes only
+// after 24px in one direction, so momentum and small wobbles don't flicker it
+let travel = 0
 function onScroll(event: Event) {
   const target = event.target === document ? document.scrollingElement : event.target as Element | null
   if (!target || !(target instanceof Element) || target.closest('.ai-sheet')) return
   const top = target.scrollTop
   const before = lastTop.get(target) ?? top
   lastTop.set(target, top)
-  if (top < 24) compact.value = false
-  else if (top - before > 6) compact.value = true
-  else if (before - top > 6) compact.value = false
+  const delta = top - before
+  if (top < 24) {
+    compact.value = false
+    travel = 0
+    return
+  }
+  travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta
+  if (travel > 24) compact.value = true
+  else if (travel < -24) compact.value = false
 }
 onMounted(() => document.addEventListener('scroll', onScroll, { capture: true, passive: true }))
 onBeforeUnmount(() => document.removeEventListener('scroll', onScroll, { capture: true }))
@@ -505,16 +514,18 @@ watch(() => props.username, reset)
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 18px 40px -14px rgb(0 0 0 / 0.7);
 }
 .ai-fab:hover { transform: translateY(-2px) scale(1.03); }
-.ai-fab { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), padding 0.35s cubic-bezier(0.32, 1.2, 0.5, 1); }
+/* Shrinking to the sparkle: the label folds to exactly its own width (a grid
+   column going 1fr -> 0fr), on iOS's smooth curve, no bounce */
+.ai-fab { transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1); }
 .ai-fab-label {
-  max-width: 14rem;
-  margin-left: 0.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
   opacity: 1;
-  transition: max-width 0.35s cubic-bezier(0.32, 1.2, 0.5, 1), margin 0.35s, opacity 0.2s;
+  transition: grid-template-columns 0.45s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease;
 }
-.ai-fab.is-compact { transform: scale(0.9); }
-.ai-fab.is-compact:hover { transform: scale(0.95); }
-.ai-fab.is-compact .ai-fab-label { max-width: 0; margin-left: 0; opacity: 0; }
+.ai-fab.is-compact { transform: scale(0.92); }
+.ai-fab.is-compact:hover { transform: scale(0.96); }
+.ai-fab.is-compact .ai-fab-label { grid-template-columns: 0fr; opacity: 0; }
 .ai-fab:active { transform: scale(0.96); }
 .ai-halo {
   position: absolute;
