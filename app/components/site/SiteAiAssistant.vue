@@ -2,12 +2,15 @@
   <!-- The editor's AI assistant: a glass button floating over the editor, and
        a glass panel where they say what to change. Each change is applied to
        the editor at once and can be undone -->
+  <!-- In <body>, like the editor's bottom bar on phones: the editor slides
+       its tabs with transforms, which would trap fixed layers under that bar -->
+  <Teleport to="body">
   <div v-if="enabled" class="contents">
     <Transition name="ai-fab">
       <button
         v-if="!open && !props.hidden"
         type="button"
-        class="ai-fab group fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] left-1/2 z-[60] flex -translate-x-1/2 items-center gap-2.5 rounded-full py-2 pl-2 pr-5 print:hidden"
+        class="ai-fab group fixed bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] lg:bottom-5 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-2.5 rounded-full py-2 pl-2 pr-5 print:hidden"
         @click="openPanel"
       >
         <span class="ai-halo" aria-hidden="true" />
@@ -152,6 +155,7 @@
       </section>
     </Transition>
   </div>
+  </Teleport>
 </template>
 
 <script setup lang="ts">
