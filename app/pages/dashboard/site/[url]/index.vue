@@ -258,6 +258,9 @@
 
                 <!-- Parts still the template's sample: how many, and a way
                      to each in turn (sites went live full of them) -->
+                <!-- A paid template without its pack: the price and unlock, while they edit -->
+                <SiteTemplatePackNote v-if="!existingBio?.isPublished" :template-id="bioData.themeConfig?.fromTemplate || existingBio?.sourceTemplate" class="mb-4" />
+
                 <div v-if="sampleCount" class="mb-4 flex items-center gap-2 rounded-2xl bg-amber-50 py-2 pl-3 pr-2 ring-1 ring-amber-200 dark:bg-amber-400/10 dark:ring-amber-300/25">
                   <UIcon name="i-lucide-sparkles" class="size-4 shrink-0 text-amber-600 dark:text-amber-300" />
                   <p class="min-w-0 flex-1 text-sm text-amber-900 dark:text-amber-100">{{ t('dashboard.editor.sample.left', { n: sampleCount }, sampleCount) }}</p>

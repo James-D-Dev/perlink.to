@@ -1602,8 +1602,9 @@
       "noPayment": "現在お支払いできません。しばらくしてからお試しください。",
       "badge": "{price} · 買い切り",
       "orPlan": "または有料プラン：すべてのテンプレート込み",
-      "selected": "{name}パック · {price}（買い切り）。",
-      "selectedText": "選択と編集は無料、公開するときだけお支払い。"
+      "selected": "このテンプレートは{name}パック · {price}（買い切り）。",
+      "selectedText": "ロックを解除するとこのページを公開できます。",
+      "unlock": "解除する · {price}"
     }
   }
 }

@@ -1602,8 +1602,9 @@
       "noPayment": "暂时无法付款，请稍后再试。",
       "badge": "{price} · 一次性",
       "orPlan": "或选择付费方案：包含全部模板",
-      "selected": "{name}模板包 · {price}，一次购买。",
-      "selectedText": "免费选择和编辑，发布时才需付费。"
+      "selected": "此模板属于{name}模板包 · {price}，一次购买。",
+      "selectedText": "解锁后即可发布此页面。",
+      "unlock": "解锁 · {price}"
     }
   }
 }

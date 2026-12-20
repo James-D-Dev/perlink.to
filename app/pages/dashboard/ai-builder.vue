@@ -137,7 +137,6 @@
             <span class="px-8">{{ text.previewSoon }}</span>
           </div>
 
-          <SiteTemplatePackNote v-if="site" :template-id="site.templateId" />
           <div v-if="site" class="space-y-3 rounded-2xl p-4 ring-1 ring-line">
             <p class="text-sm font-medium">{{ text.address }}</p>
             <div class="flex items-center rounded-xl px-3 ring-1 ring-line focus-within:ring-2 focus-within:ring-tint">

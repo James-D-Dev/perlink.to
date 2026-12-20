@@ -1602,8 +1602,9 @@
       "noPayment": "Hiện chưa thanh toán được. Bạn thử lại sau nhé.",
       "badge": "{price} · mua 1 lần",
       "orPlan": "Hoặc gói trả phí: có sẵn mọi mẫu",
-      "selected": "Gói {name} · {price}, mua 1 lần.",
-      "selectedText": "Chọn và chỉnh sửa miễn phí, chỉ trả khi xuất bản."
+      "selected": "Mẫu thuộc gói {name} · {price}, mua 1 lần.",
+      "selectedText": "Mở khóa để xuất bản trang này.",
+      "unlock": "Mở khóa · {price}"
     }
   }
 }

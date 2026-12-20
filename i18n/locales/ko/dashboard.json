@@ -1602,8 +1602,9 @@
       "noPayment": "지금은 결제할 수 없어요. 잠시 후 다시 시도해 주세요.",
       "badge": "{price} · 1회 구매",
       "orPlan": "또는 유료 요금제: 모든 템플릿 포함",
-      "selected": "{name} 팩 · {price}, 한 번 구매.",
-      "selectedText": "선택과 편집은 무료, 게시할 때만 결제해요."
+      "selected": "이 템플릿은 {name} 팩 · {price}, 한 번 구매.",
+      "selectedText": "잠금을 해제하면 이 페이지를 게시할 수 있어요.",
+      "unlock": "잠금 해제 · {price}"
     }
   }
 }
