@@ -73,6 +73,54 @@
           <UButton icon="i-lucide-save" label="Save rules" :disabled="!dirty" :loading="saving" @click="save" />
         </div>
 
+        <!-- Linked sites -->
+        <UCard :ui="superadminPanelUi">
+          <template #header>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-medium">Linked sites</p>
+                <p class="mt-1 text-xs text-muted">
+                  Each outside site that pages link to is read once: Cloudflare’s category, the words on the page, and Claude when those are unclear.
+                  Blocking a site adds it to Blocked domains.
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <USelect v-model="domainFilter" :items="domainOptions" class="w-40" />
+                <UButton size="sm" color="neutral" variant="outline" icon="i-lucide-radar" label="Check now" :loading="checking" @click="checkNow" />
+              </div>
+            </div>
+          </template>
+
+          <p v-if="!linked?.domains.length" class="py-8 text-center text-sm text-muted">
+            {{ domainFilter === 'suspect' ? 'Nothing waiting for a decision.' : 'No sites here.' }}
+          </p>
+          <ul v-else class="divide-y divide-default">
+            <li v-for="d in linked.domains" :key="d.domain" class="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-0 last:pb-0">
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <UBadge :color="DOMAIN_STATUS[d.status]?.color ?? 'neutral'" variant="soft" :label="DOMAIN_STATUS[d.status]?.label ?? d.status" />
+                  <a :href="d.sample_url || `https://${d.domain}`" target="_blank" rel="noopener noreferrer nofollow" class="truncate font-medium hover:underline">{{ d.domain }}</a>
+                  <NuxtLink v-if="d.sample_site" :to="`/${d.sample_site}`" target="_blank" class="text-xs text-muted hover:underline">on perlink.to/{{ d.sample_site }}</NuxtLink>
+                </div>
+                <div v-if="d.categories.length || d.signals.length" class="flex flex-wrap gap-1">
+                  <UBadge v-for="c in d.categories" :key="`c:${c}`" color="warning" variant="subtle" size="sm" :label="c" />
+                  <UBadge v-for="w in d.signals" :key="`w:${w}`" color="neutral" variant="outline" size="sm" :label="w" />
+                </div>
+                <p v-if="d.verdict" class="text-xs" :class="d.verdict.violates ? 'text-error' : 'text-muted'">
+                  Claude: {{ d.verdict.reason }}
+                </p>
+                <p class="text-xs text-muted">
+                  Seen {{ formatDate(d.created_at) }}<template v-if="d.checked_at"> · Checked {{ formatDate(d.checked_at) }}</template><template v-if="d.decided_at"> · Decided {{ formatDate(d.decided_at) }}</template>
+                </p>
+              </div>
+              <div class="flex gap-1.5">
+                <UButton v-if="d.status !== 'blocked'" size="sm" color="error" variant="soft" icon="i-lucide-ban" label="Block" :loading="deciding === d.domain" @click="decide(d.domain, 'block')" />
+                <UButton v-if="d.status !== 'allowed' && d.status !== 'blocked'" size="sm" color="neutral" variant="ghost" icon="i-lucide-check" label="Allow" :loading="deciding === d.domain" @click="decide(d.domain, 'allow')" />
+              </div>
+            </li>
+          </ul>
+        </UCard>
+
         <!-- Flags -->
         <UCard :ui="superadminPanelUi">
           <template #header>
@@ -229,6 +277,62 @@ async function scanNow() {
     toast.add({ title: 'Scan failed', description: error?.data?.statusMessage, color: 'error' })
   } finally {
     scanning.value = false
+  }
+}
+
+interface LinkedDomain {
+  domain: string
+  status: 'pending' | 'clean' | 'suspect' | 'blocked' | 'allowed' | 'unreachable'
+  sample_url: string | null
+  sample_site: string | null
+  categories: string[]
+  signals: string[]
+  score: number
+  verdict: { violates: boolean; category: string; reason: string } | null
+  checked_at: string | null
+  decided_at: string | null
+  created_at: string
+}
+const DOMAIN_STATUS: Record<string, { label: string; color: 'error' | 'warning' | 'success' | 'neutral' | 'info' }> = {
+  suspect: { label: 'Suspect', color: 'warning' },
+  blocked: { label: 'Blocked', color: 'error' },
+  allowed: { label: 'Allowed', color: 'success' },
+  clean: { label: 'Clean', color: 'success' },
+  pending: { label: 'Waiting', color: 'info' },
+  unreachable: { label: 'Unreachable', color: 'neutral' },
+}
+const domainFilter = ref<'suspect' | LinkedDomain['status'] | 'all'>('suspect')
+const { data: linked, refresh: refreshLinked } = await useFetch<{ counts: Record<string, number>; domains: LinkedDomain[] }>('/api/superadmin/moderation/domains', { query: { status: domainFilter } })
+const domainOptions = computed(() => (['suspect', 'pending', 'blocked', 'allowed', 'clean', 'unreachable', 'all'] as const).map(value => ({
+  value,
+  label: `${value === 'all' ? 'All' : DOMAIN_STATUS[value]!.label}${value === 'all' ? '' : ` (${linked.value?.counts[value] ?? 0})`}`,
+})))
+
+const deciding = ref('')
+async function decide(domain: string, action: 'block' | 'allow') {
+  deciding.value = domain
+  try {
+    await $fetch('/api/superadmin/moderation/domains/decide', { method: 'POST', body: { domain, action } })
+    toast.add({ title: action === 'block' ? `${domain} blocked` : `${domain} allowed`, description: action === 'block' ? 'Pages linking to it can’t be published, and the next scan flags live ones. Use “Scan now” to check today.' : undefined, color: action === 'block' ? 'warning' : 'success' })
+    await Promise.all([refreshLinked(), refresh()])
+  } catch (error: any) {
+    toast.add({ title: 'Couldn’t save', description: error?.data?.statusMessage, color: 'error' })
+  } finally {
+    deciding.value = ''
+  }
+}
+
+const checking = ref(false)
+async function checkNow() {
+  checking.value = true
+  try {
+    const { result } = await $fetch<{ result: { checked: number; suspect: number } }>('/api/superadmin/moderation/domains/check', { method: 'POST' })
+    toast.add({ title: result.checked ? `Checked ${result.checked} sites, ${result.suspect} suspect` : 'Nothing waiting to be checked', color: result.suspect ? 'warning' : 'success' })
+    await refreshLinked()
+  } catch (error: any) {
+    toast.add({ title: 'Check failed', description: error?.data?.statusMessage, color: 'error' })
+  } finally {
+    checking.value = false
   }
 }
 

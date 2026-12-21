@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { getDB } from '../../../../../utils/db'
 import { pingIndexNow } from '../../../../../utils/indexNow'
 import { requireOwnedSite } from '../../../../../utils/ownedSite'
+import { checkBeforePublish } from '../../../../../utils/linkCheck'
 import { requirePostRoom, toPostForEditor, uniqueSlug, type PostRow } from '../../../../../utils/posts'
 import { autoExcerpt, parsePostDoc, postText, readingMinutes, slugify } from '#shared/postContent'
 
@@ -53,6 +54,8 @@ export default defineEventHandler(async (event) => {
     await requirePostRoom(event, site.userId)
     if (row.slug.startsWith('draft-') && input.slug === undefined) slug = await uniqueSlug(event, site.id, slugify(title), id)
   }
+  // What's live (a published post saves straight to its page): nothing on the scan's list, outside links checked
+  if (status === 'published') await checkBeforePublish(event, [title, excerpt, content].filter(Boolean).join('\n'), site.username)
   const publishedAt = status === 'published' ? (row.published_at ?? new Date().toISOString()) : row.published_at
 
   await db

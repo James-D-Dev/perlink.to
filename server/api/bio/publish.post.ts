@@ -3,6 +3,7 @@ import { BioRepository } from '../../repositories/bioRepository'
 import { requireRoomPacksAllowed } from '../../utils/roomPacks'
 import { requireRoomAllowed, requireRoomToPublish, requireThemeAllowed } from '../../utils/plan'
 import { requireNotRemoved } from '../../utils/moderation'
+import { checkBeforePublish, liveText } from '../../utils/linkCheck'
 
 export default defineEventHandler(async (event) => {
   const user = event.context.user
@@ -30,6 +31,7 @@ export default defineEventHandler(async (event) => {
   await requireRoomPacksAllowed(event, user.id, (existing.draft?.themeConfig ?? existing.themeConfig) as any, existing.isPublished ? existing.themeConfig as any : null)
   await requireRoomAllowed(event, user.id, (existing.draft?.themeConfig ?? existing.themeConfig) as any, existing)
   await requireTemplatePackAllowed(event, user.id, existing)
+  await checkBeforePublish(event, liveText(existing as any), existing.username)
   const bioPage = await bioRepo.publish(existing.id)
 
   return {

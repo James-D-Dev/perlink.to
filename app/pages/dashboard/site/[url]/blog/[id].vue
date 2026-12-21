@@ -216,6 +216,7 @@ function fitTitle() {
 
 const saving = ref(false)
 const saveError = ref(false)
+let blockedShown = ''
 let timer: ReturnType<typeof setTimeout> | null = null
 
 async function save(extra: Record<string, unknown> = {}) {
@@ -237,6 +238,12 @@ async function save(extra: Record<string, unknown> = {}) {
   } catch (error: any) {
     saveError.value = true
     if (extra.status) throw error
+    // A live post with a link or phrase the Terms don't allow: say what, once per reason
+    const reason = error?.data?.data?.code === 'CONTENT_BLOCKED' ? String(error.data.statusMessage ?? '') : ''
+    if (reason && reason !== blockedShown) {
+      blockedShown = reason
+      toast.add({ title: t('dashboard.blog.failed'), description: reason, color: 'error' })
+    }
   } finally {
     saving.value = false
   }

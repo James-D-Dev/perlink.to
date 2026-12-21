@@ -58,6 +58,10 @@ export default defineNuxtConfig({
     // key. Empty = the builder is hidden. Set NUXT_ANTHROPIC_API_KEY as a
     // Cloudflare Pages secret.
     anthropicApiKey: "",
+    // Cloudflare's domain categories for the sites Perlink pages link to
+    // (server/utils/linkCheck): an API token with Account → Intel → Read, as
+    // NUXT_CF_INTEL_API_TOKEN. Empty = linked pages are still read and checked.
+    cfIntelApiToken: "",
     cfAccountId: "e12f511fe723c064e1b971cc094a95fd",
     // Custom domains through Cloudflare for SaaS (see docs/custom-domains.md).
     // Empty token = the feature shows as not available yet.

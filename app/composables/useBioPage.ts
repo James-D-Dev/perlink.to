@@ -219,10 +219,10 @@ export function useBioPage() {
         description: "Your bio page is now live!",
         color: "success",
       });
-    } catch (error) {
+    } catch (error: any) {
       toast.add({
         title: "Error",
-        description: "Failed to publish",
+        description: error?.data?.statusMessage || "Failed to publish",
         color: "error",
       });
     } finally {

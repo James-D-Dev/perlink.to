@@ -1,4 +1,5 @@
 import type { H3Event } from 'h3'
+import { noteDomains } from './linkCheck'
 import { getDB } from './db'
 import { sendEmail } from './email'
 import { renderTemplate } from './emailTemplates'
@@ -149,10 +150,13 @@ async function scanBatch(event: H3Event, rules: ScanRules, cursor: string) {
       if (!open) flags.push({ siteId: site.id, postId, label, url, matches })
     }
     await consider(null, siteText(site), `perlink.to/${site.username}`, `https://perlink.to/${site.username}`)
+    // What it links to, checked once per domain (server/utils/linkCheck)
+    await noteDomains(event, siteText(site), site.username)
     const { results: posts = [] } = await db.prepare(`SELECT id, slug, title, excerpt, content FROM posts
       WHERE bio_page_id = ? AND status = 'published'`).bind(site.id).all<PostScanRow>()
     for (const post of posts) {
       await consider(post.id, postText(post), `“${post.title}” (perlink.to/${site.username}/blog/${post.slug})`, `https://perlink.to/${site.username}/blog/${post.slug}`)
+      await noteDomains(event, postText(post), site.username)
     }
     if (!flags.length) continue
     flagged += flags.length

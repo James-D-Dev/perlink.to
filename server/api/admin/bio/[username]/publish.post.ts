@@ -4,6 +4,7 @@ import { BioRepository, type CreateBioPageInput } from '../../../../repositories
 import { requireRoomPacksAllowed } from '../../../../utils/roomPacks'
 import { requireRoomAllowed, requireRoomToPublish, requireThemeAllowed } from '../../../../utils/plan'
 import { requireNotRemoved } from '../../../../utils/moderation'
+import { checkBeforePublish, liveText } from '../../../../utils/linkCheck'
 
 export default defineEventHandler(async (event) => {
   // Check auth
@@ -53,6 +54,8 @@ export default defineEventHandler(async (event) => {
   await requireRoomPacksAllowed(event, user.id, (bioPage.draft?.themeConfig ?? bioPage.themeConfig) as any, bioPage.isPublished ? bioPage.themeConfig as any : null)
   await requireRoomAllowed(event, user.id, (bioPage.draft?.themeConfig ?? bioPage.themeConfig) as any, bioPage)
   await requireTemplatePackAllowed(event, user.id, bioPage)
+  // Nothing on the scan's list goes live; its outside links get checked
+  await checkBeforePublish(event, liveText(bioPage as any), bioPage.username)
 
   try {
     // Publishing applies any saved draft to the live site
